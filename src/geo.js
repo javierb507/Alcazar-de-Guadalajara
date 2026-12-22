@@ -4,9 +4,11 @@ import {MapControls} from 'three/addons/controls/MapControls.js'
 import {materials} from './world'
 import {palace} from './palace'
 import {origin} from './walls'
+import {makeRampart,localAxis} from './rampart'
 
 const V = T.Vector3
 const utm = proj4('+proj=utm +zone=30 +ellps=GRS80 +units=m +no_defs','EPSG:4326')
+const townMode=mode=>mode==='walls'||mode==='rampart'
 const locations = {
   walls: [300,398,1650,0,32],
   south: [470,687,761,0,38],
@@ -83,9 +85,12 @@ function terrain(data, height, surface) {
   shadowGeometry.setAttribute('position',positions)
   shadowGeometry.setAttribute('normal',geo.getAttribute('normal'))
   const localFaces = []
+  const pilot=localAxis(data.center)
+  const nearFront=(x,z)=>x>pilot[0][0]-45 && x<pilot.at(-1)[0]+45 &&
+    z>pilot.at(-1)[1]-45 && z<pilot[0][1]+45
   for (let i=0;i<indices.length;i+=3) {
     const v=indices[i]
-    if (Math.abs(positions.getX(v))<95 && Math.abs(positions.getZ(v))<95) {
+    if ((Math.abs(positions.getX(v))<95 && Math.abs(positions.getZ(v))<95) || nearFront(positions.getX(v),positions.getZ(v))) {
       localFaces.push(v,indices[i+1],indices[i+2])
     }
   }
@@ -113,7 +118,7 @@ function basemap(isRoof=false) {
   // Cada píxel se muestrea en las mismas coordenadas UTM en suelo y cubiertas.
   return new T.ShaderMaterial({
     side:T.DoubleSide,
-    uniforms:{region:{value:null},detail:{value:null},town:{value:false},roof:{value:isRoof},street:{value:false},contours:{value:false}},
+    uniforms:{region:{value:null},detail:{value:null},town:{value:false},front:{value:null},useFront:{value:false},roof:{value:isRoof},street:{value:false},contours:{value:false}},
     vertexShader:`
       attribute float elevation;
       varying float ground;
@@ -127,8 +132,8 @@ function basemap(isRoof=false) {
       }`,
     fragmentShader:`
       varying float ground;
-      uniform sampler2D region,detail;
-      uniform bool roof,street,contours,town;
+      uniform sampler2D region,detail,front;
+      uniform bool roof,street,contours,town,useFront;
       varying vec3 local;
       varying vec3 n;
       void main(){
@@ -140,6 +145,12 @@ function basemap(isRoof=false) {
         float edge = max(abs(q.x),abs(q.y));
         float mixFactor = smoothstep(radius-(street?1.:27.),radius,edge);
         vec3 color=mix(nearColor,wide,mixFactor);
+        if(useFront){
+          vec2 offset=p-vec2(525.,-695.);
+          float edgeFront=max(abs(offset.x),abs(offset.y));
+          vec3 high=texture2D(front,offset/512.+.5).rgb;
+          color=mix(high,color,smoothstep(245.,256.,edgeFront));
+        }
         float shade = dot(normalize(n),normalize(vec3(-.6,.68,.38)));
         if(roof){
           color = street ? vec3(.79,.66,.48) : color*1.12;
@@ -211,11 +222,12 @@ export function startMap(host, params, report, overlay, initial) {
   sun.shadow.camera.updateProjectionMatrix()
   sun.shadow.normalBias=.045
   sun.shadow.bias=-.0002
-  scene.add(sun,new T.HemisphereLight(0xf1f6ff,0xd3c2a8,1.52))
+  scene.add(sun.target,sun,new T.HemisphereLight(0xf1f6ff,0xd3c2a8,1.52))
   const abort = new AbortController()
   const textures = new Set()
   const loader = new T.TextureLoader()
   let disposed=false, frame, map, data, height, buildings, palaceGroup, outlines, surfaces
+  let rampart, mats
   let view=initial
   let planar=false, shadowReady=false
   const scope=host.parentElement
@@ -237,7 +249,7 @@ export function startMap(host, params, report, overlay, initial) {
     coordinates.textContent=lat.toFixed(5)+'° N  '+Math.abs(lon).toFixed(5)+'° O  ·  ≈ '+Math.round(data.datum+height(x,z))+' m'
     coordinates.title='Centro · ETRS89 / UTM 30N · '+Math.round(east)+' E  '+Math.round(northing)+' N'
     const pos = new V(data.offset[0],19,data.offset[1]).project(camera)
-    marker.hidden=view.mode==='walls' || distance<395 || Math.abs(pos.x)>.93 || Math.abs(pos.y)>.9 || pos.z>1
+    marker.hidden=townMode(view.mode) || distance<395 || Math.abs(pos.x)>.93 || Math.abs(pos.y)>.9 || pos.z>1
     marker.style.left=(pos.x+1)*50+'%'
     marker.style.top=(1-pos.y)*50+'%'
   }
@@ -247,23 +259,34 @@ export function startMap(host, params, report, overlay, initial) {
     if (disposed || !map) return
     const t=controls.target
     const next = new V(clamp(t.x,-2030,2030),0,clamp(t.z,-2030,2030))
-    next.y=height(next.x,next.z)
+    next.y=height(next.x,next.z)+(view.mode==='rampart' && !planar ? 5 : 0)
     camera.position.add(next.clone().sub(t))
     t.copy(next)
     camera.updateMatrixWorld()
     const distance=camera.position.distanceTo(t)
     updateLabels(distance)
     const width=host.clientWidth, h=host.clientHeight
+    const showRampart=view.mode==='rampart' && view.showWall
+    if(showRampart && rampart?.userData.walk!==view.walk){
+      if(rampart){
+        scene.remove(rampart)
+        for(const mesh of rampart.children)mesh.geometry.dispose()
+      }
+      rampart=makeRampart(data.center,height,mats,view.walk)
+      scene.add(rampart)
+      shadowReady=false
+    }
+    if(rampart)rampart.visible=showRampart
     function draw(isPalace, start, end) {
       if (start>=end) return
       palaceGroup.visible=isPalace
       map.grade(isPalace)
-      map.shadow.visible=isPalace
-      if (isPalace && !shadowReady) {
+      map.shadow.visible=isPalace || showRampart
+      if (map.shadow.visible && !shadowReady) {
         renderer.shadowMap.needsUpdate=true
         shadowReady=true
       }
-      outlines.visible=!isPalace && view.traces && distance<570
+      outlines.visible=view.mode!=='rampart' && !isPalace && view.traces && distance<570
       buildings.visible=view.buildings && !planar
       renderer.setScissor(start,0,end-start,h)
       renderer.render(scene,camera)
@@ -304,8 +327,21 @@ export function startMap(host, params, report, overlay, initial) {
     controls.update()
     invalidate()
   }
+  function frontView(id){
+    const axis=localAxis(data.center)
+    const [x,z]=id==='bejanque'?axis.at(-1):id==='market'?axis[0]:id==='walkway'?axis[2]:axis[3]
+    const [dx,dz,d,bearing,tilt]={
+      bejanque:camera.aspect<1?[4,0,57,17,68]:[-5,4,50,17,70],
+      market:[7,0,58,48,68],
+      walkway:[6,-4,63,73,65],
+      front:[-15,0,385,31,44]
+    }[id]
+    const fit=Math.max(1,(id==='front' ? 1.52 : .85)/camera.aspect)
+    setPose(x+dx,z+dz,d*fit,planar?0:bearing,planar?.001:tilt)
+  }
   function fly(id){
     if (!map) return
+    if(view.mode==='rampart')return frontView(id)
     const [x,z,d,bearing,tilt]=locations[id]
     const town=view.mode==='walls'
     const mobile=host.clientWidth<=720
@@ -314,7 +350,7 @@ export function startMap(host, params, report, overlay, initial) {
     // Reservar sitio para la leyenda, dejando intacta la cámara al cambiar de siglo.
     const metres=distance*2*Math.tan(rad(camera.fov/2))/host.clientHeight
     const dx=town && !mobile ? 104*metres : 0
-    const shift=host.clientHeight>=650 && camera.aspect<.68 ? -90 : -12
+    const shift=host.clientHeight>=650 && camera.aspect<.68 ? -107 : -12
     const dz=town ? (mobile ? shift : 27)*metres : 0
     setPose(x-dx,z+dz,distance,planar?0:bearing,planar?.001:tilt)
   }
@@ -353,26 +389,48 @@ export function startMap(host, params, report, overlay, initial) {
   }
   async function loadSheets({street,mode}){
     const style=street?'plano-':'foto-'
-    const town=mode==='walls'
-    const [far,close]=await Promise.all([sheet(style+'2550'),sheet(style+(town?'casco':'500'))])
-    if(disposed || view.street!==street || (view.mode==='walls')!==town)return
+    const town=townMode(mode)
+    const [far,close,front]=await Promise.all([
+      sheet(style+'2550'),sheet(style+(town?'casco':'500')),
+      mode==='rampart' && !street ? sheet('foto-frente') : null
+    ])
+    if(disposed || view.street!==street || townMode(view.mode)!==town || (view.mode==='rampart')!==(mode==='rampart'))return
     for(const {uniforms} of surfaces){
       uniforms.region.value=far
       uniforms.detail.value=close
+      uniforms.front.value=front
+      uniforms.useFront.value=!!front
       uniforms.town.value=town
       uniforms.street.value=street
     }
     invalidate()
   }
   function frameMode(){
+    const pilot=view.mode==='rampart'
+    const radius=pilot?230:80
+    sun.intensity=pilot?3.15:2.38
+    if(pilot){
+      const axis=localAxis(data.center)
+      const [x,z]=axis[3]
+      sun.target.position.set(x,height(x,z),z)
+      sun.position.set(330,260,70).add(sun.target.position)
+    }else{
+      sun.target.position.set(0,0,0)
+      sun.position.set(-80,112,64)
+    }
+    Object.assign(sun.shadow.camera,{left:-radius,right:radius,top:radius,bottom:-radius,far:pilot?800:300})
+    sun.shadow.camera.updateProjectionMatrix()
+    shadowReady=false
+    controls.maxPolarAngle=rad(pilot?76:66)
+    controls.minDistance=pilot?15:42
     planar=view.mode==='walls'
     controls.enableRotate=!planar
     controls.maxDistance=planar?4100:2650
     report({planar})
-    fly(planar?'walls':'site')
+    fly(pilot?'bejanque':planar?'walls':'site')
   }
   function update(options) {
-    const switchMode=(options.mode==='walls')!==(view.mode==='walls')
+    const switchMode=options.mode!==view.mode && (townMode(options.mode)||townMode(view.mode))
     const change=switchMode || options.street!==view.street
     view=options
     if(!surfaces)return
@@ -388,7 +446,7 @@ export function startMap(host, params, report, overlay, initial) {
       manager.onLoad=resolve
       manager.onError=reject
     })
-    const mats=materials(manager)
+    mats=materials(manager)
     for (const material of Object.values(mats)) {
       if(material.map) textures.add(material.map)
       if(material.normalMap) textures.add(material.normalMap)

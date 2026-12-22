@@ -125,3 +125,19 @@ input.geo-split{position:absolute;top:50%;margin:0;transform:translateY(-50%);le
 }
 .wall-info .focus-wall{width:100%;margin:12px 0 16px;padding:10px;background:#263b32;color:white}
 .wall-info .focus-wall:hover{background:#41554c}
+.wall-controls .open-pilot{width:100%;margin-bottom:10px;padding:10px 12px;color:#fff;background:#864521;font-size:13px}
+.wall-controls .open-pilot:hover{background:#713719}
+.folded .open-pilot{margin:8px 0 0}
+.pilot-controls .back-traces,.pilot-info{padding:4px 0;font-size:12px;color:#385645}
+.pilot-controls h2{margin:10px 0 4px;font-size:24px}
+.pilot-controls .wall-opacity{margin:18px 0}
+.pilot-controls .wall-opacity span{width:42px}
+.pilot-controls .geo-modes button{white-space:nowrap}
+.pilot-info{margin:10px auto 0}
+@media(max-width:720px){
+  .wall-controls .open-pilot{padding:6px;margin-bottom:6px}
+  .geo .pilot-controls{width:min(277px,calc(100% - 70px))}
+  .pilot-controls h2{font-size:20px;margin-top:3px}
+  .pilot-controls .wall-opacity{margin:9px 0}
+  .pilot-controls .pilot-info{margin-top:5px}
+}

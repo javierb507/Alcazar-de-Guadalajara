@@ -1,5 +1,5 @@
 import React,{useLayoutEffect,useRef,useState} from 'react'
-import {ArrowUpRight,ChevronDown,ChevronUp,LocateFixed,Map,Satellite,X} from 'lucide-react'
+import {BrickWall,ArrowUpRight,ChevronDown,ChevronUp,LocateFixed,Map,Satellite,X} from 'lucide-react'
 import {centuries,period,references,stageAt,visibleWalls} from './walls'
 
 const levels={E2:'Registro arqueológico',E3:'Fuente gráfica o textual',E5:'Hipótesis'}
@@ -157,6 +157,7 @@ export default function WallLayer({options,change,overlay,panel,setPanel,api}){
       <button className="wall-heading" aria-expanded={!fold} onClick={()=>setFold(!fold)}>
         {fold?period(first)+(second?' / '+period(second):''):'Murallas de la ciudad'}{fold?<ChevronDown/>:<ChevronUp/>}
       </button>
+      <button className="open-pilot" onClick={()=>location.hash='murallas-3d'}><BrickWall/>Muralla 3D · siglo XIV</button>
       {!fold&&<>
         <div className="wall-dates">
           {date('first')}

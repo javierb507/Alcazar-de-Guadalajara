@@ -15,11 +15,11 @@ LAYERS = {
 def get_image(job):
     name, radius, pixels = job
     service, layer = LAYERS[name]
-    x, y = (486000, 4498300) if radius == 900 else CENTER
+    x, y = {900: (486000, 4498300), 256: (486210, 4497920)}.get(radius, CENTER)
     bbox = f'{x-radius},{y-radius},{x+radius},{y+radius}'
     url = (f'https://www.ign.es/wms-inspire/{service}?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap'
            f'&LAYERS={layer}&STYLES=&CRS=EPSG:25830&BBOX={bbox}&WIDTH={pixels}&HEIGHT={pixels}&FORMAT=image/jpeg')
-    suffix = 'casco' if radius == 900 else radius
+    suffix = {900: 'casco', 256: 'frente'}.get(radius, radius)
     path = OUT / f'{name}-{suffix}.jpg'
     if not path.exists():
         temp = path.with_suffix('.part')
@@ -33,6 +33,6 @@ def get_image(job):
 if __name__ == '__main__':
     OUT.mkdir(exist_ok=True,parents=True)
     jobs = [('foto',500,4000),('plano',500,2200),('foto',2550,3600),('plano',2550,3200)]
-    jobs += [('foto',900,4096),('plano',900,3600)]
+    jobs += [('foto',900,4096),('plano',900,3600),('foto',256,2048)]
     with ThreadPoolExecutor(2) as pool:
         list(pool.map(get_image,jobs))

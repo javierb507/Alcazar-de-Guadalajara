@@ -35,6 +35,18 @@ La capa de restos traza sobre la ortofoto algunos tramos visibles y cubiertas mo
 
 La vista inicial representa el siglo XIV sobre el terreno actual. Los puntos verdes identifican lugares con restos visibles hoy. El trazo continuo identifica la muralla documentada, el punteado indica el foso y las rayas señalan hipótesis. Pulsa una línea o un marcador para leer su ficha, o escógelo en la lista y pulsa **Centrar en el mapa**. En comparación, el color indica en qué fases aparece el elemento y si hay un cambio registrado. Una ausencia puede deberse a falta de documentación. Cada siglo admite elementos que solo existieron durante parte de ese periodo.
 
+### Maqueta 3D del frente de Calnuevas
+
+[**Abrir Bejanque y la muralla en 3D**](https://javierb507.github.io/Alcazar-de-Guadalajara/#murallas-3d). Desde el mapa por siglos, pulsa **Muralla 3D · siglo XIV**. Los cuatro encuadres muestran Bejanque, el quiebro de Calnuevas, Mercado y el tramo completo. Cambia entre **Muralla** y **Ciudad actual** para mantener la cámara sobre el mismo lugar. En **Capas** puedes activar edificios, callejero y curvas de nivel.
+
+![Hipótesis de la torre y puerta de Bejanque sobre la ciudad actual](entregas/Calnuevas-3D.jpg)
+
+El [modelo paramétrico](src/rampart.js) toma el eje aproximado S02 y recorre unos 373 m en planta desde Mercado (S01) hasta Bejanque (E01). La fotointerpretación y las fuentes de las fichas orientan el dibujo. La [ficha de la Junta, p. 6](https://cultura.castillalamancha.es/sites/default/files/2023-09/3.LAS%20MURALLAS%20DE%20GUADALAJARA.pdf#page=6) proporciona la descripción de los dos cuerpos de Bejanque y una fotografía de 1884. Para Mercado se propone únicamente un volumen en proa. Queda pendiente el paso en recodo.
+
+**El alzado completo es una hipótesis E5.** El muro se apoya en el relieve actual. Se ha elegido un ancho de 2,4 m y una altura inicial de 8 m hasta el adarve. El control de 6 a 11 m permite explorar la escala visual. El intervalo, las alturas de las torres, el arco, las almenas y los materiales son decisiones de modelado, pendientes de contrastar con mediciones. La opción de ciudad actual usa un recorte PNOA de 512 m de lado centrado en 486210 E, 4497920 N (ETRS89 / UTM 30N).
+
+Ejecuta `node scripts/verificar-frente.mjs` para comprobar los extremos, el hueco de paso y tres alturas. Los demás sectores conservan sus trazas en el mapa por siglos.
+
 ### Cobertura y lagunas
 
 | Sector | Lectura del mapa | Qué falta precisar |
@@ -48,7 +60,7 @@ La vista inicial representa el siglo XIV sobre el terreno actual. Los puntos ver
 
 El dibujo es una interpretación manual sobre el callejero IGN y la ortofoto PNOA. Se contrastaron los sectores con la [ficha municipal 2 del PERIM](https://drive.guadalajara.es/datos/Obras_urbanismo/2026_-_PERIM-Casco-Historico-y-barrios-colindantes/PERIM-CH_Doc_D6_ELEMENTOS_PROTEGIDOS_20260512_signed.pdf#page=3) y la [síntesis de la Junta, pp. 2–7](https://cultura.castillalamancha.es/sites/default/files/2023-09/3.LAS%20MURALLAS%20DE%20GUADALAJARA.pdf#page=2). Para el sur se usaron [Cuadrado y Crespo, pp. 71–76, lámina 1](https://ieecc.es/wp-content/uploads/2024/07/07-el-ter.pdf#page=10) y [Pradillo y Martínez, pp. 439–440 y lámina 6](https://toledoislamico.org/wp-content/uploads/2023/05/Pradillo-MartinezPuertaMercadoGuada-0555.pdf#page=11). El plano de 1880 se consultó a través de la restitución publicada en 2012. Los portales de referencia se contrastaron con [CartoCiudad](https://www.cartociudad.es/). Las fichas separan la fecha de la fuente y el periodo interpretado.
 
-Las [20 fichas](src/walls.js) expresan los vértices en metros al este y al sur de la esquina noroeste de la hoja de 1.800 m del casco. En ETRS89 / UTM 30N, E = 485100 + x y N = 4499200 − y. El visor interpola cada 5 m sobre el MDT actual y dibuja por encima de las cubiertas para mantener visible la traza. La posición histórica es aproximada y el grosor en pantalla es simbólico. Las alturas históricas quedan pendientes de medición. Ejecuta `node scripts/verificar-murallas.mjs` para comprobar los datos y las comparaciones.
+Las [20 fichas](src/walls.js) expresan los vértices en metros al este y al sur de la esquina noroeste de la hoja de 1.800 m del casco. En ETRS89 / UTM 30N, E = 485100 + x y N = 4499200 − y. El visor interpola cada 5 m sobre el MDT actual y dibuja por encima de las cubiertas para mantener visible la traza. La posición histórica es aproximada y el grosor en pantalla es simbólico. Las alturas históricas quedan pendientes de medición. La vista 3D de Calnuevas permite ensayar alturas hipotéticas por separado. Ejecuta `node scripts/verificar-murallas.mjs` para comprobar los datos y las comparaciones.
 
 ## Reconstrucción virtual del palacio del siglo XIV
 
