@@ -1,0 +1,1 @@
+{"name":"al-faray","private":true,"type":"module","scripts":{"dev":"vite --host 127.0.0.1","build":"vite build","preview":"vite preview --host 127.0.0.1"},"dependencies":{"lucide-react":"^0.562.0","papaparse":"^5.5.3","proj4":"^2.23.0","react":"^19.2.0","react-dom":"^19.2.0","three":"0.180.0"},"devDependencies":{"gltf-validator":"^2.0.0-dev.3.10","vite":"^7.3.0"}}

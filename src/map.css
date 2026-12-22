@@ -1,0 +1,61 @@
+.geo header{gap:15px;padding:0 2vw}
+.geo .brand{font-size:21px;border-left:1px solid var(--line);padding-left:22px}
+.geo .brand svg{height:34px;width:30px}
+.geo .title{border:0;padding:0;margin:0;font-size:17px}
+.geo .stage:after{display:none}
+.geo-modes{display:flex;gap:3px;padding:4px;background:#ebe9df;border-radius:11px}
+.geo-modes button{padding:10px 15px}
+.geo button[aria-pressed=true],.geo button.on{background:#263b32;color:white}
+.geo .scene canvas{cursor:grab}
+.geo .scene canvas:active{cursor:grabbing}
+.geo-key{position:absolute;inset:23px 0 auto;pointer-events:none;display:flex;justify-content:space-between;padding:0 24px}
+.geo-key div,.geo-marker{background:#172d25e8;color:white;border:1px solid #fff4;box-shadow:0 2px 6px #0002;border-radius:20px;display:flex;align-items:center;gap:8px;font-size:13px;font-weight:500;padding:8px 14px}
+.geo-key div:only-child{margin-right:auto}
+.geo-key i{background:#ffdb77;height:3px;width:18px;border-radius:4px}
+.geo .tools{right:22px;top:82px}
+.geo .tools button{width:44px;height:44px;font-weight:bold}
+.geo-north{color:#955027}
+.geo .geo-info{top:82px;right:84px;max-height:calc(100% - 194px)}
+.geo .layers{width:min(310px,calc(100vw - 106px))}
+.geo .layers label{display:flex;align-items:center;gap:10px;margin:20px 0}
+.layers input{width:17px;height:17px;margin:0}
+.geo .layers .geo-modes button{flex:1}
+.geo-marker{position:absolute;transform:translate(-50%,-115%);background:#faf8ed;color:#233f33;z-index:1;white-space:nowrap;box-shadow:0 4px 14px #0004}
+.geo-marker[hidden]{display:none}
+.geo-marker svg{color:#ad5125}
+.geo-marker:after{content:'';position:absolute;top:100%;border:7px solid transparent;border-top-color:#faf8ed;left:calc(50% - 7px)}
+.geo-divider{position:absolute;background:white;box-shadow:0 0 5px #0005;width:2px;left:var(--cut);top:0;bottom:0;pointer-events:none}
+.geo-divider span{position:absolute;top:50%;transform:translate(-50%,-50%);width:45px;height:45px;display:flex;align-items:center;justify-content:center;box-shadow:0 3px 14px #0004;border-radius:100%;background:#fffaf0;color:#20352c}
+.geo-divider svg{width:19px}
+input.geo-split{position:absolute;top:50%;margin:0;transform:translateY(-50%);left:-23px;width:calc(100% + 46px);appearance:none;height:50px;background:transparent;pointer-events:none}
+.geo-split::-webkit-slider-thumb{pointer-events:auto;appearance:none;width:46px;height:46px;cursor:ew-resize;opacity:0}
+.geo-split::-moz-range-thumb{pointer-events:auto;width:46px;height:46px;cursor:ew-resize;opacity:0}
+.geo-split:focus-visible{outline:2px solid #f6db92}
+.geo footer{position:absolute;bottom:0;width:100%;display:flex;justify-content:space-between;pointer-events:none}
+.geo footer span,.geo-scale{padding:4px 10px;color:#21352e;background:#fffcf1e8;font-size:11px;font-variant-numeric:tabular-nums}
+.geo-scale{position:absolute;bottom:31px;left:18px;border:2px solid #233b30;border-top:none;box-sizing:content-box;padding:3px 0;text-align:center;white-space:nowrap;pointer-events:none}
+.geo nav{bottom:38px;white-space:nowrap}
+.map-entry{border:1px solid #667c71;color:#2d5042;padding:11px 15px}
+@media(max-width:1050px){.geo .title,.geo .brand{display:none}header .title{display:none}}
+@media(max-width:720px){
+  header .map-entry{font-size:11px;padding:9px 7px;gap:4px}
+  .geo header{gap:3px;padding:0 6px}
+  .geo header button{font-size:11px;padding:9px 5px;gap:4px}
+  .geo header .geo-modes{gap:0;padding:3px}
+  .geo header .geo-modes svg{display:none}
+  .geo .tools{top:65px;right:9px}
+  .geo .tools button{width:36px;height:39px}
+  .geo .geo-info{top:65px;right:62px;width:calc(100% - 74px);max-height:calc(100% - 180px)}
+  .geo .layers .geo-modes button{padding:9px 5px;font-size:12px}
+  .geo-key{padding:0 10px;top:13px}
+  .geo-key div{font-size:11px;padding:7px 10px}
+  .geo nav{bottom:47px}
+  .geo nav button{font-size:11px}
+  .geo footer{display:grid;justify-content:start}
+  .geo footer span{font-size:10px;padding:3px 7px}
+  .geo-scale{bottom:120px;left:10px}
+}
+
+.geo footer .geo-pos{pointer-events:auto;font-feature-settings:"tnum"}
+.geo-contours{position:absolute;bottom:57px;left:18px;border-radius:4px;padding:4px 7px;background:#233b30ed;font-size:11px;color:white}
+@media(max-width:720px){.geo-contours{bottom:146px;left:10px}}

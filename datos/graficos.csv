@@ -1,0 +1,35 @@
+﻿id,clase,pieza,fuente,pagina_pdf,alcance
+P01,Planta,Primera fase de Navarro,JCCM,2,"Comparar corredor, acceso sur y crujía del Alamín. El detalle de la esquina NO incluye restitución."
+P02,Planta,Segunda fase de Navarro,JCCM,3,Figura izquierda. Ampliación norte y patio. No identifica por sí sola el límite excavado.
+P03,Planta,Tercera fase de Navarro,JCCM,3,Figura derecha. Obra exterior y puerta SO. Mantener separados los tramos hipotéticos.
+P04,Planta,"Palacio del XIV, CSIC",F25,4,"Fig. 6 en color. Lectura sintética del jardín y alberca, derivada de la misma investigación."
+D01,Dibujo,"Wyngaerde, 1565",PRA,40,"Páginas 40–41, doble página. Dibujo sobre papel atribuido a la Biblioteca Nacional de Austria en Viena. Cotejar original y signatura."
+D02,Dibujo,Detalle del Alcázar en 1565,F25,2,Fig. 1. Comparar con D01 para identificar solapes. La ampliación impresa no da escala métrica.
+D03,Dibujo,Santiago en la panorámica de 1565,VIST,2,"Figs. 1 y 3. Referencia urbana secundaria, no testimonio iconográfico independiente."
+D04,Dibujo,"Pérez Villaamil, Peso de la Harina, 1837",F25,3,Fig. 5. Referencia tardía al volumen exterior. Verificar datación con el museo.
+G01,Proyecto,"Diego García, 1777",PRA,69,Dibujo superior en color. Diferenciar la tinta de obra prevista. El inferior corresponde a otro edificio.
+G02,Proyecto,"Planta, perfil y alzado de 1777",FAB,19,"Lám. 1, p. 369. AGS, MPD XXIX-72. Copia monocroma de G01. Leer con pp. 355–360."
+G03,Plano militar,Cuarteles de San Carlos y Santa Isabel,FAB,20,"Lám. 2, p. 370. Estado referido a 1859, firmado 31 de enero de 1860. Dos plantas y alzado. Archivo General Militar de Madrid."
+G04,Cartografía,Curvas de 1880 y foso de la villa,FOS,10,Lám. 1. Restitución de Ibáñez de Ibero para el sector sur. No es el plano completo.
+G05,Cartografía,Red de agua hacia 1500,AGU,14,"Fig. 3, punto 9. Modelo histórico publicado en 2016, sin tuberías internas verificadas."
+G06,Cartografía,Iglesias y orientaciones,MEZ,16,Lám. 1. Usar con la crítica metodológica de p. 357.
+G07,Cartografía,Guadalajara califal y taifa,CC18,,"Fig. 2, p. 178. Pie localizado en la transcripción. Imagen pendiente de comprobación."
+F01,Fotografía,Vista hacia 1872,CCA98,9,Lám. 1. Archivo Ruiz Vernacci. Identificador del negativo pendiente.
+F02,Fotografía,"Laurent, 1878 y Layna, 1938",F25,2,Figs. 2–3. Fechas de los pies. No identificar automáticamente la primera con F01.
+F03,Fotografía,Excavación de 1998,CCA98,10,"Láms. 2–6, páginas PDF 10–14. Desescombro, puerta, jambas, pavimentos y yesería."
+F04,Fotografía,Ladera tras el parque lineal,F25,3,Fig. 4. Comparar alteraciones de pendiente con F02.
+F05,Fotografía,Yesería del museo,F25,4,Fig. 7. Verificar número de inventario y unidad de procedencia.
+F06,Obra reciente,Itinerario peatonal y secciones,F25,6,Figs. 8–10. Planta y secciones de intervención y recalce. No son secciones del edificio medieval.
+F07,Alzado,Frente del Alamín y fotografía de rampas,F25,7,Figs. 11–12. El alzado es anterior a la actuación. La foto documenta el itinerario posterior.
+N01,Localización,Recinto y ciudad medieval,NP,24,"Fig. 1, p. 606. Hipótesis territorial del autor."
+N02,Planta,Primera fase castellana,NP,25,"Fig. 2, p. 607. Escala gráfica 0–20 m. Distinguir la puerta de la hipótesis C08."
+N03,Planta,Segunda fase y ampliación norte,NP,26,"Fig. 3, p. 608. Escala gráfica 0–20 m. La galería norte no estaba excavada. El esquema de sótanos requiere lectura separada."
+N04,Planta,Tercera fase y recinto exterior,NP,27,"Fig. 4, p. 609. Escala gráfica 0–20 m. Peso de la Harina al suroeste."
+N05,Proyecto,Real Fábrica de Sarguetas,NP,28,"Fig. 5, p. 610. Interpretación de la planta, alzado y leyenda de 1777. Comparar G01 y G02."
+N06,Fotografía,Vista aérea hacia 1920,NP,29,"Fig. 6, p. 611. La identificación de la medina es una anotación interpretativa."
+N07,Dibujo y fotografía,Detalle de 1565 y vista del recinto,NP,30,"Figs. 7–8, p. 612. Numeración interpretativa de edificios y torres. La vista aérea muestra el patio."
+N08,Alzados,Fachadas oriental y septentrional,NP,31,"Figs. 9–10, p. 613. Escalas gráficas 0–50 m. Diferenciar el registro de los muros y los perfiles restituidos."
+N09,Plantas,Plano militar de 1922 y planta anterior a las excavaciones,PAV,53,Fig. 138. El autor remite a una publicación de 2007 en la nota 142. La resolución no permite control métrico.
+N10,Fotografías y parcela,Catálogo integral del PERIM,D3,77,"Ficha 023, páginas PDF 77–80. Ortofotografía, plano catastral y serie de fotos en p. 80."
+N11,Fotografía aérea,Casco histórico,I03,1,"ETRS89 UTM 30, escala 1:6.000. Base PNOA, fecha de vuelo sin confirmar."
+N12,Cartografía,Estado actual del casco histórico,I04,1,"ETRS89 UTM 30, escala 1:6.000. Contexto de la parcela y los barrancos."

@@ -1,0 +1,10 @@
+originales/
+__pycache__/
+.DS_Store
+node_modules/
+dist/
+public/documentos/NP.pdf
+consultas/*.pdf
+*.blend[0-9]*
+.env
+.env.*
