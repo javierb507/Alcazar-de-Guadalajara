@@ -11,10 +11,10 @@ const labels={E1:'Resto medido',E2:'Registro arqueológico',E3:'Fuente históric
 function Mark(){return <svg viewBox="0 0 42 46" width="38" height="42" fill="none" stroke="currentColor" strokeWidth="2"><path d="M3 42V7h5v5h5V7h5v5h6V7h5v5h5V7h5v35H3ZM3 17h36M7 42V22h28v20M12 42V32Q12 25 21 21Q30 25 30 32V42M16 42V32Q16 28 21 26Q26 28 26 32V42"/></svg>}
 function Tag({id}){return <span className="tag"><i style={{background:levels[id]}}/>{id} · {labels[id]}</span>}
 function App(){
- const [map,setMap]=useState(location.hash==='#mapa')
+ const [map,setMap]=useState(['#mapa','#murallas'].includes(location.hash))
  const [params,save]=useState(defaults)
  useEffect(()=>{
-   const onHash=()=>setMap(location.hash==='#mapa')
+   const onHash=()=>setMap(['#mapa','#murallas'].includes(location.hash))
    window.addEventListener('hashchange',onHash)
    return ()=>window.removeEventListener('hashchange',onHash)
  },[])

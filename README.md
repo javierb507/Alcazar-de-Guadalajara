@@ -2,7 +2,7 @@
 
 Visor de arqueología virtual del Alcázar Real. Compara los restos visibles en la ortofoto de Guadalajara con una hipótesis del palacio del siglo XIV, explora el patio y consulta las evidencias de cada conjunto.
 
-[**Abrir el visor 3D**](https://javierb507.github.io/Alc-zar-de-Guadalajara/) · [**Comparar los restos y la reconstrucción en el mapa**](https://javierb507.github.io/Alc-zar-de-Guadalajara/#mapa)
+[**Abrir el visor 3D**](https://javierb507.github.io/Alc-zar-de-Guadalajara/) · [**Comparar los restos y la reconstrucción en el mapa**](https://javierb507.github.io/Alc-zar-de-Guadalajara/#mapa) · [**Explorar las murallas**](https://javierb507.github.io/Alc-zar-de-Guadalajara/#murallas)
 
 ![Comparación de la ortofoto y la reconstrucción](entregas/Comparacion-Guadalajara.jpg)
 
@@ -26,6 +26,29 @@ Abre [la maqueta](http://127.0.0.1:5184/) o [el mapa](http://127.0.0.1:5184/#map
 El recorte de 5,1 km de lado se centra en ETRS89 / UTM 30N (485685 E, 4498615 N). Utiliza el [MDT de 5 m del IGN](https://servicios.idee.es/wcs-inspire/mdt?service=WCS&request=GetCapabilities), [ortofoto PNOA](https://pnoa.ign.es/web/portal/pnoa-imagen/ortofotos-pnoa-maxima-actualidad) y el [callejero IGN](https://www.ign.es/wms-inspire/ign-base?SERVICE=WMS&REQUEST=GetCapabilities). El vuelo del Alcázar corresponde a julio de 2024 y tiene 25 cm por píxel. La malla de visualización se espacia a 15 m en la periferia y las curvas interpolan cotas suavizadas. Se han representado 14.896 partes de edificios en un radio de 1,55 km con [datos INSPIRE del Catastro](https://www.catastro.hacienda.gob.es/webinspire/) de agosto de 2026. La altura estimada usa 3,1 m por planta.
 
 La capa de restos traza sobre la ortofoto algunos tramos visibles y cubiertas modernas. El ajuste rígido del palacio gira 48° hacia el oeste según los dos cubos meridionales. La separación entre centros difiere 1,7 m. El bastión y la torre del barranco presentan desfases gráficos aproximados de 0,8 y 2,5 m. La nivelación visual bajo el edificio sitúa el patio a unos 674 m. El encaje y la identificación de tramos quedan pendientes de levantamiento. El visor usa el relieve actual para contextualizar el siglo XIV.
+
+## Murallas de la ciudad
+
+[**Ver las murallas sobre la Guadalajara actual**](https://javierb507.github.io/Alc-zar-de-Guadalajara/#murallas). Abre **Frente sur**, conserva el siglo XIV y pulsa **+ Comparar**. Elige el XVII para ver el desplazamiento del frente hacia la Carrera o **Actualidad** para identificar los restos. El cambio de fecha mantiene la cámara. Puedes alternar **Calles** y **Ortofoto**, ajustar la opacidad y pulsar **3D** para inclinar la vista. En **Capas** puedes ocultar los edificios.
+
+![Las murallas sobre el callejero de Guadalajara](entregas/Murallas-Guadalajara.jpg)
+
+La vista inicial representa el siglo XIV sobre el terreno actual. Los puntos verdes identifican lugares con restos visibles hoy. El trazo continuo identifica la muralla documentada, el punteado indica el foso y las rayas señalan hipótesis. Pulsa una línea o un marcador para leer su ficha, o escógelo en la lista y pulsa **Centrar en el mapa**. En comparación, el color indica en qué fases aparece el elemento y si hay un cambio registrado. Una ausencia puede deberse a falta de documentación. Cada siglo admite elementos que solo existieron durante parte de ese periodo.
+
+### Cobertura y lagunas
+
+| Sector | Lectura del mapa | Qué falta precisar |
+| --- | --- | --- |
+| Santo Domingo y Calnuevas | S01–S04 separan puerta, lienzo y foso de La Mina. El acceso cambia en el XVI y se derriba en 1845. | La apertura del foso y la posición entre excavaciones. |
+| Carrera y San Francisco | S05 sitúa el corredor de la segunda cerca a finales del XVI o comienzos del XVII. | Trazado, enlaces y fecha de desmantelamiento. |
+| Bejanque, Bernardas y Alamín | E01–E07 distinguen el arco, el torreón del Postigo y el sector de Doctor Creus. | Llegada del foso al barranco y extensión de los restos por parcela. |
+| San Antonio e Infantado | O01–O03 proponen la ronda occidental y sitúan el torreón de Álvar Fáñez actual. | Disposición original del acceso y posible puerta independiente de San Antonio. |
+| Alcallería y Alcázar | N01–N03 sitúan el acceso urbano y una posible conexión con el cierre exterior del palacio. La vista de 1565 orienta sobre el frente norte. | Identificación de Bramante y continuidad del cierre. Se omite la cava palatina X04. |
+| Medina andalusí | A07 y A08 permiten aislar las propuestas norte y sureste de los siglos IX–XI. | Los puntos indican sectores de investigación. El perímetro permanece abierto. |
+
+El dibujo es una interpretación manual sobre el callejero IGN y la ortofoto PNOA. Se contrastaron los sectores con la [ficha municipal 2 del PERIM](https://drive.guadalajara.es/datos/Obras_urbanismo/2026_-_PERIM-Casco-Historico-y-barrios-colindantes/PERIM-CH_Doc_D6_ELEMENTOS_PROTEGIDOS_20260512_signed.pdf#page=3) y la [síntesis de la Junta, pp. 2–7](https://cultura.castillalamancha.es/sites/default/files/2023-09/3.LAS%20MURALLAS%20DE%20GUADALAJARA.pdf#page=2). Para el sur se usaron [Cuadrado y Crespo, pp. 71–76, lámina 1](https://ieecc.es/wp-content/uploads/2024/07/07-el-ter.pdf#page=10) y [Pradillo y Martínez, pp. 439–440 y lámina 6](https://toledoislamico.org/wp-content/uploads/2023/05/Pradillo-MartinezPuertaMercadoGuada-0555.pdf#page=11). El plano de 1880 se consultó a través de la restitución publicada en 2012. Los portales de referencia se contrastaron con [CartoCiudad](https://www.cartociudad.es/). Las fichas separan la fecha de la fuente y el periodo interpretado.
+
+Las [20 fichas](src/walls.js) expresan los vértices en metros al este y al sur de la esquina noroeste de la hoja de 1.800 m del casco. En ETRS89 / UTM 30N, E = 485100 + x y N = 4499200 − y. El visor interpola cada 5 m sobre el MDT actual y dibuja por encima de las cubiertas para mantener visible la traza. La posición histórica es aproximada y el grosor en pantalla es simbólico. Las alturas históricas quedan pendientes de medición. Ejecuta `node scripts/verificar-murallas.mjs` para comprobar los datos y las comparaciones.
 
 ## Reconstrucción virtual del palacio del siglo XIV
 

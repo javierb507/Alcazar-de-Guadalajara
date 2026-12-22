@@ -59,3 +59,69 @@ input.geo-split{position:absolute;top:50%;margin:0;transform:translateY(-50%);le
 .geo footer .geo-pos{pointer-events:auto;font-feature-settings:"tnum"}
 .geo-contours{position:absolute;bottom:57px;left:18px;border-radius:4px;padding:4px 7px;background:#233b30ed;font-size:11px;color:white}
 @media(max-width:720px){.geo-contours{bottom:146px;left:10px}}
+
+/* La cerca se proyecta en la misma cámara que la cartografía. */
+.wall-svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:hidden}
+.wall-svg path{fill:none;stroke-linecap:round;stroke-linejoin:round}
+.wall-svg [data-id]{cursor:pointer;outline:none}
+.wall-hit{pointer-events:stroke}
+.wall-svg circle,.wall-label{pointer-events:all}
+.wall-svg [data-id]:is(:hover,:focus-visible) :is(path:first-of-type,circle:first-of-type){stroke:#ffd772}
+.wall-label rect,.wall-svg circle:first-of-type{filter:drop-shadow(0 1px 3px #16221955)}
+.wall-label text{fill:#1e342b;font:600 12px 'Helvetica Neue',Arial,sans-serif}
+.geo .wall-controls{left:20px;top:22px;right:auto;width:284px;max-height:calc(100% - 122px);padding:16px;box-shadow:0 4px 23px #19281f26,0 1px 3px #19281f33}
+.wall-controls .wall-heading{width:100%;padding:0 0 12px;justify-content:space-between;font:23px Georgia,serif;letter-spacing:-.6px}
+.wall-controls .wall-heading:hover{background:none;color:#885322}
+.wall-controls.folded{width:auto;padding:12px 16px}
+.folded .wall-heading{padding:0;font-size:18px}
+.wall-dates,.wall-controls label,.wall-legend span{display:flex;align-items:center;gap:7px}
+.wall-controls select,.wall-dates button{font:500 13px 'Helvetica Neue',Arial,sans-serif;border:1px solid #c8c8ba;color:#243b31;border-radius:7px;min-width:0;background:#fffcf4;min-height:36px;padding:4px 6px}
+.wall-controls>select{margin-top:10px;width:100%}
+.wall-dates button{background:#263b32;color:white;padding:5px 9px;border:none}
+.wall-dates button[aria-label]{padding:4px;color:#243b31;background:none}
+.wall-dates select{flex:1}
+.wall-legend{display:grid;grid-template-columns:1fr 1fr;gap:10px 4px;margin:15px 0 12px;font-size:12px}
+.wall-legend i{border-top:4px solid;width:22px;flex-shrink:0}
+.wall-legend i.guess{border-top-style:dashed}
+.wall-legend i.ditch{border-top-style:dotted}
+.wall-controls label{font-size:13px;margin:11px 0}
+.wall-controls input{margin:0;accent-color:#305944;width:16px;height:16px}
+.wall-opacity input{flex:1}
+.wall-opacity span{font-variant-numeric:tabular-nums;width:34px;text-align:right}
+.wall-controls .geo-modes button{flex:1;font-size:13px;padding:8px 6px}
+.geo .wall-info{top:22px;max-height:calc(100% - 125px);line-height:1.45}
+.wall-info dl{display:grid;grid-template-columns:auto 1fr;gap:8px;font-size:13px;border-block:1px solid var(--line);padding-block:14px}
+.wall-info dt{color:#655744}
+.wall-info dd{margin:0}
+.wall-info a{padding:7px 0;gap:12px;font-size:13px}
+.wall-info svg{flex-shrink:0}
+.wall-diff{padding:10px 12px;margin:0 0 14px;font-size:13px;background:#e8e9de;border-radius:6px}
+.is-walls .tools{top:22px}
+@media(max-width:1160px){.geo .title{display:none}.geo header .geo-modes button{padding-inline:10px}}
+@media(max-width:900px){
+  .geo .wall-controls.secondary{display:none}
+  .geo header .geo-modes button{padding-inline:7px}
+  .geo .wall-controls{left:10px;top:10px}
+}
+@media(max-width:720px){
+  .geo header .geo-modes button{padding-inline:5px}
+  .geo .wall-controls{max-height:calc(100% - 135px);width:min(310px,calc(100% - 69px));padding:10px 12px}
+  .wall-controls .wall-heading{font-size:18px;padding-bottom:7px}
+  .wall-controls.folded .wall-heading{padding:0}
+  .geo .wall-controls.folded{width:auto}
+  .wall-controls select,.wall-dates button{min-height:31px;font-size:12px}
+  .is-walls .tools{top:10px}
+  .wall-legend{margin:9px 0;gap:6px 3px;font-size:11px}
+  .wall-controls label{margin:6px 0;font-size:12px}
+  .wall-controls .geo-modes button{padding:4px}
+  .wall-controls>select{margin-top:6px}
+  .geo .wall-info{top:10px;max-height:calc(100% - 135px)}
+  .is-walls nav button{font-size:10px}
+}
+@media(max-width:380px){
+  .geo header .geo-modes button{font-size:10px;padding-inline:4px}
+  .geo header>button{padding-inline:2px}
+  .wall-legend i{width:14px}
+}
+.wall-info .focus-wall{width:100%;margin:12px 0 16px;padding:10px;background:#263b32;color:white}
+.wall-info .focus-wall:hover{background:#41554c}

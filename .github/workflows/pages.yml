@@ -31,6 +31,9 @@ jobs:
           BASE_PATH: ${{ steps.pages.outputs.base_path }}
         run: |
           npm run build -- --base "${BASE_PATH}/"
+          node scripts/verificar-murallas.mjs
+          test -s dist/geo/foto-casco.jpg
+          test -s dist/geo/plano-casco.jpg
           test -s dist/geo/zona.json
           test -s dist/documentos/Inventario.pdf
           test ! -f dist/documentos/NP.pdf
