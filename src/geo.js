@@ -16,7 +16,7 @@ const rad = T.MathUtils.degToRad
 const clamp = T.MathUtils.clamp
 
 async function load(url, signal) {
-  const response = await fetch('/geo/'+url, {signal})
+  const response = await fetch(import.meta.env.BASE_URL + 'geo/' + url, {signal})
   if (!response.ok) throw new Error(url)
   if (url.endsWith('.json')) return response.json()
   return new Int16Array(await response.arrayBuffer())
@@ -309,7 +309,7 @@ export function startMap(host, params, report) {
   async function loadSheets(style){
     if (!sheets[style]) {
       sheets[style]=Promise.all([2550,500].map(async radius=>{
-        const texture=await loader.loadAsync('/geo/'+style+'-'+radius+'.jpg')
+        const texture=await loader.loadAsync(import.meta.env.BASE_URL + 'geo/' + style+'-'+radius+'.jpg')
         texture.colorSpace=T.SRGBColorSpace
         texture.anisotropy=4
         if (disposed) texture.dispose()

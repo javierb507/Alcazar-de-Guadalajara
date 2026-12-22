@@ -65,7 +65,7 @@ function Model({initial,save}){
    {(panel||picked)&&<aside>
      <button className="close" aria-label="Cerrar" onClick={()=>patch({panel:'',picked:null})}><X/></button>
      {picked?<><Tag id={picked.nivel}/><h2>{picked.nombre}</h2><p>{picked.criterio}</p><h4>Inventario de evidencias</h4>
-      {picked.fuentes.map(r=><details key={r.id}><summary>{r.id} · {r.elemento}</summary><p>{r.evidencia}</p><p>{r.dimensiones_publicadas}</p><p>{r.alternativas_y_limites}</p><small>{r.referencias} · Incertidumbre {r.incertidumbre}</small></details>)}<a href="/documentos/Inventario.pdf" target="_blank">Inventario completo <ArrowUpRight/></a></>:
+      {picked.fuentes.map(r=><details key={r.id}><summary>{r.id} · {r.elemento}</summary><p>{r.evidencia}</p><p>{r.dimensiones_publicadas}</p><p>{r.alternativas_y_limites}</p><small>{r.referencias} · Incertidumbre {r.incertidumbre}</small></details>)}<a href={import.meta.env.BASE_URL + 'documentos/Inventario.pdf'} target="_blank">Inventario completo <ArrowUpRight/></a></>:
      panel==='settings'?<><h2>Ajustar modelo</h2><h4><Sun/>Iluminación y sección</h4>{range('Azimut visual','sun',-3.14,3.14,.01)}{range('Corte horizontal','cut',.4,23,.1)}
      <h4><Box/>Hipótesis del Alamín</h4>
      <label className="variant"><input type="checkbox" checked={params.prolongar} onChange={e=>action('params','remodel',{...params,prolongar:e.target.checked})}/>Prolongar la terraza al norte</label>
@@ -75,9 +75,9 @@ function Model({initial,save}){
      </>:<><h2>Fuentes y método</h2><p>Palacio del siglo XIV según la segunda fase de Julio Navarro Palazón. El origen local está en el centro de la alberca. Una unidad equivale a un metro.</p>
       <a target="_blank" href={__NAVARRO_PDF__+'#page=26'}>Planta · figura 3 <ArrowUpRight/></a>
       <a target="_blank" href={__NAVARRO_PDF__+'#page=31'}>Alzados · figuras 9 y 10 <ArrowUpRight/></a>
-      <a target="_blank" href="/documentos/Inventario.pdf">Inventario · 73 fichas <ArrowUpRight/></a>
+      <a target="_blank" href={import.meta.env.BASE_URL + 'documentos/Inventario.pdf'}>Inventario · 73 fichas <ArrowUpRight/></a>
       <p>El trazado es aproximado. Se ensayan los alzados perdidos, cubiertas, decoración, vegetación y acabados. El paisaje ilustra la caída hacia el Alamín, sin reconstruir la ciudad ni el relieve histórico.</p>
-      <p>Selecciona un elemento para consultar su evidencia. En Explorar, arrastra para mirar, usa WASD para moverte y Q/E para bajar o subir. La cámara atraviesa los muros.</p><small>Materiales de Poly Haven · CC0</small><a target="_blank" href="/creditos.txt">Créditos de las texturas <ArrowUpRight/></a></>}
+      <p>Selecciona un elemento para consultar su evidencia. En Explorar, arrastra para mirar, usa WASD para moverte y Q/E para bajar o subir. La cámara atraviesa los muros.</p><small>Materiales de Poly Haven · CC0</small><a target="_blank" href={import.meta.env.BASE_URL + 'creditos.txt'}>Créditos de las texturas <ArrowUpRight/></a></>}
    </aside>}
    {view==='walk'&&<div className="pad">{[['KeyA',ArrowLeft],['KeyW',ArrowUp],['KeyS',ArrowDown],['KeyD',ArrowRight]].map(([k,I])=><button key={k} aria-label={k} onPointerDown={e=>{e.currentTarget.setPointerCapture(e.pointerId);api.current.key(k,true)}} onLostPointerCapture={()=>api.current.key(k,false)}><I/></button>)}</div>}
    <div className="tips">{state.failed?'Error al exportar':state.error?'Falta alguna textura':measuring?distance?'Distancia '+distance[0].toFixed(2)+' m  ·  Altura '+distance[1].toFixed(2)+' m':'Selecciona dos puntos del edificio':view==='walk'?'WASD · Mover   /   Q E · Altura   /   Arrastrar · Mirar':cut<23?'Sección a '+cut.toFixed(1)+' m':''}</div>

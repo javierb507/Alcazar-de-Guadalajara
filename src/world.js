@@ -3,7 +3,7 @@ import * as T from 'three'
 export function materials(manager){
  const out={},loader=new T.TextureLoader(manager)
  function tex(name,color=false){
-   const t=loader.load('/maps/'+name+'.jpg')
+   const t=loader.load(import.meta.env.BASE_URL + 'maps/' + name+'.jpg')
    if(color){t.colorSpace=T.SRGBColorSpace;t.userData.mimeType='image/jpeg'}
    t.wrapS=t.wrapT=T.RepeatWrapping
    t.anisotropy=6

@@ -4,7 +4,7 @@ import {defineConfig} from 'vite'
 export default defineConfig({
   define: {
     __NAVARRO_PDF__: JSON.stringify(existsSync('public/documentos/NP.pdf')
-      ? '/documentos/NP.pdf'
+      ? './documentos/NP.pdf'
       : 'https://digital.csic.es/bitstream/10261/13079/1/alcazar_guadalajara__navarro_palazon.pdf')
   },
   build:{rollupOptions:{output:{
