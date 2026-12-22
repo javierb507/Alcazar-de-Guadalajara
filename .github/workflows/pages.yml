@@ -24,13 +24,10 @@ jobs:
           node-version: 24
           cache: npm
       - uses: actions/configure-pages@v6.0.0
-        id: pages
       - run: npm ci
       - name: Compilar el visor y verificar los archivos públicos
-        env:
-          BASE_PATH: ${{ steps.pages.outputs.base_path }}
         run: |
-          npm run build -- --base "${BASE_PATH}/"
+          npm run build -- --base ./
           node scripts/verificar-murallas.mjs
           test -s dist/geo/foto-casco.jpg
           test -s dist/geo/plano-casco.jpg

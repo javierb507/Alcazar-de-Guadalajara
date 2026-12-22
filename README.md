@@ -2,7 +2,7 @@
 
 Visor de arqueología virtual del Alcázar Real. Compara los restos visibles en la ortofoto de Guadalajara con una hipótesis del palacio del siglo XIV, explora el patio y consulta las evidencias de cada conjunto.
 
-[**Abrir el visor 3D**](https://javierb507.github.io/Alc-zar-de-Guadalajara/) · [**Comparar los restos y la reconstrucción en el mapa**](https://javierb507.github.io/Alc-zar-de-Guadalajara/#mapa) · [**Explorar las murallas**](https://javierb507.github.io/Alc-zar-de-Guadalajara/#murallas)
+[**Abrir el visor 3D**](https://javierb507.github.io/Alcazar-de-Guadalajara/) · [**Comparar los restos y la reconstrucción en el mapa**](https://javierb507.github.io/Alcazar-de-Guadalajara/#mapa) · [**Explorar las murallas**](https://javierb507.github.io/Alcazar-de-Guadalajara/#murallas)
 
 ![Comparación de la ortofoto y la reconstrucción](entregas/Comparacion-Guadalajara.jpg)
 
@@ -11,8 +11,8 @@ Visor de arqueología virtual del Alcázar Real. Compara los restos visibles en 
 Con Node.js 22.12 o posterior y Git, ejecuta en una terminal
 
 ```sh
-git clone https://github.com/javierb507/Alc-zar-de-Guadalajara.git
-cd Alc-zar-de-Guadalajara
+git clone https://github.com/javierb507/Alcazar-de-Guadalajara.git
+cd Alcazar-de-Guadalajara
 npm ci
 npm run dev -- --port 5184 --strictPort
 ```
@@ -21,7 +21,7 @@ Abre [la maqueta](http://127.0.0.1:5184/) o [el mapa](http://127.0.0.1:5184/#map
 
 ## Mapa de Guadalajara
 
-[Abre el mapa 3D](https://javierb507.github.io/Alc-zar-de-Guadalajara/#mapa) y arrastra el tirador para comparar la fotografía aérea con la hipótesis del palacio. En **Capas** puedes mostrar el callejero, el trazado de los restos, los edificios y las curvas cada 5 m. La vista cenital orienta el mapa al norte. El pie muestra las coordenadas del centro. Para iniciar el servidor en el Mac, abre [Abrir.command](Abrir.command) y pulsa **Mapa 3D**.
+[Abre el mapa 3D](https://javierb507.github.io/Alcazar-de-Guadalajara/#mapa) y arrastra el tirador para comparar la fotografía aérea con la hipótesis del palacio. En **Capas** puedes mostrar el callejero, el trazado de los restos, los edificios y las curvas cada 5 m. La vista cenital orienta el mapa al norte. El pie muestra las coordenadas del centro. Para iniciar el servidor en el Mac, abre [Abrir.command](Abrir.command) y pulsa **Mapa 3D**.
 
 El recorte de 5,1 km de lado se centra en ETRS89 / UTM 30N (485685 E, 4498615 N). Utiliza el [MDT de 5 m del IGN](https://servicios.idee.es/wcs-inspire/mdt?service=WCS&request=GetCapabilities), [ortofoto PNOA](https://pnoa.ign.es/web/portal/pnoa-imagen/ortofotos-pnoa-maxima-actualidad) y el [callejero IGN](https://www.ign.es/wms-inspire/ign-base?SERVICE=WMS&REQUEST=GetCapabilities). El vuelo del Alcázar corresponde a julio de 2024 y tiene 25 cm por píxel. La malla de visualización se espacia a 15 m en la periferia y las curvas interpolan cotas suavizadas. Se han representado 14.896 partes de edificios en un radio de 1,55 km con [datos INSPIRE del Catastro](https://www.catastro.hacienda.gob.es/webinspire/) de agosto de 2026. La altura estimada usa 3,1 m por planta.
 
@@ -29,7 +29,7 @@ La capa de restos traza sobre la ortofoto algunos tramos visibles y cubiertas mo
 
 ## Murallas de la ciudad
 
-[**Ver las murallas sobre la Guadalajara actual**](https://javierb507.github.io/Alc-zar-de-Guadalajara/#murallas). Abre **Frente sur**, conserva el siglo XIV y pulsa **+ Comparar**. Elige el XVII para ver el desplazamiento del frente hacia la Carrera o **Actualidad** para identificar los restos. El cambio de fecha mantiene la cámara. Puedes alternar **Calles** y **Ortofoto**, ajustar la opacidad y pulsar **3D** para inclinar la vista. En **Capas** puedes ocultar los edificios.
+[**Ver las murallas sobre la Guadalajara actual**](https://javierb507.github.io/Alcazar-de-Guadalajara/#murallas). Abre **Frente sur**, conserva el siglo XIV y pulsa **+ Comparar**. Elige el XVII para ver el desplazamiento del frente hacia la Carrera o **Actualidad** para identificar los restos. El cambio de fecha mantiene la cámara. Puedes alternar **Calles** y **Ortofoto**, ajustar la opacidad y pulsar **3D** para inclinar la vista. En **Capas** puedes ocultar los edificios.
 
 ![Las murallas sobre el callejero de Guadalajara](entregas/Murallas-Guadalajara.jpg)
 
@@ -52,7 +52,7 @@ Las [20 fichas](src/walls.js) expresan los vértices en metros al este y al sur 
 
 ## Reconstrucción virtual del palacio del siglo XIV
 
-Abre [el visor web](https://javierb507.github.io/Alc-zar-de-Guadalajara/) o inicia [Abrir.command](Abrir.command) en macOS. El modelo explora la planta de Navarro Palazón con incertidumbres explícitas. Incluye una variante de la terraza oriental. El resto de fases queda pendiente.
+Abre [el visor web](https://javierb507.github.io/Alcazar-de-Guadalajara/) o inicia [Abrir.command](Abrir.command) en macOS. El modelo explora la planta de Navarro Palazón con incertidumbres explícitas. Incluye una variante de la terraza oriental. El resto de fases queda pendiente.
 
 [Guía, decisiones y limitaciones](entregas/README.md) · [Blender](entregas/Al-Faray-XIV.blend) · [GLB](entregas/Al-Faray-XIV.glb) · [Sección](entregas/Seccion-XIV.pdf) · [Registro](entregas/Registro-XIV.json)
 
