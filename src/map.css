@@ -141,3 +141,28 @@ input.geo-split{position:absolute;top:50%;margin:0;transform:translateY(-50%);le
   .pilot-controls .wall-opacity{margin:9px 0}
   .pilot-controls .pilot-info{margin-top:5px}
 }
+
+.ring-overview,.ring-overview svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.ring-overview path{fill:none;stroke:#ffd78c;stroke-width:3.5;stroke-dasharray:6 5;stroke-linecap:round;filter:drop-shadow(0 1px 2px #351802)}
+.ring-overview [data-line="S02"]{stroke:#fff2cf;stroke-dasharray:none}
+.ring-overview button{position:absolute;transform:translate(-50%,-125%);pointer-events:auto;background:#fffdf5;box-shadow:0 2px 9px #18170755;padding:7px 12px;font-size:13px;font-weight:600;white-space:nowrap}
+.ring-overview button[hidden]{display:none}
+.ring-overview button:after{content:'';position:absolute;top:100%;border:6px solid transparent;border-top-color:#fffdf5}
+.ring-overview button:hover{background:#ffdf9e}
+.pilot-controls .wall-heading{font-size:21px;padding-bottom:5px;text-align:left}
+.pilot-controls .ring-links{display:flex;justify-content:space-between;margin-top:8px}
+.pilot-controls .ring-links button{color:#385645;padding:5px;font-size:13px;gap:5px}
+.ring-nav button{padding-inline:13px}
+@media(max-width:900px){
+  .ring-overview button{font-size:11px;padding:5px 7px}
+  .geo .ring-nav{width:calc(100% - 20px)}
+  .ring-nav button{flex:1;padding:8px 2px}
+  .pilot-controls .wall-heading{font-size:18px}
+  .pilot-controls .ring-links{margin-top:4px}
+  .pilot-controls .ring-links button{font-size:12px;padding:2px}
+}
+@media(max-width:490px){
+  .geo .ring-nav{display:grid;grid-template-columns:repeat(3,1fr)}
+  .geo .ring-nav button{flex-direction:row;font-size:11px;gap:4px}
+  .geo .ring-nav svg{width:15px;height:15px}
+}

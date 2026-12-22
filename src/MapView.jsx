@@ -1,46 +1,88 @@
 import React,{useEffect,useRef,useState} from 'react'
-import {ArrowLeft,BrickWall,Building2,Castle,ChevronLeft,ChevronRight,Columns2,Compass,Info,Landmark,Layers3,LocateFixed,Map,MapPin,Minus,Mountain,Plus,Satellite,Waves,X} from 'lucide-react'
+import {ArrowLeft,BrickWall,Building2,Castle,ChevronDown,ChevronUp,ChevronLeft,ChevronRight,Columns2,Compass,Info,Landmark,Layers3,LocateFixed,Map,MapPin,Minus,Mountain,Plus,Satellite,Waves,X} from 'lucide-react'
 import {startMap} from './geo'
 import WallLayer from './WallLayer'
 import {dimensions} from './rampart'
 import {references} from './walls'
 import './map.css'
 
-const frontViews=[['bejanque','Bejanque',Castle],['walkway','Calnuevas',BrickWall],['market','Mercado',Landmark],['front','Tramo completo',Map]]
 const modes=[['now','Restos',Landmark],['compare','Comparar',Columns2],['then','Siglo XIV',Castle],['walls','Murallas',BrickWall]]
 const sectors=[['walls','Recinto',BrickWall],['south','Frente sur',Landmark],['east','Alamín',Mountain],['west','San Antonio',Castle],['north','Alcázar',LocateFixed]]
 const places=[['site','Alcázar',LocateFixed],['center','Casco histórico',Building2],['valley','Alamín',Mountain],['river','Henares',Waves]]
 
-function RampartControls({options,change,panel,setPanel}){
-  const {walk,showWall}=options
-  return <aside className={'wall-controls pilot-controls'+(panel?' secondary':'')}>
-    <button className="back-traces" onClick={()=>location.hash='murallas'}><ArrowLeft/>Mapa por siglos</button>
-    <h2>Frente de Calnuevas</h2>
-    <small>Siglo XIV · Alzado hipotético E5</small>
-    <label className="wall-opacity">Altura del adarve
-      <input type="range" min={dimensions.min} max={dimensions.max} step=".5" value={walk} disabled={!showWall} onChange={e=>change({walk:+e.target.value})}/>
-      <span>{walk.toLocaleString('es')} m</span>
-    </label>
-    <div className="geo-modes">
-      <button aria-pressed={showWall} onClick={()=>change({showWall:true})}><BrickWall/>Muralla</button>
-      <button aria-pressed={!showWall} onClick={()=>change({showWall:false})}>Ciudad actual</button>
-    </div>
-    <button className="pilot-info" onClick={()=>setPanel('pilot')}><Info/>Cómo se reconstruyó</button>
-  </aside>
+const ringViews=[['ring','Recinto',BrickWall],['market','Mercado',Landmark],['bejanque','Bejanque',Castle],['postigo','Alamín',Castle],['madrid','Alcallería',Landmark],['feria','Álvar Fáñez',Castle]]
+const ringStops=[
+  ...ringViews,['royal','Alcázar Real'],['east','Barranco del Alamín'],['bernardas','Las Bernardas'],
+  ['west','Ronda de San Antonio'],['corner','Cubo de Santo Domingo'],['walkway','Calnuevas'],['front','Frente sur completo']
+]
+const readings={
+  ring:['La cerca de Guadalajara','Los trazos discontinuos indican recorridos propuestos. Los huecos en las Bernardas y ante el Alcázar señalan enlaces sin localizar.',['plan','general','access']],
+  market:['Puerta del Mercado','Se ensaya un acceso en recodo dentro de la torre en proa. La apertura más directa que aparece en planos posteriores corresponde a la reforma del XVI.',['gate','marketTurn','reform']],
+  bejanque:['Puerta de Bejanque','El arco conservado y la foto de 1884 orientan la relación entre el cuerpo cuadrangular y la torre pentagonal. Su alzado medieval es aproximado.',['gates','trench']],
+  postigo:['Postigo del Alamín','El portillo queda junto a una torre cuadrada sobre el barranco. La guía describe más de 20 m en la fachada exterior conservada. El desnivel y el paso medievales requieren levantamiento.',['access','alaminTower','plan']],
+  feria:['Puerta de Álvar Fáñez','La guía propone una entrada lateral en recodo. También se ha planteado un paso junto a la torre. Aquí se ensaya la primera lectura. La guía fecha en 1617 la apertura de otra puerta más arriba. Se omite en esta fase.',['feriaGate','gates','access']],
+  madrid:['Puerta de la Alcallería','En la calle Madrid se identificó un encuentro de muralla y torreón sur. La apertura documentada en 1550 es posterior. El arco y su posición para el XIV son conjeturales.',['campus','access','court']],
+  royal:['Alcázar Real','Se integra la maqueta del palacio del siglo XIV. La conexión con la cerca queda abierta. Se excluye el cierre exterior propuesto para el XV.',['court','view','plan']],
+  east:['Barranco del Alamín','El lienzo sigue el borde del barranco de forma aproximada. Los restos dispersos no fijan todos los quiebros.',['plan','general']],
+  bernardas:['Las Bernardas','Quedan separados los extremos de Doctor Creus y Bejanque hasta identificar la esquina del torreón de San Bernardo.',['general','trench']],
+  corner:['Cubo de Santo Domingo','Se documentó un cubo de algo más de cinco metros de diámetro junto al cambio de dirección. Se propone un diámetro de 5,3 m en el quiebro occidental. La altura, el remate y la posición exacta siguen abiertos.',['corner','masonry','topo']],
+  west:['Ronda de San Antonio','La ronda y el borde de la terraza orientan la traza occidental entre el Infantado y Santo Domingo.',['plan','general','topo']],
+  walkway:['Calnuevas','La traza sigue la ronda medieval hacia Bejanque. El foso discurría más al sur, por La Mina.',['trench','topo']],
+  front:['Frente sur','El trazado une los sectores de Mercado y Bejanque siguiendo Calnuevas, antes de las reformas de la Carrera.',['trench','topo','gate']]
 }
 
-function PilotInfo({close}){
+function RingControls({options,change,panel,setPanel,go,stop}){
+  const {walk,showWall,proposals}=options
+  const [fold,setFold]=useState(false)
+  const [title]=readings[stop]
+  return <>
+    <div hidden className="ring-overview">
+      <svg aria-hidden="true">
+        {(proposals?['E02','E06','E05','O02','O03','S02']:['S02']).map(id=><path key={id} data-line={id}/>)}
+      </svg>
+      {ringViews.slice(1).map(([id,name])=>(id!=='madrid'||proposals)&&
+        <button key={id} data-gate={id} aria-label={'Ver '+name} onClick={()=>go(id)}>{name}</button>)}
+    </div>
+    <aside className={'wall-controls pilot-controls'+(panel?' secondary':'')}>
+      <button className="wall-heading" aria-expanded={!fold} onClick={()=>setFold(!fold)}>
+        {stop==='ring'?'Murallas de la ciudad':title}{fold?<ChevronDown/>:<ChevronUp/>}
+      </button>
+      {!fold&&<>
+        <small>Siglo XIV · Alzado hipotético E5</small>
+        <select aria-label="Recorrer el recinto" value={stop} onChange={e=>go(e.target.value)}>
+          {ringStops.map(([id,name])=><option key={id} value={id} disabled={!proposals && ['madrid','west','east','bernardas','corner'].includes(id)}>{name}</option>)}
+        </select>
+        <label className="wall-check"><input type="checkbox" checked={proposals} disabled={!showWall} onChange={e=>change({proposals:e.target.checked})}/>Trazas dudosas y Alcallería</label>
+        <label className="wall-opacity">Altura del adarve
+          <input type="range" min={dimensions.min} max={dimensions.max} step=".5" value={walk} disabled={!showWall} onChange={e=>change({walk:+e.target.value})}/>
+          <span>{walk.toLocaleString('es')} m</span>
+        </label>
+        <div className="geo-modes">
+          <button aria-pressed={showWall} onClick={()=>change({showWall:true})}><BrickWall/>Muralla</button>
+          <button aria-pressed={!showWall} onClick={()=>change({showWall:false})}>Ciudad actual</button>
+        </div>
+        <div className="ring-links">
+          <button className="back-traces" onClick={()=>location.hash='murallas'}><ArrowLeft/>Por siglos</button>
+          <button onClick={()=>setPanel('pilot')}><Info/>Fuentes</button>
+        </div>
+      </>}
+    </aside>
+  </>
+}
+
+function RingInfo({close,stop}){
+  const [title,description,sources]=readings[stop]
   return <aside className="geo-info wall-info">
     <button className="close" aria-label="Cerrar ficha" onClick={close}><X/></button>
-    <small>S01 · S02 · E01</small>
-    <h2>La cerca del siglo XIV</h2>
-    <p>La maqueta sigue el recorrido aproximado de Calnuevas sobre el terreno actual. El arco y los dos cuerpos de Bejanque se inspiran en la descripción y la fotografía de 1884. En Mercado solo se sugiere el volumen de la torre en proa.</p>
-    <p>El adarve es el paso de ronda. Su altura inicial de 8 m, el ancho de 2,4 m del muro, los remates y la disposición de los accesos son hipótesis visuales E5. Puedes cambiar la altura para estudiar la silueta.</p>
-    <p>En Capas puedes superponer los edificios actuales. Al coincidir con la traza histórica pueden ocultar parte de la muralla.</p>
-    <h4>Referencias</h4>
-    {['gates','gate','topo'].map(id=>{
-      const [name,,url,page]=references[id]
-      return <a key={id} href={url+'#page='+page} target="_blank" rel="noreferrer">{name}</a>
+    <small>Guadalajara · Siglo XIV</small>
+    <h2>{title}</h2>
+    <p>{description}</p>
+    <p>La posición de las torres conservadas y la traza de Calnuevas orientan el dibujo. Al desactivar los trazados conjeturales se ocultan los lienzos de posición incierta y la propuesta de la Alcallería.</p>
+    <p>Los volúmenes son hipótesis E5 sobre el relieve actual. Se generaliza a la cerca el ancho aproximado de 2,5 m descrito en el estudio de Santo Domingo. El adarve inicial de 8 m, los giros y los remates son hipótesis.</p>
+    <h4>Referencias de este sector</h4>
+    {[...new Set([...sources,'masonry'])].map(id=>{
+      const [name,date,url,page]=references[id]
+      return <a key={id} href={url+'#page='+page} target="_blank" rel="noreferrer"><span>{name}<br/><small>{date}</small></span></a>
     })}
   </aside>
 }
@@ -75,7 +117,7 @@ export default function MapView({params,brand}){
   const startWalls=location.hash==='#murallas'
   const [status,setStatus]=useState({})
   const [panel,setPanel]=useState('')
-  const [options,setOptions]=useState({mode:startPilot?'rampart':startWalls?'walls':'compare',split:50,street:startWalls,buildings:!startPilot,walk:dimensions.height,showWall:true,previous:{street:true,buildings:true},traces:true,contours:false,
+  const [options,setOptions]=useState({mode:startPilot?'rampart':startWalls?'walls':'compare',split:50,street:startWalls,buildings:!startPilot,walk:dimensions.height,showWall:true,proposals:true,previous:{street:true,buildings:true},traces:true,contours:false,
     first:14,second:0,guesses:true,alternative:'both',opacity:100})
   const {mode,split,street,buildings,traces}=options
   const pilot=mode==='rampart'
@@ -138,7 +180,7 @@ export default function MapView({params,brand}){
         <div className="geo-divider"><span><ChevronLeft/><ChevronRight/></span></div>
         <input aria-label="Posición de comparación" className="geo-split" type="range" min="0" max="100" step=".1" value={split} onChange={e=>change({split:+e.target.value})}/>
       </>}
-      {pilot?<RampartControls {...{options,change,panel,setPanel}}/>:walls?<WallLayer {...{overlay,options,change,panel,setPanel,api}}/>:<div className="geo-key">
+      {pilot?<RingControls {...{options,change,panel,setPanel,go}} stop={status.ringView||'ring'}/>:walls?<WallLayer {...{overlay,options,change,panel,setPanel,api}}/>:<div className="geo-key">
         {mode!=='then'&&<div>{traces&&<i/>}Restos · 2024</div>}
         {mode!=='now'&&<div>Hipótesis · siglo XIV</div>}
       </div>}
@@ -161,9 +203,9 @@ export default function MapView({params,brand}){
         <label><input type="checkbox" checked={options.contours} onChange={e=>change({contours:e.target.checked})}/>Curvas de nivel cada 5 m</label>
         <small>Los volúmenes urbanos usan alturas estimadas. {pilot?'Los edificios actuales pueden ocultar la muralla.':'El trazado se aprecia al acercarse al Alcázar en la vista de restos.'}</small>
       </aside>}
-      {(panel==='pilot'||(pilot&&panel==='info'))&&<PilotInfo close={()=>setPanel('')}/>}
+      {(panel==='pilot'||(pilot&&panel==='info'))&&<RingInfo stop={status.ringView||'ring'} close={()=>setPanel('')}/>}
       {!pilot&&panel==='info'&&<GeoInfo close={()=>setPanel('')}/>}
-      <nav aria-label="Encuadres del mapa">{(pilot?frontViews:walls?sectors:places).map(([id,name,Icon])=><button key={id} onClick={()=>go(id)}><Icon/>{name}</button>)}</nav>
+      <nav className={pilot?'ring-nav':''} aria-label="Encuadres del mapa">{(pilot?ringViews:walls?sectors:places).map(([id,name,Icon])=><button disabled={pilot&&id==='madrid'&&!options.proposals} aria-pressed={pilot?status.ringView===id:undefined} key={id} onClick={()=>go(id)}><Icon/>{name}</button>)}</nav>
       {options.contours&&<div className="geo-contours">Curvas · 5 m</div>}
       <div className="geo-scale"/>
       <footer><span className="geo-pos"/><span>© IGN · PNOA · MDT05 · D. G. del Catastro</span></footer>

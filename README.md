@@ -2,7 +2,7 @@
 
 Visor de arqueología virtual del Alcázar Real. Compara los restos visibles en la ortofoto de Guadalajara con una hipótesis del palacio del siglo XIV, explora el patio y consulta las evidencias de cada conjunto.
 
-[**Abrir el visor 3D**](https://javierb507.github.io/Alcazar-de-Guadalajara/) · [**Comparar los restos y la reconstrucción en el mapa**](https://javierb507.github.io/Alcazar-de-Guadalajara/#mapa) · [**Explorar las murallas**](https://javierb507.github.io/Alcazar-de-Guadalajara/#murallas)
+[**Abrir el visor 3D**](https://javierb507.github.io/Alcazar-de-Guadalajara/) · [**Comparar los restos y la reconstrucción en el mapa**](https://javierb507.github.io/Alcazar-de-Guadalajara/#mapa) · [**Recinto en 3D**](https://javierb507.github.io/Alcazar-de-Guadalajara/#murallas-3d) · [**Explorar las murallas**](https://javierb507.github.io/Alcazar-de-Guadalajara/#murallas)
 
 ![Comparación de la ortofoto y la reconstrucción](entregas/Comparacion-Guadalajara.jpg)
 
@@ -35,17 +35,25 @@ La capa de restos traza sobre la ortofoto algunos tramos visibles y cubiertas mo
 
 La vista inicial representa el siglo XIV sobre el terreno actual. Los puntos verdes identifican lugares con restos visibles hoy. El trazo continuo identifica la muralla documentada, el punteado indica el foso y las rayas señalan hipótesis. Pulsa una línea o un marcador para leer su ficha, o escógelo en la lista y pulsa **Centrar en el mapa**. En comparación, el color indica en qué fases aparece el elemento y si hay un cambio registrado. Una ausencia puede deberse a falta de documentación. Cada siglo admite elementos que solo existieron durante parte de ese periodo.
 
-### Maqueta 3D del frente de Calnuevas
+### Recinto y puertas del siglo XIV en 3D
 
-[**Abrir Bejanque y la muralla en 3D**](https://javierb507.github.io/Alcazar-de-Guadalajara/#murallas-3d). Desde el mapa por siglos, pulsa **Muralla 3D · siglo XIV**. Los cuatro encuadres muestran Bejanque, el quiebro de Calnuevas, Mercado y el tramo completo. Cambia entre **Muralla** y **Ciudad actual** para mantener la cámara sobre el mismo lugar. En **Capas** puedes activar edificios, callejero y curvas de nivel.
+[**Recorrer las murallas en 3D**](https://javierb507.github.io/Alcazar-de-Guadalajara/#murallas-3d). Pulsa una de las cinco etiquetas del mapa para acercarte a la puerta. **Recinto** devuelve la vista general. El selector añade el Alcázar, los barrancos, el cubo de Santo Domingo y el frente sur. **Fuentes** explica cada propuesta. Alterna **Muralla** y **Ciudad actual** para comparar desde la misma posición. En **Capas** puedes mostrar edificios actuales, callejero y curvas de nivel.
 
-![Hipótesis de la torre y puerta de Bejanque sobre la ciudad actual](entregas/Calnuevas-3D.jpg)
+![La cerca urbana del siglo XIV sobre Guadalajara](entregas/Recinto-3D.jpg)
 
-El [modelo paramétrico](src/rampart.js) toma el eje aproximado S02 y recorre unos 373 m en planta desde Mercado (S01) hasta Bejanque (E01). La fotointerpretación y las fuentes de las fichas orientan el dibujo. La [ficha de la Junta, p. 6](https://cultura.castillalamancha.es/sites/default/files/2023-09/3.LAS%20MURALLAS%20DE%20GUADALAJARA.pdf#page=6) proporciona la descripción de los dos cuerpos de Bejanque y una fotografía de 1884. Para Mercado se propone únicamente un volumen en proa. Queda pendiente el paso en recodo.
+El [modelo paramétrico](src/rampart.js) reutiliza seis ejes de la cartografía por siglos. Suman unos 2,35 km dibujados en planta, incluidos los encuentros propuestos con las puertas. Esta longitud describe la maqueta. La longitud histórica completa sigue abierta. Los tramos discontinuos del plano general indican trazas conjeturales. Desactiva **Trazas dudosas y Alcallería** para ocultarlas junto con el acceso norte y el emplazamiento propuesto del cubo. Permanecen Calnuevas, cuatro conjuntos de acceso y el palacio.
 
-**El alzado completo es una hipótesis E5.** El muro se apoya en el relieve actual. Se ha elegido un ancho de 2,4 m y una altura inicial de 8 m hasta el adarve. El control de 6 a 11 m permite explorar la escala visual. El intervalo, las alturas de las torres, el arco, las almenas y los materiales son decisiones de modelado, pendientes de contrastar con mediciones. La opción de ciudad actual usa un recorte PNOA de 512 m de lado centrado en 486210 E, 4497920 N (ETRS89 / UTM 30N).
+| Acceso | Forma ensayada y límites |
+| --- | --- |
+| Mercado | Torre en proa con entrada lateral y giro hacia la villa. Se distingue de la reforma del XVI estudiada por [Pradillo y Martínez, pp. 438–444](https://toledoislamico.org/wp-content/uploads/2023/05/Pradillo-MartinezPuertaMercadoGuada-0555.pdf#page=10). El cubo próximo se sitúa de forma orientativa en el quiebro occidental según las [láminas 3 y 4](https://toledoislamico.org/wp-content/uploads/2023/05/Pradillo-MartinezPuertaMercadoGuada-0555.pdf#page=21). |
+| Bejanque | Arco, cuerpo cuadrangular y torre en proa. La [ficha de la Junta, p. 6](https://cultura.castillalamancha.es/sites/default/files/2023-09/3.LAS%20MURALLAS%20DE%20GUADALAJARA.pdf#page=6) recoge la fotografía de 1884, posterior a la fase dibujada. |
+| Postigo del Alamín | Portillo lateral protegido por una torre cuadrada junto al puente. Se toma como referencia la [guía municipal, pp. 2 y 4](https://turismo.guadalajara.es/resources/doc/portal/2025/11/13/guia-del-monmento-del-torreon-del-alamin-de-guadalajara.pdf#page=4). La altura exterior depende del terreno. |
+| Alcallería | Un arco y un flanco meridional de posición incierta. La [Universidad de Alcalá, pp. 2–3](https://portalcomunicacion.uah.es/export/sites/portalcomunicacion/.galleries/Documentos-K2/211013_HallazgosCampusCristinas.pdf#page=2) documenta el encuentro con el torreón sur en la calle Madrid y menciona una apertura en 1550. La forma del XIV es conjetural. |
+| Álvar Fáñez | Se ensaya un paso en recodo interior según la [guía municipal, p. 4](https://turismo.guadalajara.es/resources/doc/portal/2025/11/13/guia-del-monumento-del-torreon-de-alvar-fanez-de-guadalajara.pdf#page=4). Sigue abierta la alternativa de un acceso adyacente. La apertura posterior de 1617 se excluye de esta fase. |
 
-Ejecuta `node scripts/verificar-frente.mjs` para comprobar los extremos, el hueco de paso y tres alturas. Los demás sectores conservan sus trazas en el mapa por siglos.
+**Todo el alzado es una hipótesis E5.** Se ha generalizado el ancho aproximado de 2,5 m descrito en el estudio de Santo Domingo (p. 443). Las alturas de las torres, los remates, los materiales y los giros son decisiones de modelado. El control de 6 a 11 m del adarve parte de 8 m para explorar la escala visual. El terreno es actual. La ortofoto PNOA de detalle abarca 1.024 m de lado y está centrada en 486055 E, 4498200 N (ETRS89 / UTM 30N).
+
+El modelo deja abiertas las uniones junto a las Bernardas y al Alcázar. Se excluyen el cierre exterior del XV y la cerca moderna de la Carrera. Ejecuta `node scripts/verificar-frente.mjs` para comprobar los cinco pasos, los giros, la selección de trazas y tres alturas.
 
 ### Cobertura y lagunas
 
@@ -60,7 +68,7 @@ Ejecuta `node scripts/verificar-frente.mjs` para comprobar los extremos, el huec
 
 El dibujo es una interpretación manual sobre el callejero IGN y la ortofoto PNOA. Se contrastaron los sectores con la [ficha municipal 2 del PERIM](https://drive.guadalajara.es/datos/Obras_urbanismo/2026_-_PERIM-Casco-Historico-y-barrios-colindantes/PERIM-CH_Doc_D6_ELEMENTOS_PROTEGIDOS_20260512_signed.pdf#page=3) y la [síntesis de la Junta, pp. 2–7](https://cultura.castillalamancha.es/sites/default/files/2023-09/3.LAS%20MURALLAS%20DE%20GUADALAJARA.pdf#page=2). Para el sur se usaron [Cuadrado y Crespo, pp. 71–76, lámina 1](https://ieecc.es/wp-content/uploads/2024/07/07-el-ter.pdf#page=10) y [Pradillo y Martínez, pp. 439–440 y lámina 6](https://toledoislamico.org/wp-content/uploads/2023/05/Pradillo-MartinezPuertaMercadoGuada-0555.pdf#page=11). El plano de 1880 se consultó a través de la restitución publicada en 2012. Los portales de referencia se contrastaron con [CartoCiudad](https://www.cartociudad.es/). Las fichas separan la fecha de la fuente y el periodo interpretado.
 
-Las [20 fichas](src/walls.js) expresan los vértices en metros al este y al sur de la esquina noroeste de la hoja de 1.800 m del casco. En ETRS89 / UTM 30N, E = 485100 + x y N = 4499200 − y. El visor interpola cada 5 m sobre el MDT actual y dibuja por encima de las cubiertas para mantener visible la traza. La posición histórica es aproximada y el grosor en pantalla es simbólico. Las alturas históricas quedan pendientes de medición. La vista 3D de Calnuevas permite ensayar alturas hipotéticas por separado. Ejecuta `node scripts/verificar-murallas.mjs` para comprobar los datos y las comparaciones.
+Las [20 fichas](src/walls.js) expresan los vértices en metros al este y al sur de la esquina noroeste de la hoja de 1.800 m del casco. En ETRS89 / UTM 30N, E = 485100 + x y N = 4499200 − y. El visor interpola cada 5 m sobre el MDT actual y dibuja por encima de las cubiertas para mantener visible la traza. La posición histórica es aproximada y el grosor en pantalla es simbólico. Las alturas históricas quedan pendientes de medición. La vista 3D del recinto permite ensayar alturas hipotéticas por separado. Ejecuta `node scripts/verificar-murallas.mjs` para comprobar los datos y las comparaciones.
 
 ## Reconstrucción virtual del palacio del siglo XIV
 

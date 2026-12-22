@@ -10,6 +10,12 @@ const mercado='https://toledoislamico.org/wp-content/uploads/2023/05/Pradillo-Ma
 const catalog='https://drive.guadalajara.es/datos/Obras_urbanismo/2026_-_PERIM-Casco-Historico-y-barrios-colindantes/PERIM-CH_Doc_D6_ELEMENTOS_PROTEGIDOS_20260512_signed.pdf'
 const navarro='https://digital.csic.es/bitstream/10261/13079/1/alcazar_guadalajara__navarro_palazon.pdf'
 export const references={
+  corner:['Pradillo y Martínez · pp. 443–444 y láms. 3–4','2010, con plano de 1846',mercado,21],
+  masonry:['Pradillo y Martínez · pp. 443–444','Estudio arqueológico de 2010',mercado,15],
+  feriaGate:['Ayuntamiento · Torreón de Álvar Fáñez, p. 4','Guía municipal sobre los planos de 1846','https://turismo.guadalajara.es/resources/doc/portal/2025/11/13/guia-del-monumento-del-torreon-de-alvar-fanez-de-guadalajara.pdf',4],
+  alaminTower:['Ayuntamiento · Torreón del Alamín, p. 4','Guía municipal del monumento','https://turismo.guadalajara.es/resources/doc/portal/2025/11/13/guia-del-monmento-del-torreon-del-alamin-de-guadalajara.pdf',4],
+  campus:['Universidad de Alcalá · Campus de Las Cristinas, pp. 2–3','Hallazgo comunicado en 2021','https://portalcomunicacion.uah.es/export/sites/portalcomunicacion/.galleries/Documentos-K2/211013_HallazgosCampusCristinas.pdf',2],
+  marketTurn:['Pradillo y Martínez · pp. 438–439 y 444','2010',mercado,10],
   plan:['Ayuntamiento · PERIM, ficha 2, p. 3','2026',catalog,3],
   general:['Junta de Castilla-La Mancha · pp. 2–5','Sin fecha en la ficha',junta,2],
   gates:['Junta · Bejanque y Álvar Fáñez, pp. 6–7','Foto de 1884 y síntesis posterior',junta,6],
@@ -74,13 +80,13 @@ export const walls=[
     status:'Sin confirmación en los sondeos de la puerta',level:'E5',uncertainty:'alta',refs:['trench','general'],
     note:'Se propone que la vaguada llegaba al barranco. Los sondeos de Bejanque tuvieron profundidad limitada. Se deja abierta la desembocadura.'
   },{
-    id:'E04',name:'Torreón del Alamín',label:'Alamín',type:'Torre',points:[[1230,911]],
+    id:'E04',name:'Torreón del Alamín',label:'Alamín',type:'Torre',points:[[1232,915]],
     range:[13,21],phase:'Entorno de finales del XIII hasta hoy',
-    status:'Torre conservada junto al puente',level:'E3',uncertainty:'baja',refs:['access','plan'],
+    status:'Torre conservada junto al puente',level:'E3',uncertainty:'baja',refs:['access','alaminTower','plan'],
 
     note:'Protegía el Postigo, junto al puente de las Infantas. La fecha tradicional de 1296 procede de crónicas posteriores sobre el puente. La torre y el paso tienen historias distintas.'
   },{
-    id:'E05',name:'Barranco del Alamín',type:'Lienzo',points:[[650,650],[690,692],[737,758],[858,808],[925,824],[1004,820],[1050,848],[1120,853],[1163,865],[1230,911]],
+    id:'E05',name:'Barranco del Alamín',type:'Lienzo',points:[[650,650],[690,692],[737,758],[858,808],[925,824],[1004,820],[1050,848],[1120,853],[1163,865],[1232,915]],
     range:[12,19],phase:'Cerca castellana · XII–XIX, adscripción amplia',
     status:'Restos dispersos junto al barranco',level:'E5',uncertainty:'alta',refs:['plan','general'],
     note:'El relieve orienta la posible línea hacia el Alcázar. Se deja un hueco ante la fortaleza. El trazado de todo el lienzo y su cronología necesitan comprobación por sectores.'
@@ -97,7 +103,7 @@ export const walls=[
   },{
     id:'O01',name:'Torreón de Álvar Fáñez',label:'Álvar Fáñez',type:'Torre',points:[[518,915]],
     range:[13,21],phase:'Finales del XIII o comienzos del XIV hasta hoy',
-    status:'Torre conservada y transformada',level:'E3',uncertainty:'media',refs:['gates','plan','access'],
+    status:'Torre conservada y transformada',level:'E3',uncertainty:'media',refs:['feriaGate','gates','plan','access'],
     states:{13:'Torre defensiva',20:'Torre transformada'},
     note:'El punto sitúa el torreón actual. Se discute si contenía la puerta del Cristo de la Feria o si la protegía desde un lado. Su disposición original es incierta.'
   },{
@@ -113,7 +119,7 @@ export const walls=[
   },{
     id:'N01',name:'Puerta de la Alcallería',label:'Alcallería',type:'Puerta',points:[[511,596]],
     range:[12,19],phase:'XII–XIX como marco general · fechas abiertas',
-    status:'Paso desaparecido',level:'E5',uncertainty:'alta',refs:['access','general','court'],
+    status:'Paso desaparecido',level:'E5',uncertainty:'alta',refs:['campus','access','general','court'],
     note:'El punto indica el sector de la calle Madrid junto al Alcázar. Las fuentes usan también Madrid y Bramante. La puerta urbana y el acceso a la fortaleza podrían ser distintos.'
   },{
     id:'N02',name:'Alcázar Real',label:'Alcázar',type:'Fortaleza',points:[[585,585]],
