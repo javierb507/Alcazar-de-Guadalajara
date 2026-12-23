@@ -61,13 +61,13 @@ function Model({initial,save}){
    <div className="phase"><div className="eyebrow"><span/> SIGLO XIV</div><h1>Palacio real</h1><p>Reconstrucción hipotética</p></div>
    <div className="tools">
    {[[SlidersHorizontal,'Ajustar modelo',panel==='settings',()=>open('settings')],[Layers3,'Evidencias',paint,()=>action('paint','evidence',!paint)],[Ruler,'Medir',measuring,()=>action('measuring','measure',!measuring)],[RotateCcw,'Restablecer',false,()=>{select('air');action('params','remodel',defaults);action('cut','clip',23);action('paint','evidence',false);action('sun','sun',.93);action('measuring','measure',false)}],[state.full?Minimize2:Maximize2,'Pantalla completa',state.full,()=>document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen?.()]].map(([Icon,text,on,fn])=><button key={text} aria-label={text} className={on?'on':''} onClick={fn}><Icon/><b>{text}</b></button>)}</div>
-   {paint&&<div className="legend"><strong>Evidencia principal</strong>{Object.keys(labels).map(id=><Tag key={id} id={id}/>)}<small>El color se refiere al dato de partida. Consulta las hipótesis de cada pieza.</small></div>}
+   {paint&&<div className="legend"><strong>Evidencia por pieza</strong><select aria-label="Consultar pieza" value={picked?.id||''} onChange={e=>patch({panel:'',picked:state.parts.find(g=>g.id===e.target.value)})}><option value="">Consultar pieza…</option>{state.parts?.map(g=><option key={g.id} value={g.id}>{g.nombre} · {g.nivel}</option>)}</select>{Object.keys(labels).map(id=><Tag key={id} id={id}/>)}<small>El color se refiere al dato de partida. Consulta las hipótesis de cada pieza.</small></div>}
    <div className="compass"><div id="needle"><em>N</em><svg width="26" height="32" viewBox="0 0 26 32"><path fill="currentColor" d="M13 1L20 30L13 24L6 30Z"/><path fill="#ba773b" d="M13 1V24L6 30Z"/></svg></div></div>
-   {view==='1565'&&!panel&&!picked&&<Panorama reset={()=>select('1565')}/>}
+   {view==='1565'&&!paint&&!panel&&!picked&&<Panorama reset={()=>select('1565')}/>}
    <nav className="model-nav">{views.map(([id,text,Icon])=><button key={id} className={view===id?'active':''} onClick={()=>select(id)}><Icon/>{text}</button>)}</nav>
    {(panel||picked)&&<aside>
      <button className="close" aria-label="Cerrar" onClick={()=>patch({panel:'',picked:null})}><X/></button>
-     {picked?<><Tag id={picked.nivel}/><h2>{picked.nombre}</h2><p>{picked.criterio}</p><h4>Inventario de evidencias</h4>
+     {picked?<><Tag id={picked.nivel}/><h2>{picked.nombre}</h2><small>{picked.id} · Conjunto {picked.conjunto}</small><p>{picked.criterio}</p><small>Incertidumbre · {picked.incertidumbre}</small><h4>Inventario de evidencias</h4>
       {picked.fuentes.map(r=><details key={r.id}><summary>{r.id} · {r.elemento}</summary><p>{r.evidencia}</p><p>{r.dimensiones_publicadas}</p><p>{r.alternativas_y_limites}</p><small>{r.referencias} · Incertidumbre {r.incertidumbre}</small></details>)}<a href={import.meta.env.BASE_URL + 'documentos/Inventario.pdf'} target="_blank">Inventario completo <ArrowUpRight/></a></>:
      panel==='settings'?<><h2>Ajustar modelo</h2><h4><Sun/>Iluminación y sección</h4>{range('Azimut visual','sun',-3.14,3.14,.01)}{range('Corte horizontal','cut',.4,23,.1)}
      <h4><Box/>Hipótesis del Alamín</h4>

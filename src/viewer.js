@@ -55,6 +55,7 @@ export function createViewer(host,notify,initial,startView='air'){
  manager.onLoad=()=>{refresh();notify({loaded:true,error})}
  const mats=materials(manager)
  let building=palace(mats,db,initial)
+ notify({parts:building.children.map(g=>g.userData)})
  const environment=outdoors(mats)
  scene.add(building,environment)
  const water=new Reflector(new T.PlaneGeometry(9.2,13.2),{textureWidth:1024,textureHeight:1024,multisample:0})
@@ -86,6 +87,7 @@ export function createViewer(host,notify,initial,startView='air'){
  for(const [k,col] of Object.entries(levels))palette[k]=new T.MeshStandardMaterial({color:col,side:T.DoubleSide})
  function refresh(){dirty=true;renderer.shadowMap.needsUpdate=true}
  function display(){
+   notify({parts:building.children.map(g=>g.userData)})
    building.traverse(m=>{
      if(!m.isMesh)return
      if(!original.has(m))original.set(m,m.material)

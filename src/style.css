@@ -74,3 +74,4 @@ button.view-pin[hidden]{display:none}
  .view-study strong{display:block;clear:both}
  button.view-pin{width:23px;height:23px;font-size:12px}
 }
+.legend select,.phase select{font:inherit;max-width:100%;min-width:0;background:#fffcf4;color:#25382e;padding:7px;border:1px solid #bdb8ab;border-radius:6px}.legend{grid-template-columns:minmax(0,1fr)}

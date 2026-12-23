@@ -69,8 +69,13 @@ export function palace(mats,records,settings=defaults) {
  })
  part('M02','Cubos meridionales','E2','C02 C01','El diámetro se estima gráficamente. Los cuerpos altos y su coronación son hipotéticos.',()=>{
   for(const [x,z,r,bottom] of [[-32.2,32,3.04,-1.6],[35.2,32,3.42,-7.2]]){
-   cyl(stone,x,bottom,z,r,12.4-bottom,40)
+   cyl(stone,x,bottom,z,r,1-bottom,40)
    cyl('ashlar',x,bottom,z,r+.42,1.6,40,r+.07)
+  }
+ })
+ part('M02-alzado','Cubos · alzado y remate','E5','C02','El primer metro señala la planta. No se conoce el límite superior.',()=>{
+  for(const [x,z,r] of [[-32.2,32,3.04],[35.2,32,3.42]]){
+   cyl(stone,x,1,z,r,11.4,40)
    for(const [h,rad,dy,k] of [[11.7,.1,.23,'brick'],[11.93,.21,.23,'ashlar'],[12.16,.24,.15,'brick'],[12.31,.1,.68,earth],[12.99,.16,.13,'cap']])cyl(k,x,h,z,r+rad,dy,40)
    cyl('ashlar',x,13.12,z,r-.54,.03,40)
    for(let i=0;i<10;i++)local(x,z,i*Math.PI/5,()=>{
@@ -99,24 +104,37 @@ export function palace(mats,records,settings=defaults) {
      for(let s of [-1,1])box('ashlar',s*2.31,0,2.46,.82,7.4,1.22)
      box('cap',0,7.4,2.46,5.6,.24,1.46)
    })
-   box('ashlar',0,12.9,35.1,13.5,.5,10.6)
-   box(stone,0,6,35,13.5,7.3,6)
-   loopholes(13.5,12,40.4)
-   towerRingAt(35.1,13.5,10.6,13.4)
+   part('M03-remate','Bastión · planta alta','E5','C03 C04','Volumen alto, aspilleras y coronación sin cotas.',()=>{
+     box('ashlar',0,12.9,35.1,13.5,.5,10.6)
+     box(stone,0,6,35,13.5,7.3,6)
+     loopholes(13.5,12,40.4)
+     towerRingAt(35.1,13.5,10.6,13.4)
+   })
   })
  })
  function towerRingAt(z,w,d,h){local(0,z,0,()=>towerRing(w,d,h))}
- part('M04','Lienzo de tapial septentrional','E1','N02 N01 A04','E1 corresponde al espesor y al alzado medidos por Navarro. El remate y la extensión entre torres son estimaciones.',()=>{
-    for(const [x,w] of [[-14.6,12.7],[13.07,15.66]]){
-      box(earth,x,-1,-38.1,w,11,2.7)
-      box(stone,x,-1,-38.1,w,2.4,2.93)
-      local(x,-39,0,()=>parapet(w,10))
-    }
+ const north=[[-14.6,12.7],[13.07,15.66]]
+ part('M04-base','Lienzo norte · cuerpo','E1','N02 N01 A04','Sección publicada de 2,70 × 10 m. La longitud entre torres y el nivel de arranque se regularizan. La cronología se discute.',()=>{
+   for(const [x,w] of north)box(earth,x,0,-38.1,w,10,2.7)
  })
- part('N01','Torre de los Infantes','E1','N05 N02','Se conserva un cuerpo de más de 14 m. La identificación con los Infantes, la cota superior y el acabado son propuestas.',()=>{
-  local(23.55,-37.4,-.115,()=>{
-   box(earth,0,-5,0,10.6,torre+5,10.9)
+ part('M04-remate','Lienzo norte · almenas y zócalo','E5','N02 A04','Se proponen el zócalo y la defensa sobre el alzado documentado.',()=>{
+   for(const [x,w] of north){
+     box(stone,x,-1,-38.1,w,2.4,2.93)
+     local(x,-39,0,()=>parapet(w,10))
+   }
+ })
+ local(23.55,-37.4,-.115,()=>{
+  part('N01-base','Infantes · cuerpo inferior','E1','N05 N02','Navarro registra más de 14 m. El corte convencional a 14 m representa ese mínimo, sin fijar la cota de arranque, la planta exacta ni el nombre histórico.',()=>{
+   box(earth,0,0,0,10.6,14,10.9)
+  })
+  part('N01-zocalo','Infantes · basamento','E5','N05','Encuentro con la ladera y revestimiento de piedra de ensayo.',()=>{
    box(stone,0,-11,0,10.85,12.6,11.12)
+  })
+  part('N01-remate','Infantes · coronación','E5','N05 W01','Se ensaya un cuerpo sobre los 14 m y un almenado. La silueta de 1565 no determina sus dimensiones.',()=>{
+   box(earth,0,14,0,10.6,torre-14,10.9)
+   towerRing(10.6,10.9,torre)
+  })
+  part('N01-vanos','Infantes · ventanas','E4','N05 W01','Se conocen restos de dos ventanas. Se propone su perfil y se repite en otra cara sin confirmación.',()=>{
    for(const a of [Math.PI, -Math.PI/2])local(0,0,a,()=>{
     for(const x of [-1.9,1.9]){
      box('dark',x,torre-4.1,5.47,1.26,1.65,.12)
@@ -125,7 +143,6 @@ export function palace(mats,records,settings=defaults) {
      for(const i of [-1,1])box('brick',x+i*.7,torre-4.1,5.55,.16,1.09,.22)
     }
    })
-   towerRing(10.6,10.9,torre)
   })
  })
  part('N02','Torre de la qubba','E2','N06 N07 N08 N14','Opción de Navarro. Sala de 8,70 × 8,80 m dentro de la torre de 13,80 m de ancho. Cubierta plana y almenas hipotéticas.',()=>{
@@ -136,9 +153,11 @@ export function palace(mats,records,settings=defaults) {
    }
    box(earth,0,0,-5.575,8.7,14.7,2.35)
    portal('brick',0,5.1,0,3.75,5.5,1.4,8.5,'ashlar')
-   box(earth,0,8.5,5.56,8.7,6.2,2.38)
-   box('ashlar',0,14.36,0,13.8,.34,13.5)
-   towerRing(13.8,13.5,14.7)
+   part('N02-remate','Qubba · cubierta','E5','N08 N14 W01','Solución plana y coronación conjeturales.',()=>{
+     box(earth,0,8.5,5.56,8.7,6.2,2.38)
+     box('ashlar',0,14.36,0,13.8,.34,13.5)
+     towerRing(13.8,13.5,14.7)
+   })
   })
  })
  part('N03','Puerta septentrional','E2','N04 W02 X03','Torre occidental según Navarro. Volumen, vano y segundo cuerpo aproximados, sin identificar con certeza la puerta de Bramante.',()=>{
@@ -148,9 +167,11 @@ export function palace(mats,records,settings=defaults) {
     box(earth,s*5,0,.8,2,15,8.3)
    }
    portal('brick',0,-4,0,3.1,5.35,2.3,15,'ashlar')
-   box(earth,0,6,0,11.9,9,10.35)
-   box('ashlar',0,8.6,0,12.23,.35,10.6)
-   towerRing(12,10.35,15)
+   part('N03-remate','Puerta norte · segundo cuerpo','E3','W02 N04','Lectura de la silueta de 1565 trasladada al XIV. Altura y detalle hipotéticos.',()=>{
+     box(earth,0,6,0,11.9,9,10.35)
+     box('ashlar',0,8.6,0,12.23,.35,10.6)
+     towerRing(12,10.35,15)
+   })
   })
  })
  // Crujías: fachadas caladas y pórticos se trazan sobre ejes diferentes.
@@ -215,7 +236,7 @@ export function palace(mats,records,settings=defaults) {
    roof(0,22.5,53,9,6.7)
  })
  const e0=[23.63,-32],e1=[33.1,31.25]
- part('E01','Muralla del Alamín','E1','C09 E02 N11','Se toma un espesor de 2,60 m del intervalo publicado. Ritmo de vanos, antepechos y alturas de paso aproximados.',()=>{
+ part('E01','Muralla del Alamín','E2','C09 E02 N11','Se toma un espesor de 2,60 m del intervalo publicado. Ritmo de vanos, antepechos y alturas de paso aproximados.',()=>{
    line(e0,e1,l=>{
      const h=9.35
      let a=-l/2
@@ -227,7 +248,7 @@ export function palace(mats,records,settings=defaults) {
        a=x+w/2
      }
      box(stone,(a+l/2)/2,-7,0,l/2-a,h+7,2.6)
-     parapet(l,h,-.87)
+     part('E01-remate','Alamín · coronación','E5','C09 W03','Almenas y ritmo hipotéticos.',()=>parapet(l,h,-.87))
    })
  })
  function terraza(inicio,fin){
@@ -254,14 +275,22 @@ export function palace(mats,records,settings=defaults) {
  const court=[[-13.7,-17.25],[13.35,-17.25],[17.84,14.4],[-14.3,14.4]]
  for(let j=0;j<4;j++){
    const n=[7,8,8,8][j],a=court[j],b=court[(j+1)%4]
-   part('G0'+(j+1),'Galería '+['norte','oriental','sur','occidental'][j],j===3?'E2':'E4','P06 P07 P05 P08',
+   const label='Galería '+['norte','oriental','sur','occidental'][j]
+   part('G0'+(j+1)+'-base',label+' · apoyos',j===3?'E2':'E4','P06 P07','Pilares octogonales documentados en un tramo occidental. Posiciones y número propuestos.',()=>{
+     line(a,b,l=>{
+       for(let i=0;i<n;i++){
+         const x=-l/2+i*l/n
+         cyl('ashlar',x,0,0,.54,.24,8)
+         cyl('brick',x,.24,0,.45,.16,8)
+       }
+     })
+   })
+   part('G0'+(j+1)+'-alto',label+' · arquería','E4','P06 P07 P05 P08',
    'Se documentaron pilares octogonales al oeste. Se ensayan los cuatro frentes, arcos y molduras. Número de tramos y altura hipotéticos.',()=>{
      line(a,b,l=>{
       const bay=l/n,h=galeria,sy=h-2.27
       for(let i=0;i<n;i++){
         const x=-l/2+i*bay
-        cyl('ashlar',x,0,0,.54,.24,8)
-        cyl('brick',x,.24,0,.45,.16,8)
         cyl(lime,x,.4,0,.39,sy-.71,8)
         cyl('brick',x,sy-.31,0,.43,.09,8)
         cyl('ashlar',x,sy-.22,0,.44,.17,8,.575)

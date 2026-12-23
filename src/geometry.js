@@ -2,7 +2,7 @@ import * as T from 'three'
 import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js'
 
 // La unidad interna es el metro. Cada frente tiene un eje X propio.
-export function builder(materials, data) {
+export function builder(materials, data, phase='XIV') {
   const root=new T.Group()
   let basis=new T.Matrix4(), current, seed=573
   const rand=()=>((seed=Math.imul(seed,1664525)+1013904223>>>0)/4294967296)
@@ -18,9 +18,10 @@ export function builder(materials, data) {
   }
   function part(id,name,level,refs,note,fn) {
     const group=new T.Group(), prev=current
-    id='XIV-'+id
+    const conjunto=phase+'-'+id.split('-')[0]
+    id=phase+'-'+id
     group.name=id+' · '+name
-    group.userData={id,nombre:name,periodo:'XIV (hipótesis)',nivel:level,criterio:note,
+    group.userData={id,conjunto,nombre:name,periodo:phase,incertidumbre:level==='E1'?'Media · solo las magnitudes citadas':level==='E2'?'Media en planta, alta en volumen':'Alta',nivel:level,criterio:note,
       fuentes:refs.split(' ').map(k=>data[k]),estado:'Provisional',unidades:'m'}
     current=new Map()
     fn()
