@@ -1,3 +1,4 @@
+import {remains,survey} from './remains'
 import {fits} from './registration'
 import * as T from 'three'
 import proj4 from 'proj4'
@@ -223,7 +224,7 @@ export function startMap(host, params, report, overlay, initial) {
   const textures = new Set()
   const loader = new T.TextureLoader()
   let disposed=false, frame, map, data, height, buildings, palaceGroup, outlines, surfaces
-  let rampart, mats, access, paths
+  let sector, rampart, mats, access, paths
   let view=initial
   let planar=false, shadowReady=false
   const scope=host.parentElement
@@ -298,6 +299,17 @@ export function startMap(host, params, report, overlay, initial) {
       palaceGroup.position.set(fit.offset[0],0,fit.offset[1])
       shadowReady=false
     }
+    if(view.inspect){
+      for(const tag of scope.querySelectorAll('[data-dimension]')){
+        const [start,end]=survey.ejeUTM.map(([e,n])=>new V(e-data.center[0],-4,data.center[1]-n))
+        const normal=end.clone().sub(start).normalize().applyAxisAngle(new V(0,1,0),Math.PI/2)
+        const top=start.clone().setY(-4+survey.altura)
+        const pts=tag.dataset.dimension==='height'?[start,top]:[-1,1].map(sign=>top.clone().addScaledVector(normal,sign*survey.espesor/2))
+        const [a,b]=pts.map(v=>v.project(camera)).map(v=>[(v.x+1)*width/2,(1-v.y)*h/2])
+        tag.querySelector('path').setAttribute('d','M'+a+'L'+b)
+        tag.querySelector('text').setAttribute('transform','translate('+((a[0]+b[0])/2)+' '+((a[1]+b[1])/2-9)+')')
+      }
+    }
     if(view.control){
       const project=([x,z])=>new V(x,0,z).project(camera)
       for(const point of fit.points){
@@ -331,7 +343,8 @@ export function startMap(host, params, report, overlay, initial) {
         renderer.shadowMap.needsUpdate=true
         shadowReady=true
       }
-      outlines.visible=view.mode!=='rampart' && !isPalace && view.traces && distance<570
+      sector.visible=view.sector&&!townMode(view.mode)&&!isPalace&&distance<570
+      outlines.visible=!sector.visible && view.mode!=='rampart' && !isPalace && view.traces && distance<570
       buildings.visible=view.buildings && !planar
       renderer.setScissor(start,0,end-start,h)
       renderer.render(scene,camera)
@@ -536,6 +549,19 @@ export function startMap(host, params, report, overlay, initial) {
     map=terrain(data,height,surfaces[0])
     buildings=city(data,parts,surfaces[1])
     outlines=drawnRemains(data,height)
+    mats.fabric.emissive.set(0x205855)
+    sector=remains(mats,{})
+    for(const g of sector.children.slice(2)){
+      for(const m of g.children){
+        const p=m.geometry.attributes.position
+        for(let i=0;i<p.count;i++)p.setY(i,p.getY(i)+height(p.getX(i),p.getZ(i))+.45)
+        m.geometry.computeBoundingSphere()
+        m.geometry.computeBoundingBox()
+        m.renderOrder=6
+        m.material.depthTest=true
+      }
+    }
+    scene.add(sector)
     palaceGroup=palace(mats,{},params)
     palaceGroup.position.set(data.offset[0],0,data.offset[1])
     palaceGroup.rotation.y=data.angle
@@ -548,6 +574,16 @@ export function startMap(host, params, report, overlay, initial) {
     if (!disposed) {console.error(error);report({error:true})}
   })
   return {fly,focus,togglePlane,zoom,update,
+    inspect(fromPatio){
+      planar=false
+      controls.enableRotate=true
+      report({planar})
+      const narrow=host.clientWidth<850
+      const angle=fromPatio?25:184
+      const d=(narrow?53:64)*Math.max(1,.7/camera.aspect)
+      const shift=narrow?0:d*.14
+      setPose(-14+shift*Math.cos(rad(angle)),-40-shift*Math.sin(rad(angle)),d,angle,63)
+    },
     north(){
       const target=controls.target
       setPose(target.x,target.z,controls.getDistance(),0,T.MathUtils.radToDeg(controls.getPolarAngle()))

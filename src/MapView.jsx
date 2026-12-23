@@ -1,3 +1,4 @@
+import {survey} from './remains'
 import {Alignment} from './Alignment'
 import React,{useEffect,useRef,useState} from 'react'
 import {ArrowLeft,BrickWall,Building2,Castle,ChevronDown,ChevronUp,ChevronLeft,ChevronRight,Columns2,Compass,Info,Landmark,Layers3,LocateFixed,Map,MapPin,Minus,Mountain,Plus,Satellite,Waves,X} from 'lucide-react'
@@ -97,7 +98,7 @@ function GeoInfo({close}){
     <p>Selecciona un siglo y pulsa una línea o una puerta para consultar su ficha. Al comparar dos épocas, los colores indican en cuál aparece cada elemento. Un tramo puede faltar por incertidumbre documental. Los siglos incluyen los cambios ocurridos durante ese intervalo.</p>
     <p>Las líneas siguen el terreno actual y permanecen visibles sobre las cubiertas. Son orientativas. Los puntos señalan lugares y sectores, sin reproducir el volumen de los muros. Los trazos discontinuos son hipótesis y los punteados indican el foso documentado.</p>
     <h4>Ciudad y restos visibles</h4>
-    <p>La ortofoto del Alcázar es de julio de 2024, con 25 cm por píxel. Las líneas doradas siguen manualmente tramos visibles, incluidas cubiertas modernas. Las alturas de los restos siguen pendientes de medición.</p>
+    <p>La ortofoto del Alcázar es de julio de 2024, con 25 cm por píxel. Las líneas doradas siguen manualmente tramos visibles, incluidas cubiertas modernas. En Capas puedes consultar el sector norte con las dimensiones publicadas por Navarro. Falta un levantamiento actual.</p>
     <p>El MDT del IGN tiene una malla de 5 m. El pie muestra las coordenadas geográficas del centro y su cota aproximada. Pasa el puntero por las coordenadas para ver ETRS89 / UTM 30N. El área abarca 5,1 × 5,1 km.</p>
     <p>Los edificios se dibujan hasta 1,55 km con plantas catastrales de agosto de 2026. Se estiman 3,1 m por planta y cubiertas planas. Usa la vista cenital para ver las calles y cubiertas en la imagen original.</p>
     <h4>Encaje de la hipótesis del siglo XIV</h4>
@@ -118,7 +119,7 @@ export default function MapView({params,brand}){
   const startWalls=location.hash==='#murallas'
   const [status,setStatus]=useState({})
   const [panel,setPanel]=useState('')
-  const [options,setOptions]=useState({mode:startPilot?'rampart':startWalls?'walls':'compare',split:50,fit:0,street:startWalls,buildings:!startPilot,walk:dimensions.height,showWall:true,proposals:true,previous:{street:true,buildings:true},traces:true,contours:false,
+  const [options,setOptions]=useState({mode:startPilot?'rampart':startWalls?'walls':'compare',split:50,fit:0,sector:false,street:startWalls,buildings:!startPilot,walk:dimensions.height,showWall:true,proposals:true,previous:{street:true,buildings:true},traces:true,contours:false,
     first:14,second:0,guesses:true,alternative:'both',opacity:100})
   const {mode,split,street,buildings,traces}=options
   const pilot=mode==='rampart'
@@ -147,7 +148,7 @@ export default function MapView({params,brand}){
       api.current?.dispose()
     }
   },[params])
-  useEffect(()=>{api.current?.update({...options,control:panel==='control'&&!pilot&&!walls})},[options,panel])
+  useEffect(()=>{api.current?.update({...options,inspect:panel==='sector',control:panel==='control'&&!pilot&&!walls})},[options,panel])
   function switchMode(id){
     if(mode===id)return
     setPanel('')
@@ -160,6 +161,11 @@ export default function MapView({params,brand}){
   function go(id){
     api.current?.fly(id)
     setPanel('')
+  }
+  function inspect(patio){
+    change({sector:true,mode:'now',street:false,buildings:false})
+    setPanel('sector')
+    api.current?.inspect(patio)
   }
   function tool(name,icon,action,active=false){
     return <button aria-label={name} title={name} className={active?'on':''} onClick={action}>{icon}</button>
@@ -182,7 +188,7 @@ export default function MapView({params,brand}){
         <input aria-label="Posición de comparación" className="geo-split" type="range" min="0" max="100" step=".1" value={split} onChange={e=>change({split:+e.target.value})}/>
       </>}
       {pilot?<RingControls {...{options,change,panel,setPanel,go}} stop={status.ringView||'ring'}/>:walls?<WallLayer {...{overlay,options,change,panel,setPanel,api}}/>:<div className="geo-key">
-        {mode!=='then'&&<div>{traces&&<i/>}Restos · 2024</div>}
+        {mode!=='then'&&<div>{traces&&!options.sector&&<i/>}{options.sector?'Norte · cotas publicadas':'Restos · 2024'}</div>}
         {mode!=='now'&&<div>Hipótesis · siglo XIV</div>}
       </div>}
       <div className="tools">
@@ -193,14 +199,37 @@ export default function MapView({params,brand}){
         {tool('Alejar',<Minus/>,()=>api.current.zoom(1.38))}
       </div>
       {panel==='control'&&!pilot&&!walls&&<Alignment index={options.fit} change={change} close={()=>setPanel('')}/>}
+      {panel==='sector'&&!walls&&!pilot&&<>
+        <svg className="fit-markers" aria-hidden="true">
+          {['height','width'].map((key,i)=><g key={key} data-dimension={key}><path stroke="white" strokeWidth="2"/><text textAnchor="middle">{i?'2,70':'10'} m</text></g>)}
+        </svg><aside className="geo-info fit-panel">
+        <button className="close" aria-label="Cerrar sector" onClick={()=>setPanel('')}><X/></button>
+        <h2>Sector norte</h2>
+        <div className="geo-modes"><button onClick={()=>inspect(true)}>Desde el patio</button><button onClick={()=>inspect(false)}>Alamín</button></div>
+        <p>Turquesa · fábrica conservada según Navarro. Azul · contorno de cubierta moderna. Naranja discontinuo · sin cota.</p>
+        <details open><summary>Contrastar medidas</summary>
+          <p>Espesor × altura del lienzo<br/>N02 · 2,70 × 10 m<br/>Modelo · {survey.espesor.toFixed(2)} × {survey.altura} m</p>
+          <small>N05 · más de 14 m. Solo se dibuja el mínimo. Se reutilizan las medidas publicadas, sin validación independiente.</small>
+          <a target="_blank" href={__NAVARRO_PDF__+'#page=9'}>Medidas originales · pp. 591–592 ↗</a>
+        </details>
+        <details><summary>Registro y precisión</summary>
+         {[survey.crs,survey.planta,survey.alzado,survey.referencia,survey.precision].map(t=><p key={t}>{t}</p>)}
+         <small>Los símbolos de planta siguen el relieve. Consulta el alzado anterior a las rampas en Trallero y Trallero, fig. 11 (R06).</small>
+        </details>
+        <button className="study-action" onClick={()=>{change({sector:false});setPanel('')}}>Ocultar sector</button>
+      </aside></>}
       {panel==='layers'&&<aside className="geo-info layers">
         <button className="close" aria-label="Cerrar capas" onClick={()=>setPanel('')}><X/></button>
         <h2>Capas</h2>
-        {!pilot&&!walls&&<button className="study-action" onClick={()=>{change({mode:'now',street:false});setPanel('control')}}><LocateFixed/>Puntos de control</button>}
+        {!pilot&&!walls&&<button className="study-action" onClick={()=>{change({mode:'now',street:false,sector:false});setPanel('control')}}><LocateFixed/>Puntos de control</button>}
         <div className="geo-modes">
           <button aria-pressed={!street} onClick={()=>change({street:false})}><Satellite/>Ortofoto</button>
           <button aria-pressed={street} onClick={()=>change({street:true})}><Map/>Calles</button>
         </div>
+        {!walls&&!pilot&&<>
+          <label><input type="checkbox" checked={options.sector} disabled={mode==='then'} onChange={e=>change({sector:e.target.checked})}/>Sector norte 3D · cotas publicadas</label>
+          <button className="study-action" onClick={()=>inspect(true)}>Inspeccionar sector</button>
+        </>}
         <label><input type="checkbox" checked={buildings} disabled={status.planar} onChange={e=>change({buildings:e.target.checked})}/>Edificios en 3D</label>
         {!pilot&&<label><input type="checkbox" checked={traces} disabled={mode==='then'} onChange={e=>change({traces:e.target.checked})}/>Trazado de restos visibles</label>}
         <label><input type="checkbox" checked={options.contours} onChange={e=>change({contours:e.target.checked})}/>Curvas de nivel cada 5 m</label>
