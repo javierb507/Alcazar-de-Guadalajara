@@ -1,3 +1,4 @@
+import {fits} from './registration'
 import * as T from 'three'
 import proj4 from 'proj4'
 import {MapControls} from 'three/addons/controls/MapControls.js'
@@ -291,6 +292,25 @@ export function startMap(host, params, report, overlay, initial) {
     const distance=camera.position.distanceTo(t)
     updateLabels(distance)
     const width=host.clientWidth, h=host.clientHeight
+    const fit=fits[townMode(view.mode)?0:view.fit]
+    if(palaceGroup.scale.x!==fit.scale){
+      palaceGroup.scale.set(fit.scale,1,fit.scale)
+      palaceGroup.position.set(fit.offset[0],0,fit.offset[1])
+      shadowReady=false
+    }
+    if(view.control){
+      const project=([x,z])=>new V(x,0,z).project(camera)
+      for(const point of fit.points){
+        const g=scope.querySelector('[data-control="'+point.id+'"]')
+        if(!g)continue
+        const a=project(point.model),b=project(point.observed)
+        g.setAttribute('transform','translate('+((a.x+1)*width/2)+' '+((1-a.y)*h/2)+')')
+        const line=g.querySelector('line')
+        line.setAttribute('x2',(b.x-a.x)*width*2.5)
+        line.setAttribute('y2',(a.y-b.y)*h*2.5)
+        line.style.display=point.distance<.001?'none':''
+      }
+    }
     const showRampart=view.mode==='rampart' && view.showWall
     if(showRampart && (rampart?.userData.walk!==view.walk || rampart.userData.proposals!==view.proposals)){
       if(rampart){
@@ -473,12 +493,21 @@ export function startMap(host, params, report, overlay, initial) {
   function update(options) {
     const switchMode=options.mode!==view.mode && (townMode(options.mode)||townMode(view.mode))
     const change=switchMode || options.street!==view.street
+    const startControl=options.control&&!view.control
     view=options
     if(!surfaces)return
     surfaces[0].uniforms.contours.value=options.contours
     if(change) loadSheets(view).catch(()=>{if(!disposed) report({error:true})})
     if(!map)return
     if(switchMode)frameMode()
+    if(startControl){
+      planar=true
+      controls.enableRotate=false
+      report({planar})
+      const narrow=host.clientWidth<850
+      const span=Math.max(138,(narrow?164:182)/camera.aspect)
+      setPose(narrow?0:span*.23,narrow?span*.14:0,span/(2*Math.tan(rad(camera.fov/2))),0,.001)
+    }
     invalidate()
   }
   async function init(){

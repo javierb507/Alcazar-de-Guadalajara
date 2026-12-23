@@ -1,3 +1,4 @@
+import {Alignment} from './Alignment'
 import React,{useEffect,useRef,useState} from 'react'
 import {ArrowLeft,BrickWall,Building2,Castle,ChevronDown,ChevronUp,ChevronLeft,ChevronRight,Columns2,Compass,Info,Landmark,Layers3,LocateFixed,Map,MapPin,Minus,Mountain,Plus,Satellite,Waves,X} from 'lucide-react'
 import {startMap} from './geo'
@@ -117,7 +118,7 @@ export default function MapView({params,brand}){
   const startWalls=location.hash==='#murallas'
   const [status,setStatus]=useState({})
   const [panel,setPanel]=useState('')
-  const [options,setOptions]=useState({mode:startPilot?'rampart':startWalls?'walls':'compare',split:50,street:startWalls,buildings:!startPilot,walk:dimensions.height,showWall:true,proposals:true,previous:{street:true,buildings:true},traces:true,contours:false,
+  const [options,setOptions]=useState({mode:startPilot?'rampart':startWalls?'walls':'compare',split:50,fit:0,street:startWalls,buildings:!startPilot,walk:dimensions.height,showWall:true,proposals:true,previous:{street:true,buildings:true},traces:true,contours:false,
     first:14,second:0,guesses:true,alternative:'both',opacity:100})
   const {mode,split,street,buildings,traces}=options
   const pilot=mode==='rampart'
@@ -146,7 +147,7 @@ export default function MapView({params,brand}){
       api.current?.dispose()
     }
   },[params])
-  useEffect(()=>{api.current?.update(options)},[options])
+  useEffect(()=>{api.current?.update({...options,control:panel==='control'&&!pilot&&!walls})},[options,panel])
   function switchMode(id){
     if(mode===id)return
     setPanel('')
@@ -187,13 +188,15 @@ export default function MapView({params,brand}){
       <div className="tools">
         {tool('Capas',<Layers3/>,()=>setPanel(panel==='layers'?'':'layers'),panel==='layers')}
         {tool('Orientar al norte',<Compass className="geo-north"/>,()=>api.current.north())}
-        {tool(status.planar?'Vista 3D':'Vista cenital',status.planar?'3D':'2D',()=>api.current.togglePlane())}
+        {tool(status.planar?'Vista 3D':'Vista cenital',status.planar?'3D':'2D',()=>{if(panel==='control')setPanel('');api.current.togglePlane()})}
         {tool('Acercar',<Plus/>,()=>api.current.zoom(.72))}
         {tool('Alejar',<Minus/>,()=>api.current.zoom(1.38))}
       </div>
+      {panel==='control'&&!pilot&&!walls&&<Alignment index={options.fit} change={change} close={()=>setPanel('')}/>}
       {panel==='layers'&&<aside className="geo-info layers">
         <button className="close" aria-label="Cerrar capas" onClick={()=>setPanel('')}><X/></button>
         <h2>Capas</h2>
+        {!pilot&&!walls&&<button className="study-action" onClick={()=>{change({mode:'now',street:false});setPanel('control')}}><LocateFixed/>Puntos de control</button>}
         <div className="geo-modes">
           <button aria-pressed={!street} onClick={()=>change({street:false})}><Satellite/>Ortofoto</button>
           <button aria-pressed={street} onClick={()=>change({street:true})}><Map/>Calles</button>
