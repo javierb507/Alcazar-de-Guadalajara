@@ -51,3 +51,26 @@ a{justify-content:space-between;color:#306450;text-decoration:none}
 @media(max-width:720px){header{height:61px;gap:3px}.title{display:none}.brand{font-size:18px}.brand svg{width:30px}header button span{display:none}.tools button{padding:10px}.tools button:hover b{display:none}.phase{left:17px;top:22px}.phase p{font-size:12px}nav{bottom:13px;width:calc(100% - 22px);justify-content:space-between;gap:0;padding:4px}nav button{font-size:10px;padding:9px 0;flex:1}.compass{bottom:90px;scale:.8}.legend{top:133px;width:173px;gap:8px;padding:14px}.legend small{display:none}aside{width:calc(100% - 90px);padding:18px;right:72px;max-height:calc(95% - 92px)}.tips{bottom:90px;font-size:11px;max-width:70%;white-space:normal}.pad{bottom:136px}h1{font-size:35px}}
 
 aside label.variant{display:flex;align-items:center;gap:8px;margin:12px 0 6px}.variant input{width:auto;margin:0}
+
+.view-study{left:2vw;top:auto;bottom:108px;padding:14px;width:min(292px,30vw);max-height:calc(100% - 135px);font-size:13px}
+.view-study p{margin:5px 0;line-height:1.4}
+.view-study a{margin-top:7px}
+.study-row{display:flex;align-items:center;justify-content:space-between;margin-bottom:6px}
+.study-row b{font:18px Georgia;flex:1}
+.study-row button{padding:7px 10px}
+.study-row [aria-pressed=true],button.view-pin.chosen{color:white;background:#944921}
+.drawing{position:relative;margin:0 0 7px}
+.drawing img{width:100%;border-radius:5px}
+.drawing i{position:absolute;left:52%;top:43%;width:7%;height:13%;border:2px solid #a0431f;box-shadow:0 0 0 1px white}
+button.view-pin{z-index:2;position:absolute;transform:translate(-50%,-50%);background:#fffaf0;color:#27372d;border:2px solid white;box-shadow:0 1px 5px #0007;width:28px;height:28px;border-radius:50%;padding:0}
+button.view-pin[hidden]{display:none}
+@media(max-width:1000px){.model-nav button{padding-inline:10px}}
+@media(max-width:920px){.view-study{width:248px;max-height:40%}}
+@media(max-width:720px){
+ .model-nav button{padding-inline:0;font-size:10px}
+ .view-study{bottom:83px;left:10px;width:calc(100% - 20px);max-height:30%;padding:10px 13px}
+ .view-study .drawing{float:right;width:38%;margin:2px 0 5px 10px}
+ .view-study .study-row button{padding:5px 8px}
+ .view-study strong{display:block;clear:both}
+ button.view-pin{width:23px;height:23px;font-size:12px}
+}

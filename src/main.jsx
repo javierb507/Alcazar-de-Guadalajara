@@ -4,9 +4,10 @@ import {BookOpen,Download,SlidersHorizontal,Layers3,Ruler,Maximize2,Minimize2,Or
 import {createViewer,levels} from './viewer'
 import {defaults} from './palace'
 import './style.css'
+import {Panorama} from './Panorama'
 import MapView from './MapView'
 
-const views=[['air','Aérea',Orbit],['pool','Patio',Waves],['gate','Acceso',DoorOpen],['valley','Alamín',Mountain],['plan','Planta',Map],['walk','Explorar',Footprints]]
+const views=[['air','Aérea',Orbit],['pool','Patio',Waves],['gate','Acceso',DoorOpen],['valley','Alamín',Mountain],['plan','Planta',Map],['1565','1565',BookOpen],['walk','Explorar',Footprints]]
 const labels={E1:'Resto medido',E2:'Registro arqueológico',E3:'Fuente histórica',E4:'Paralelo arquitectónico',E5:'Conjetura'}
 function Mark(){return <svg viewBox="0 0 42 46" width="38" height="42" fill="none" stroke="currentColor" strokeWidth="2"><path d="M3 42V7h5v5h5V7h5v5h6V7h5v5h5V7h5v35H3ZM3 17h36M7 42V22h28v20M12 42V32Q12 25 21 21Q30 25 30 32V42M16 42V32Q16 28 21 26Q26 28 26 32V42"/></svg>}
 function Tag({id}){return <span className="tag"><i style={{background:levels[id]}}/>{id} · {labels[id]}</span>}
@@ -22,15 +23,16 @@ function App(){
 }
 function Model({initial,save}){
  const mount=useRef(),api=useRef()
- const [state,set]=useState({view:'air',panel:'',paint:false,measuring:false,cut:23,sun:.93,params:initial})
+ const [state,set]=useState({view:location.hash==='#1565'?'1565':'air',panel:'',paint:false,measuring:false,cut:23,sun:.93,params:initial})
  const patch=updates=>set(s=>({...s,...updates}))
  const {view,panel,paint,measuring,cut,sun,params,picked,distance}=state
  function select(id){
+   if(id==='1565'||location.hash==='#1565')history.replaceState(null,'',id==='1565'?'#1565':'#maqueta')
    api.current?.view(id)
    patch({view:id,panel:'',picked:null})
  }
  useEffect(()=>{
-   try{api.current=createViewer(mount.current,patch,initial)}catch(e){console.error(e);patch({fatal:true})}
+   try{api.current=createViewer(mount.current,patch,initial,view)}catch(e){console.error(e);patch({fatal:true})}
    const esc=e=>{if(e.key==='Escape'){api.current?.measure(false);patch({picked:null,panel:'',measuring:false});if(api.current&&document.activeElement?.tagName==='CANVAS')select('air')}}
    const full=()=>patch({full:!!document.fullscreenElement})
    window.addEventListener('keydown',esc);document.addEventListener('fullscreenchange',full)
@@ -61,7 +63,8 @@ function Model({initial,save}){
    {[[SlidersHorizontal,'Ajustar modelo',panel==='settings',()=>open('settings')],[Layers3,'Evidencias',paint,()=>action('paint','evidence',!paint)],[Ruler,'Medir',measuring,()=>action('measuring','measure',!measuring)],[RotateCcw,'Restablecer',false,()=>{select('air');action('params','remodel',defaults);action('cut','clip',23);action('paint','evidence',false);action('sun','sun',.93);action('measuring','measure',false)}],[state.full?Minimize2:Maximize2,'Pantalla completa',state.full,()=>document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen?.()]].map(([Icon,text,on,fn])=><button key={text} aria-label={text} className={on?'on':''} onClick={fn}><Icon/><b>{text}</b></button>)}</div>
    {paint&&<div className="legend"><strong>Evidencia principal</strong>{Object.keys(labels).map(id=><Tag key={id} id={id}/>)}<small>El color se refiere al dato de partida. Consulta las hipótesis de cada pieza.</small></div>}
    <div className="compass"><div id="needle"><em>N</em><svg width="26" height="32" viewBox="0 0 26 32"><path fill="currentColor" d="M13 1L20 30L13 24L6 30Z"/><path fill="#ba773b" d="M13 1V24L6 30Z"/></svg></div></div>
-   <nav>{views.map(([id,text,Icon])=><button key={id} className={view===id?'active':''} onClick={()=>select(id)}><Icon/>{text}</button>)}</nav>
+   {view==='1565'&&!panel&&!picked&&<Panorama reset={()=>select('1565')}/>}
+   <nav className="model-nav">{views.map(([id,text,Icon])=><button key={id} className={view===id?'active':''} onClick={()=>select(id)}><Icon/>{text}</button>)}</nav>
    {(panel||picked)&&<aside>
      <button className="close" aria-label="Cerrar" onClick={()=>patch({panel:'',picked:null})}><X/></button>
      {picked?<><Tag id={picked.nivel}/><h2>{picked.nombre}</h2><p>{picked.criterio}</p><h4>Inventario de evidencias</h4>

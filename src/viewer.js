@@ -12,6 +12,7 @@ const rows=Papa.parse(raw,{header:true,skipEmptyLines:true}).data
 const db=Object.fromEntries(rows.map(r=>[r.id,r]))
 export const levels={E1:'#1c877f',E2:'#528cca',E3:'#ae81c9',E4:'#e3ae47',E5:'#ca6754'}
 const views={
+ '1565':[[63,22,-165],[0,6,-18],30],
  air:[[75,81,102],[2,1.2,2.4],39],
  pool:[[1.6,1.67,12.7],[-.65,3.8,-19],57],
  gate:[[-23,3.2,54],[1,5.2,32],49],
@@ -20,7 +21,7 @@ const views={
  walk:[[0,1.65,12],[0,1.65,-4],66]
 }
 const V=T.Vector3
-export function createViewer(host,notify,initial){
+export function createViewer(host,notify,initial,startView='air'){
  const renderer=new T.WebGLRenderer({antialias:true,preserveDrawingBuffer:true,powerPreference:'high-performance'})
  const canvas=renderer.domElement
  canvas.tabIndex=0
@@ -107,7 +108,7 @@ export function createViewer(host,notify,initial){
    camera.aspect=w/h
    renderer.setSize(w,h)
    camera.updateProjectionMatrix();dirty=true
-   if(ready&&['air','plan'].includes(mode)&&(prior<1.21||camera.aspect<1.21)&&Math.abs(prior-camera.aspect)>.07)view(mode,true)
+   if(ready&&['air','plan','1565'].includes(mode)&&(prior<1.21||camera.aspect<1.21)&&Math.abs(prior-camera.aspect)>.07)view(mode,true)
  }
  let ready=false
  resize()
@@ -118,19 +119,20 @@ export function createViewer(host,notify,initial){
    const [pos,at,fov]=views[id]
    mode=id;walk=id==='walk'
    const to=new V(...pos),goal=new V(...at)
+   const field=id==='1565'?2*Math.atan(Math.tan(Math.PI/12)*Math.max(1,1.35/camera.aspect))*180/Math.PI:fov
    if(['air','plan'].includes(id))to.sub(goal).multiplyScalar(Math.max(1,(id==='air'?1.09:.93)/camera.aspect)).add(goal)
    controls.enabled=!walk
    yaw=0;pitch=0
-   journey={from:camera.position.clone(),to,origin:controls.target.clone(),goal,start:performance.now(),fov,old:camera.fov}
+   journey={from:camera.position.clone(),to,origin:controls.target.clone(),goal,start:performance.now(),fov:field,old:camera.fov}
    if(instant||walk||matchMedia('(prefers-reduced-motion: reduce)').matches){
-     camera.position.copy(to);controls.target.copy(goal);camera.fov=fov;camera.updateProjectionMatrix();camera.lookAt(goal);journey=null
+     camera.position.copy(to);controls.target.copy(goal);camera.fov=field;camera.updateProjectionMatrix();camera.lookAt(goal);journey=null
      if(!walk)controls.update()
    }
    pressed.clear()
    if(walk)canvas.focus()
    dirty=true
  }
- view('air',true);ready=true
+ view(startView,true);ready=true
  const draw=new T.Group();scene.add(draw)
  let points=[]
  function reset(){
@@ -199,6 +201,15 @@ export function createViewer(host,notify,initial){
      camera.position.y=Math.max(.4,camera.position.y)
      controls.target.copy(camera.position).add(camera.getWorldDirection(new V()).multiplyScalar(5))
      dirty=true
+   }
+   if(mode==='1565'&&(dirty||host.parentNode.querySelector('[data-anchor]:not([style])'))){
+     camera.updateMatrixWorld()
+     for(const pin of host.parentNode.querySelectorAll('[data-anchor]')){
+       const p=new V(...pin.dataset.anchor.split(',').map(Number)).project(camera)
+       pin.hidden=p.z>1||p.z< -1||Math.abs(p.x)>.98||Math.abs(p.y)>.96
+       pin.style.left=(p.x+1)*50+'%'
+       pin.style.top=(1-p.y)*50+'%'
+     }
    }
    if(!dirty)return
    scene.fog.density=.00235*Math.min(1,1.3*camera.aspect)
