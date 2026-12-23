@@ -1,4 +1,5 @@
 {
+  "periodo": "XIV",
   "unidad": "metro",
   "origen": "Centro de la alberca",
   "ejes": "+X este, +Y arriba, +Z sur. Orientación aproximada",
@@ -11,11 +12,67 @@
   },
   "grupos": [
     {
-      "id": "XIV-M01",
-      "nombre": "Cortinas sur y oeste",
-      "periodo": "XIV (hipótesis)",
+      "id": "XIV-M01-base",
+      "conjunto": "XIV-M01",
+      "nombre": "Cortinas sur y oeste · trazado",
+      "periodo": "XIV",
+      "incertidumbre": "Media en planta, alta en volumen",
       "nivel": "E2",
-      "criterio": "Trazado aproximado de la figura 3. Espesores, alturas, aspilleras y almenado propuestos.",
+      "criterio": "Trazado gráfico de la figura 3. Se reserva una franja de un metro para señalar la planta. No fija la altura conservada.",
+      "fuentes": [
+        {
+          "id": "C02",
+          "periodo": "XIII–XIV",
+          "sector": "Recinto",
+          "elemento": "Torre circular de calle Madrid",
+          "nivel": "E2",
+          "incertidumbre": "media",
+          "evidencia": "Una cata exterior identifica la base maciza bajo chapados posteriores y zonas expoliadas.",
+          "referencias": "CCA98:6 p. 98 / F25:3 p. 1433",
+          "alternativas_y_limites": "Falta el diámetro en el pasaje consultado. No replicar automáticamente en otras esquinas.",
+          "dimensiones_publicadas": "",
+          "materiales_y_tecnica": "Cantos con argamasa y revestimiento calizo, chapados de ladrillo"
+        },
+        {
+          "id": "C07",
+          "periodo": "XIII–XIV",
+          "sector": "Recinto",
+          "elemento": "Corredor occidental y meridional",
+          "nivel": "E2",
+          "incertidumbre": "media",
+          "evidencia": "Se describe una circulación en L adosada al perímetro que separa el patio de los recorridos de acceso.",
+          "referencias": "NP:5 hipótesis del segundo acceso / JCCM:2 p. 2",
+          "alternativas_y_limites": "Verificar tramos excavados. La conexión con una puerta anterior y la bajada sureste son inferencias.",
+          "dimensiones_publicadas": "",
+          "materiales_y_tecnica": ""
+        }
+      ],
+      "estado": "Provisional",
+      "unidades": "m",
+      "materiales_visuales": [
+        "stone"
+      ],
+      "tipo": "Cortinas",
+      "incertidumbre_volumetrica": "Alta. Restitución de trabajo sin levantamiento de contraste.",
+      "centro": [
+        1.0249996185302734,
+        0.5,
+        -1.4750003814697266
+      ],
+      "envolvente": [
+        66.85000228881836,
+        1,
+        67.04999923706055
+      ]
+    },
+    {
+      "id": "XIV-M01-alzado",
+      "conjunto": "XIV-M01",
+      "nombre": "Cortinas · alzados y basamento",
+      "periodo": "XIV",
+      "incertidumbre": "Alta",
+      "nivel": "E5",
+      "criterio": "Espesores, alturas, aspilleras y almenado propuestos. No se aplica el espesor medido en el Alamín.",
       "fuentes": [
         {
           "id": "C02",
@@ -71,19 +128,21 @@
       "incertidumbre_volumetrica": "Alta. Restitución de trabajo sin levantamiento de contraste.",
       "centro": [
         0.9449996948242188,
-        4.605000019073486,
+        4.604999899864197,
         -1.3950004577636719
       ],
       "envolvente": [
         67.01000213623047,
-        12.609999656677246,
+        12.609999895095825,
         67.20999908447266
       ]
     },
     {
       "id": "XIV-M02",
+      "conjunto": "XIV-M02",
       "nombre": "Cubos meridionales",
-      "periodo": "XIV (hipótesis)",
+      "periodo": "XIV",
+      "incertidumbre": "Media en planta, alta en volumen",
       "nivel": "E2",
       "criterio": "El diámetro se estima gráficamente. Los cuerpos altos y su coronación son hipotéticos.",
       "fuentes": [
@@ -117,6 +176,47 @@
       "estado": "Provisional",
       "unidades": "m",
       "materiales_visuales": [
+        "stone"
+      ],
+      "tipo": "Cubos",
+      "incertidumbre_volumetrica": "Alta. Restitución de trabajo sin levantamiento de contraste.",
+      "centro": [
+        1.6899986267089844,
+        0.5,
+        31.999999046325684
+      ],
+      "envolvente": [
+        73.86000061035156,
+        1,
+        6.839998245239258
+      ]
+    },
+    {
+      "id": "XIV-M02-alzado",
+      "conjunto": "XIV-M02",
+      "nombre": "Cubos · alzado y remate",
+      "periodo": "XIV",
+      "incertidumbre": "Alta",
+      "nivel": "E5",
+      "criterio": "El primer metro señala la planta. No se conoce el límite superior.",
+      "fuentes": [
+        {
+          "id": "C02",
+          "periodo": "XIII–XIV",
+          "sector": "Recinto",
+          "elemento": "Torre circular de calle Madrid",
+          "nivel": "E2",
+          "incertidumbre": "media",
+          "evidencia": "Una cata exterior identifica la base maciza bajo chapados posteriores y zonas expoliadas.",
+          "referencias": "CCA98:6 p. 98 / F25:3 p. 1433",
+          "alternativas_y_limites": "Falta el diámetro en el pasaje consultado. No replicar automáticamente en otras esquinas.",
+          "dimensiones_publicadas": "",
+          "materiales_y_tecnica": "Cantos con argamasa y revestimiento calizo, chapados de ladrillo"
+        }
+      ],
+      "estado": "Provisional",
+      "unidades": "m",
+      "materiales_visuales": [
         "stone",
         "ashlar",
         "brick",
@@ -128,19 +228,80 @@
       "incertidumbre_volumetrica": "Alta. Restitución de trabajo sin levantamiento de contraste.",
       "centro": [
         1.6900005340576172,
-        3.504999876022339,
+        3.505000114440918,
         32
       ],
       "envolvente": [
         74.70000076293945,
-        21.410000324249268,
+        21.40999984741211,
         7.680000305175781
       ]
     },
     {
+      "id": "XIV-M03-remate",
+      "conjunto": "XIV-M03",
+      "nombre": "Bastión · planta alta",
+      "periodo": "XIV",
+      "incertidumbre": "Alta",
+      "nivel": "E5",
+      "criterio": "Volumen alto, aspilleras y coronación sin cotas.",
+      "fuentes": [
+        {
+          "id": "C03",
+          "periodo": "XIII–XIV",
+          "sector": "Sur",
+          "elemento": "Torre de la puerta en acodo",
+          "nivel": "E2",
+          "incertidumbre": "media",
+          "evidencia": "El bastión sobresale del lienzo. El vano se abre en el costado occidental. Los espesores varían por lado.",
+          "referencias": "NP:4 puerta meridional, antes de n. 3 / CCA98:4 pp. 96–97 y láms. 3–4",
+          "alternativas_y_limites": "Cotas publicadas, pendientes de cotejo en planta. No confundir con el cuerpo exterior X02.",
+          "dimensiones_publicadas": "Frente 13,50 m, saliente ≈8,40 m. Espesores N 2,30, E 3,50, S 2,80 y O 3,78 m",
+          "materiales_y_tecnica": "Mampostería y sillería en esquinas"
+        },
+        {
+          "id": "C04",
+          "periodo": "XIII–XIV",
+          "sector": "Sur",
+          "elemento": "Antecuerpo y arco exterior",
+          "nivel": "E2",
+          "incertidumbre": "media",
+          "evidencia": "Persisten el machón septentrional y negativos del arco. El lado opuesto está expoliado.",
+          "referencias": "NP:4 puerta meridional, pasaje sobre las dovelas / CCA98:11 láms. 3–4",
+          "alternativas_y_limites": "No se conserva la rosca completa. Separar luz del arco y anchura de puerta.",
+          "dimensiones_publicadas": "Arco 3,80 m de luz y 1,22 m de fondo. Puerta 2,48 m",
+          "materiales_y_tecnica": "Sillería"
+        }
+      ],
+      "estado": "Provisional",
+      "unidades": "m",
+      "materiales_visuales": [
+        "ashlar",
+        "stone",
+        "dark",
+        "brick",
+        "earth",
+        "cap"
+      ],
+      "tipo": "Bastión",
+      "incertidumbre_volumetrica": "Alta. Restitución de trabajo sin levantamiento de contraste.",
+      "centro": [
+        0.5499999523162842,
+        10.554999828338623,
+        35.09999942779541
+      ],
+      "envolvente": [
+        13.759999752044678,
+        9.109999656677246,
+        10.85999870300293
+      ]
+    },
+    {
       "id": "XIV-M03",
+      "conjunto": "XIV-M03",
       "nombre": "Bastión y entrada en acodo",
-      "periodo": "XIV (hipótesis)",
+      "periodo": "XIV",
+      "incertidumbre": "Media en planta, alta en volumen",
       "nivel": "E2",
       "criterio": "Frente de 13,50 m, saliente de 8,40 m, paso occidental de 2,48 m. Se ensayan perfiles de arco y planta alta.",
       "fuentes": [
@@ -203,30 +364,29 @@
         "stone",
         "ashlar",
         "lime",
-        "cap",
-        "dark",
-        "brick",
-        "earth"
+        "cap"
       ],
       "tipo": "Bastión",
       "incertidumbre_volumetrica": "Alta. Restitución de trabajo sin levantamiento de contraste.",
       "centro": [
         -0.3924996852874756,
-        7.054999828338623,
-        35.09999942779541
+        6.200000286102295,
+        35.09749889373779
       ],
       "envolvente": [
         15.66499948501587,
-        16.109999656677246,
-        10.85999870300293
+        14.40000057220459,
+        10.754999160766602
       ]
     },
     {
-      "id": "XIV-M04",
-      "nombre": "Lienzo de tapial septentrional",
-      "periodo": "XIV (hipótesis)",
+      "id": "XIV-M04-base",
+      "conjunto": "XIV-M04",
+      "nombre": "Lienzo norte · cuerpo",
+      "periodo": "XIV",
+      "incertidumbre": "Media · solo las magnitudes citadas",
       "nivel": "E1",
-      "criterio": "E1 corresponde al espesor y al alzado medidos por Navarro. El remate y la extensión entre torres son estimaciones.",
+      "criterio": "Sección publicada de 2,70 × 10 m. La longitud entre torres y el nivel de arranque se regularizan. La cronología se discute.",
       "fuentes": [
         {
           "id": "N02",
@@ -271,10 +431,64 @@
       "estado": "Provisional",
       "unidades": "m",
       "materiales_visuales": [
-        "earth",
+        "earth"
+      ],
+      "tipo": "Lienzo",
+      "incertidumbre_volumetrica": "Alta. Restitución de trabajo sin levantamiento de contraste.",
+      "centro": [
+        -0.025000572204589844,
+        5,
+        -38.10000038146973
+      ],
+      "envolvente": [
+        41.85000038146973,
+        10,
+        2.700000762939453
+      ]
+    },
+    {
+      "id": "XIV-M04-remate",
+      "conjunto": "XIV-M04",
+      "nombre": "Lienzo norte · almenas y zócalo",
+      "periodo": "XIV",
+      "incertidumbre": "Alta",
+      "nivel": "E5",
+      "criterio": "Se proponen el zócalo y la defensa sobre el alzado documentado.",
+      "fuentes": [
+        {
+          "id": "N02",
+          "periodo": "XIV propuesto",
+          "sector": "Norte",
+          "elemento": "Lienzo de la ampliación",
+          "nivel": "E1",
+          "incertidumbre": "media",
+          "evidencia": "Navarro describe el muro conservado y publica espesor y altura. Lo atribuye a una ampliación al norte.",
+          "referencias": "NP:9 2ª fase, inicio / F25:3 p. 1433",
+          "alternativas_y_limites": "E1 corresponde al alzado medido entonces. La cronología se discute en A04 y N03. Verificar cotas y límites actuales.",
+          "dimensiones_publicadas": "Espesor 2,70 m, altura conservada 10 m",
+          "materiales_y_tecnica": "Tapial"
+        },
+        {
+          "id": "A04",
+          "periodo": "IX–XI",
+          "sector": "Solar",
+          "elemento": "Tapial del frente norte atribuido al recinto islámico",
+          "nivel": "E5",
+          "incertidumbre": "alta",
+          "evidencia": "La lectura inicial asocia el lienzo y torres con la alcazaba. La propia campaña deja pendiente su fecha.",
+          "referencias": "CCA98:1 pp. 93, 98 y 100 / MAD:5 p. 91 / CC18 p. 179 / PAV:52 figs. 136–140",
+          "alternativas_y_limites": "Contrastar N01 y N02. En 2018 sigue abierta la atribución de restos concretos. La técnica por sí sola no discrimina.",
+          "dimensiones_publicadas": "",
+          "materiales_y_tecnica": ""
+        }
+      ],
+      "estado": "Provisional",
+      "unidades": "m",
+      "materiales_visuales": [
         "stone",
         "ashlar",
         "brick",
+        "earth",
         "cap"
       ],
       "tipo": "Lienzo",
@@ -291,11 +505,13 @@
       ]
     },
     {
-      "id": "XIV-N01",
-      "nombre": "Torre de los Infantes",
-      "periodo": "XIV (hipótesis)",
+      "id": "XIV-N01-base",
+      "conjunto": "XIV-N01",
+      "nombre": "Infantes · cuerpo inferior",
+      "periodo": "XIV",
+      "incertidumbre": "Media · solo las magnitudes citadas",
       "nivel": "E1",
-      "criterio": "Se conserva un cuerpo de más de 14 m. La identificación con los Infantes, la cota superior y el acabado son propuestas.",
+      "criterio": "Navarro registra más de 14 m. El corte convencional a 14 m representa ese mínimo, sin fijar la cota de arranque, la planta exacta ni el nombre histórico.",
       "fuentes": [
         {
           "id": "N05",
@@ -327,30 +543,252 @@
       "estado": "Provisional",
       "unidades": "m",
       "materiales_visuales": [
-        "earth",
-        "stone",
-        "dark",
-        "brick",
-        "cap",
-        "ashlar"
+        "earth"
       ],
-      "tipo": "Torre",
+      "tipo": "Infantes",
       "incertidumbre_volumetrica": "Alta. Restitución de trabajo sin levantamiento de contraste.",
       "centro": [
-        23.568641662597656,
-        5.104999542236328,
+        23.549999237060547,
+        7,
         -37.39999961853027
       ],
       "envolvente": [
-        12.091598510742188,
-        32.209999084472656,
+        11.780723571777344,
+        14,
+        12.044315338134766
+      ]
+    },
+    {
+      "id": "XIV-N01-zocalo",
+      "conjunto": "XIV-N01",
+      "nombre": "Infantes · basamento",
+      "periodo": "XIV",
+      "incertidumbre": "Alta",
+      "nivel": "E5",
+      "criterio": "Encuentro con la ladera y revestimiento de piedra de ensayo.",
+      "fuentes": [
+        {
+          "id": "N05",
+          "periodo": "XIV propuesto",
+          "sector": "Norte",
+          "elemento": "Torre hacia el barranco",
+          "nivel": "E1",
+          "incertidumbre": "media",
+          "evidencia": "Navarro mide el cuerpo inferior macizo y describe vestigios de dos ventanas en la zona alta.",
+          "referencias": "NP:10 Torreón oriental, nn. 43–44 / F25:3 p. 1433",
+          "alternativas_y_limites": "El alzado conservado no determina la altura de coronación ni identifica por sí mismo la torre de los Infantes.",
+          "dimensiones_publicadas": "Alzado superior a 14 m",
+          "materiales_y_tecnica": "Tapial"
+        }
+      ],
+      "estado": "Provisional",
+      "unidades": "m",
+      "materiales_visuales": [
+        "stone"
+      ],
+      "tipo": "Infantes",
+      "incertidumbre_volumetrica": "Alta. Restitución de trabajo sin levantamiento de contraste.",
+      "centro": [
+        23.550000190734863,
+        -4.699999928474426,
+        -37.40000057220459
+      ],
+      "envolvente": [
+        12.054315567016602,
+        12.600000143051147,
+        12.29155158996582
+      ]
+    },
+    {
+      "id": "XIV-N01-remate",
+      "conjunto": "XIV-N01",
+      "nombre": "Infantes · coronación",
+      "periodo": "XIV",
+      "incertidumbre": "Alta",
+      "nivel": "E5",
+      "criterio": "Se ensaya un cuerpo sobre los 14 m y un almenado. La silueta de 1565 no determina sus dimensiones.",
+      "fuentes": [
+        {
+          "id": "N05",
+          "periodo": "XIV propuesto",
+          "sector": "Norte",
+          "elemento": "Torre hacia el barranco",
+          "nivel": "E1",
+          "incertidumbre": "media",
+          "evidencia": "Navarro mide el cuerpo inferior macizo y describe vestigios de dos ventanas en la zona alta.",
+          "referencias": "NP:10 Torreón oriental, nn. 43–44 / F25:3 p. 1433",
+          "alternativas_y_limites": "El alzado conservado no determina la altura de coronación ni identifica por sí mismo la torre de los Infantes.",
+          "dimensiones_publicadas": "Alzado superior a 14 m",
+          "materiales_y_tecnica": "Tapial"
+        },
+        {
+          "id": "W01",
+          "periodo": "1565",
+          "sector": "Norte",
+          "elemento": "Silueta en el dibujo de Wyngaerde",
+          "nivel": "E3",
+          "incertidumbre": "media",
+          "evidencia": "Navarro identifica tres cuerpos destacados en el frente norte. La panorámica permite contrastar posición relativa y solapes.",
+          "referencias": "PRA:40 pp. 40–41 / F25:2 fig. 1 / NP:9 2ª fase, antes de n. 41 / NP:30 fig. 7",
+          "alternativas_y_limites": "Las alturas aparentes y el estado de las cubiertas no son cotas del XIV.",
+          "dimensiones_publicadas": "",
+          "materiales_y_tecnica": ""
+        }
+      ],
+      "estado": "Provisional",
+      "unidades": "m",
+      "materiales_visuales": [
+        "earth",
+        "ashlar",
+        "brick",
+        "cap"
+      ],
+      "tipo": "Infantes",
+      "incertidumbre_volumetrica": "Alta. Restitución de trabajo sin levantamiento de contraste.",
+      "centro": [
+        23.549999237060547,
+        17.604999542236328,
+        -37.39999961853027
+      ],
+      "envolvente": [
+        11.855411529541016,
+        7.209999084472656,
         12.302600860595703
       ]
     },
     {
+      "id": "XIV-N01-vanos",
+      "conjunto": "XIV-N01",
+      "nombre": "Infantes · ventanas",
+      "periodo": "XIV",
+      "incertidumbre": "Alta",
+      "nivel": "E4",
+      "criterio": "Se conocen restos de dos ventanas. Se propone su perfil y se repite en otra cara sin confirmación.",
+      "fuentes": [
+        {
+          "id": "N05",
+          "periodo": "XIV propuesto",
+          "sector": "Norte",
+          "elemento": "Torre hacia el barranco",
+          "nivel": "E1",
+          "incertidumbre": "media",
+          "evidencia": "Navarro mide el cuerpo inferior macizo y describe vestigios de dos ventanas en la zona alta.",
+          "referencias": "NP:10 Torreón oriental, nn. 43–44 / F25:3 p. 1433",
+          "alternativas_y_limites": "El alzado conservado no determina la altura de coronación ni identifica por sí mismo la torre de los Infantes.",
+          "dimensiones_publicadas": "Alzado superior a 14 m",
+          "materiales_y_tecnica": "Tapial"
+        },
+        {
+          "id": "W01",
+          "periodo": "1565",
+          "sector": "Norte",
+          "elemento": "Silueta en el dibujo de Wyngaerde",
+          "nivel": "E3",
+          "incertidumbre": "media",
+          "evidencia": "Navarro identifica tres cuerpos destacados en el frente norte. La panorámica permite contrastar posición relativa y solapes.",
+          "referencias": "PRA:40 pp. 40–41 / F25:2 fig. 1 / NP:9 2ª fase, antes de n. 41 / NP:30 fig. 7",
+          "alternativas_y_limites": "Las alturas aparentes y el estado de las cubiertas no son cotas del XIV.",
+          "dimensiones_publicadas": "",
+          "materiales_y_tecnica": ""
+        }
+      ],
+      "estado": "Provisional",
+      "unidades": "m",
+      "materiales_visuales": [
+        "dark",
+        "earth",
+        "brick",
+        "cap"
+      ],
+      "tipo": "Infantes",
+      "incertidumbre_volumetrica": "Alta. Restitución de trabajo sin levantamiento de contraste.",
+      "centro": [
+        24.896528244018555,
+        16.334999561309814,
+        -39.38566589355469
+      ],
+      "envolvente": [
+        9.43582534790039,
+        2.089999198913574,
+        8.157546997070312
+      ]
+    },
+    {
+      "id": "XIV-N02-remate",
+      "conjunto": "XIV-N02",
+      "nombre": "Qubba · cubierta",
+      "periodo": "XIV",
+      "incertidumbre": "Alta",
+      "nivel": "E5",
+      "criterio": "Solución plana y coronación conjeturales.",
+      "fuentes": [
+        {
+          "id": "N08",
+          "periodo": "XIV propuesto",
+          "sector": "Norte",
+          "elemento": "Qubba y cubierta ceremonial",
+          "nivel": "E4",
+          "incertidumbre": "alta",
+          "evidencia": "La posición axial y la comparación con salas regias motivan la lectura como qubba. Se propone bóveda, armadura y terraza por comparación con Comares.",
+          "referencias": "NP:10 qubba, nn. 43–52 / JCCM:1 p. 1",
+          "alternativas_y_limites": "La función y cada capa de cubierta requieren pruebas distintas. El paralelo carece de valor restitutivo para IX–XI.",
+          "dimensiones_publicadas": "",
+          "materiales_y_tecnica": ""
+        },
+        {
+          "id": "N14",
+          "periodo": "XIV propuesto",
+          "sector": "Norte",
+          "elemento": "Hipótesis de sala adelantada",
+          "nivel": "E5",
+          "incertidumbre": "alta",
+          "evidencia": "Pavón cuestiona el encaje de la qubba dentro de la torre y sugiere una posición por delante de ella al comparar plantas.",
+          "referencias": "PAV:53 fig. 138 y n. 142 en p. 69 / NP:10 pp. 592–593 / NP:26 fig. 3",
+          "alternativas_y_limites": "El dibujo militar es posterior a las transformaciones fabriles. Comprobar alineaciones, jambas, encuentros y cotas antes de desplazar la sala.",
+          "dimensiones_publicadas": "",
+          "materiales_y_tecnica": ""
+        },
+        {
+          "id": "W01",
+          "periodo": "1565",
+          "sector": "Norte",
+          "elemento": "Silueta en el dibujo de Wyngaerde",
+          "nivel": "E3",
+          "incertidumbre": "media",
+          "evidencia": "Navarro identifica tres cuerpos destacados en el frente norte. La panorámica permite contrastar posición relativa y solapes.",
+          "referencias": "PRA:40 pp. 40–41 / F25:2 fig. 1 / NP:9 2ª fase, antes de n. 41 / NP:30 fig. 7",
+          "alternativas_y_limites": "Las alturas aparentes y el estado de las cubiertas no son cotas del XIV.",
+          "dimensiones_publicadas": "",
+          "materiales_y_tecnica": ""
+        }
+      ],
+      "estado": "Provisional",
+      "unidades": "m",
+      "materiales_visuales": [
+        "earth",
+        "ashlar",
+        "brick",
+        "cap"
+      ],
+      "tipo": "Qubba",
+      "incertidumbre_volumetrica": "Alta. Restitución de trabajo sin levantamiento de contraste.",
+      "centro": [
+        -1.5,
+        12.454999923706055,
+        -35.70000076293945
+      ],
+      "envolvente": [
+        14.059999465942383,
+        7.909999847412109,
+        13.760002136230469
+      ]
+    },
+    {
       "id": "XIV-N02",
+      "conjunto": "XIV-N02",
       "nombre": "Torre de la qubba",
-      "periodo": "XIV (hipótesis)",
+      "periodo": "XIV",
+      "incertidumbre": "Media en planta, alta en volumen",
       "nivel": "E2",
       "criterio": "Opción de Navarro. Sala de 8,70 × 8,80 m dentro de la torre de 13,80 m de ancho. Cubierta plana y almenas hipotéticas.",
       "fuentes": [
@@ -413,26 +851,84 @@
         "earth",
         "brick",
         "ashlar",
-        "lime",
-        "cap"
+        "lime"
       ],
       "tipo": "Torre",
       "incertidumbre_volumetrica": "Alta. Restitución de trabajo sin levantamiento de contraste.",
       "centro": [
-        -1.5,
-        8.204999923706055,
+        -1.499999761581421,
+        7.349999904632568,
         -35.70000076293945
       ],
       "envolvente": [
-        14.059999465942383,
-        16.40999984741211,
-        13.760002136230469
+        13.799999713897705,
+        14.699999809265137,
+        13.5
+      ]
+    },
+    {
+      "id": "XIV-N03-remate",
+      "conjunto": "XIV-N03",
+      "nombre": "Puerta norte · segundo cuerpo",
+      "periodo": "XIV",
+      "incertidumbre": "Alta",
+      "nivel": "E3",
+      "criterio": "Lectura de la silueta de 1565 trasladada al XIV. Altura y detalle hipotéticos.",
+      "fuentes": [
+        {
+          "id": "W02",
+          "periodo": "1565",
+          "sector": "Norte",
+          "elemento": "Torre de acceso parcialmente oculta",
+          "nivel": "E3",
+          "incertidumbre": "alta",
+          "evidencia": "Navarro interpreta dos cuerpos sobre el acceso y una línea almenada. San Antolín ocultaría el arco inferior.",
+          "referencias": "NP:13 tras n. 53 / PRA:40 pp. 40–41",
+          "alternativas_y_limites": "Alternativa de puerta de la Alcallería. La supuesta ladronera no está confirmada.",
+          "dimensiones_publicadas": "",
+          "materiales_y_tecnica": ""
+        },
+        {
+          "id": "N04",
+          "periodo": "XIV propuesto",
+          "sector": "Norte",
+          "elemento": "Acceso monumental",
+          "nivel": "E2",
+          "incertidumbre": "media",
+          "evidencia": "Se describen restos de un arco y un paso en recodo en el torreón occidental. El plano fabril ayuda a seguir el vano.",
+          "referencias": "NP:12 torreón occidental, n. 53 / PRA:69 p. 69 / F25:3 p. 1433 / NP:31 fig. 10",
+          "alternativas_y_limites": "El epígrafe y el alzado de NP coinciden en el extremo occidental, opuesto a la torre de los Infantes. F25 sitúa el acceso al este. Falta comprobar la correspondencia física. Distinguir de C08.",
+          "dimensiones_publicadas": "Ladrillo 44,50 × 21 × 5 cm",
+          "materiales_y_tecnica": "Arco de ladrillo e impostas pétreas"
+        }
+      ],
+      "estado": "Provisional",
+      "unidades": "m",
+      "materiales_visuales": [
+        "earth",
+        "ashlar",
+        "brick",
+        "cap"
+      ],
+      "tipo": "Puerta",
+      "incertidumbre_volumetrica": "Alta. Restitución de trabajo sin levantamiento de contraste.",
+      "centro": [
+        -26.500000953674316,
+        11.354999542236328,
+        -35
+      ],
+      "envolvente": [
+        12.260000228881836,
+        10.709999084472656,
+        10.610000610351562
       ]
     },
     {
       "id": "XIV-N03",
+      "conjunto": "XIV-N03",
       "nombre": "Puerta septentrional",
-      "periodo": "XIV (hipótesis)",
+      "periodo": "XIV",
+      "incertidumbre": "Media en planta, alta en volumen",
       "nivel": "E2",
       "criterio": "Torre occidental según Navarro. Volumen, vano y segundo cuerpo aproximados, sin identificar con certeza la puerta de Bramante.",
       "fuentes": [
@@ -482,26 +978,27 @@
         "brick",
         "earth",
         "ashlar",
-        "lime",
-        "cap"
+        "lime"
       ],
       "tipo": "Puerta",
       "incertidumbre_volumetrica": "Alta. Restitución de trabajo sin levantamiento de contraste.",
       "centro": [
-        -26.500000953674316,
-        8.354999542236328,
-        -35
+        -26.5,
+        7.5,
+        -35.15999984741211
       ],
       "envolvente": [
-        12.260000228881836,
-        16.709999084472656,
-        10.610000610351562
+        12,
+        15,
+        10.220001220703125
       ]
     },
     {
       "id": "XIV-S01",
+      "conjunto": "XIV-S01",
       "nombre": "Gran salón norte",
-      "periodo": "XIV (hipótesis)",
+      "periodo": "XIV",
+      "incertidumbre": "Media en planta, alta en volumen",
       "nivel": "E2",
       "criterio": "Sala principal de unos 39 × 8 m. Se simplifica el encuentro con la alhanía trapezoidal. La portada al patio es hipotética.",
       "fuentes": [
@@ -570,8 +1067,10 @@
     },
     {
       "id": "XIV-S02",
+      "conjunto": "XIV-S02",
       "nombre": "Salón y alhanías orientales",
-      "periodo": "XIV (hipótesis)",
+      "periodo": "XIV",
+      "incertidumbre": "Media en planta, alta en volumen",
       "nivel": "E2",
       "criterio": "El salón abre hacia el barranco. Los extremos de las alhanías y las particiones son aproximados.",
       "fuentes": [
@@ -639,8 +1138,10 @@
     },
     {
       "id": "XIV-S03",
+      "conjunto": "XIV-S03",
       "nombre": "Dependencias de poniente y mediodía",
-      "periodo": "XIV (hipótesis)",
+      "periodo": "XIV",
+      "incertidumbre": "Alta",
       "nivel": "E5",
       "criterio": "Distribución incompleta en la publicación. Se suponen dos crujías, puertas y separaciones internas sin atribuirles uso.",
       "fuentes": [
@@ -708,8 +1209,10 @@
     },
     {
       "id": "XIV-R01",
+      "conjunto": "XIV-R01",
       "nombre": "Cubiertas de las crujías",
-      "periodo": "XIV (hipótesis)",
+      "periodo": "XIV",
+      "incertidumbre": "Alta",
       "nivel": "E5",
       "criterio": "Tejas, pendientes, carpintería y disposición de las aguas son hipótesis visuales. Los caballetes son regulables.",
       "fuentes": [
@@ -776,10 +1279,69 @@
       ]
     },
     {
+      "id": "XIV-E01-remate",
+      "conjunto": "XIV-E01",
+      "nombre": "Alamín · coronación",
+      "periodo": "XIV",
+      "incertidumbre": "Alta",
+      "nivel": "E5",
+      "criterio": "Almenas y ritmo hipotéticos.",
+      "fuentes": [
+        {
+          "id": "C09",
+          "periodo": "XIII–XIV",
+          "sector": "Alamín",
+          "elemento": "Espesor de la muralla oriental",
+          "nivel": "E1",
+          "incertidumbre": "media",
+          "evidencia": "Navarro distingue el frente oriental por el grosor y la conservación de sus dos forros. Relaciona su arranque con la ladera del barranco.",
+          "referencias": "NP:3 p. 585, primera fase / NP:31 fig. 9",
+          "alternativas_y_limites": "No extrapolar a los otros tres frentes ni confundir con el espesor de N02. Comprobar la posición de cada medición.",
+          "dimensiones_publicadas": "2,50–2,70 m de grosor",
+          "materiales_y_tecnica": "Mampostería careada"
+        },
+        {
+          "id": "W03",
+          "periodo": "1565",
+          "sector": "Alamín",
+          "elemento": "Selección de huecos",
+          "nivel": "E3",
+          "incertidumbre": "alta",
+          "evidencia": "Según Navarro el dibujante destacó el vano de la alhanía del salón septentrional frente a otros huecos de la fachada oriental.",
+          "referencias": "NP:14 Salón principal, alhanía / PRA:40 pp. 40–41",
+          "alternativas_y_limites": "La omisión gráfica no permite cegar los demás vanos. Contrastar N11 y E02.",
+          "dimensiones_publicadas": "",
+          "materiales_y_tecnica": ""
+        }
+      ],
+      "estado": "Provisional",
+      "unidades": "m",
+      "materiales_visuales": [
+        "ashlar",
+        "brick",
+        "earth",
+        "cap"
+      ],
+      "tipo": "Alamín",
+      "incertidumbre_volumetrica": "Alta. Restitución de trabajo sin levantamiento de contraste.",
+      "centro": [
+        29.22540855407715,
+        10.055000305175781,
+        -0.5038232803344727
+      ],
+      "envolvente": [
+        10.518314361572266,
+        2.010000228881836,
+        63.40695762634277
+      ]
+    },
+    {
       "id": "XIV-E01",
+      "conjunto": "XIV-E01",
       "nombre": "Muralla del Alamín",
-      "periodo": "XIV (hipótesis)",
-      "nivel": "E1",
+      "periodo": "XIV",
+      "incertidumbre": "Media en planta, alta en volumen",
+      "nivel": "E2",
       "criterio": "Se toma un espesor de 2,60 m del intervalo publicado. Ritmo de vanos, antepechos y alturas de paso aproximados.",
       "fuentes": [
         {
@@ -828,27 +1390,27 @@
         "stone",
         "brick",
         "lime",
-        "ashlar",
-        "earth",
-        "cap"
+        "ashlar"
       ],
       "tipo": "Muralla",
       "incertidumbre_volumetrica": "Alta. Restitución de trabajo sin levantamiento de contraste.",
       "centro": [
-        28.414447784423828,
-        2.0300002098083496,
-        -0.3824043273925781
+        28.364999771118164,
+        1.1750001907348633,
+        -0.375
       ],
       "envolvente": [
-        12.140235900878906,
-        18.0600004196167,
-        63.64979553222656
+        12.041339874267578,
+        16.350000381469727,
+        63.634986877441406
       ]
     },
     {
       "id": "XIV-E02",
+      "conjunto": "XIV-E02",
       "nombre": "Terraza del Alamín · sector sur",
-      "periodo": "XIV (hipótesis)",
+      "periodo": "XIV",
+      "incertidumbre": "Media en planta, alta en volumen",
       "nivel": "E2",
       "criterio": "Se representan cuatro tramos al sur. Su módulo, los vanos y la terraza sobre ellos son aproximaciones. El modelo simplifica las bóvedas a una sucesión de arcos.",
       "fuentes": [
@@ -931,8 +1493,10 @@
     },
     {
       "id": "XIV-E03",
+      "conjunto": "XIV-E03",
       "nombre": "Terraza del Alamín · prolongación norte",
-      "periodo": "XIV (hipótesis)",
+      "periodo": "XIV",
+      "incertidumbre": "Alta",
       "nivel": "E4",
       "criterio": "Cinco tramos hipotéticos prolongan la nave por analogía con el sector sur y el ritmo de huecos. Se pueden excluir en Ajustar modelo.",
       "fuentes": [
@@ -1001,9 +1565,66 @@
       ]
     },
     {
-      "id": "XIV-G01",
-      "nombre": "Galería norte",
-      "periodo": "XIV (hipótesis)",
+      "id": "XIV-G01-base",
+      "conjunto": "XIV-G01",
+      "nombre": "Galería norte · apoyos",
+      "periodo": "XIV",
+      "incertidumbre": "Alta",
+      "nivel": "E4",
+      "criterio": "Pilares octogonales documentados en un tramo occidental. Posiciones y número propuestos.",
+      "fuentes": [
+        {
+          "id": "P06",
+          "periodo": "XIII–XIV",
+          "sector": "Patio",
+          "elemento": "Galería occidental",
+          "nivel": "E2",
+          "incertidumbre": "media",
+          "evidencia": "Navarro describe un tramo con banco adosado y pilares octogonales. Considera probable un pretil.",
+          "referencias": "NP:16 Galería porticada / F25:4 p. 1434",
+          "alternativas_y_limites": "No promediar el módulo con P05. El tramo queda fuera de la ampliación septentrional.",
+          "dimensiones_publicadas": "Ancho ≈3,40 m, losa 28 × 28 cm, pretil propuesto de 0,40 m de ancho",
+          "materiales_y_tecnica": "Cerámica y ladrillo"
+        },
+        {
+          "id": "P07",
+          "periodo": "XIV",
+          "sector": "Patio",
+          "elemento": "Pórtico norte y continuidad perimetral",
+          "nivel": "E4",
+          "incertidumbre": "alta",
+          "evidencia": "La galería occidental y el patio de las Doncellas en Sevilla sustentan la extrapolación a los demás lados.",
+          "referencias": "NP:16 2ª fase y Galería porticada / F25:4 fig. 6",
+          "alternativas_y_limites": "En el momento de NP el pórtico norte seguía sin excavar. No fijar ritmos ni alturas.",
+          "dimensiones_publicadas": "",
+          "materiales_y_tecnica": ""
+        }
+      ],
+      "estado": "Provisional",
+      "unidades": "m",
+      "materiales_visuales": [
+        "ashlar",
+        "brick"
+      ],
+      "tipo": "Galería",
+      "incertidumbre_volumetrica": "Alta. Restitución de trabajo sin levantamiento de contraste.",
+      "centro": [
+        -2.107142925262451,
+        0.2000000043213368,
+        -17.25
+      ],
+      "envolvente": [
+        24.265713691711426,
+        0.40000000327825536,
+        1.0800018310546875
+      ]
+    },
+    {
+      "id": "XIV-G01-alto",
+      "conjunto": "XIV-G01",
+      "nombre": "Galería norte · arquería",
+      "periodo": "XIV",
+      "incertidumbre": "Alta",
       "nivel": "E4",
       "criterio": "Se documentaron pilares octogonales al oeste. Se ensayan los cuatro frentes, arcos y molduras. Número de tramos y altura hipotéticos.",
       "fuentes": [
@@ -1063,9 +1684,9 @@
       "estado": "Provisional",
       "unidades": "m",
       "materiales_visuales": [
-        "ashlar",
-        "brick",
         "lime",
+        "brick",
+        "ashlar",
         "cap",
         "wood"
       ],
@@ -1083,9 +1704,66 @@
       ]
     },
     {
-      "id": "XIV-G02",
-      "nombre": "Galería oriental",
-      "periodo": "XIV (hipótesis)",
+      "id": "XIV-G02-base",
+      "conjunto": "XIV-G02",
+      "nombre": "Galería oriental · apoyos",
+      "periodo": "XIV",
+      "incertidumbre": "Alta",
+      "nivel": "E4",
+      "criterio": "Pilares octogonales documentados en un tramo occidental. Posiciones y número propuestos.",
+      "fuentes": [
+        {
+          "id": "P06",
+          "periodo": "XIII–XIV",
+          "sector": "Patio",
+          "elemento": "Galería occidental",
+          "nivel": "E2",
+          "incertidumbre": "media",
+          "evidencia": "Navarro describe un tramo con banco adosado y pilares octogonales. Considera probable un pretil.",
+          "referencias": "NP:16 Galería porticada / F25:4 p. 1434",
+          "alternativas_y_limites": "No promediar el módulo con P05. El tramo queda fuera de la ampliación septentrional.",
+          "dimensiones_publicadas": "Ancho ≈3,40 m, losa 28 × 28 cm, pretil propuesto de 0,40 m de ancho",
+          "materiales_y_tecnica": "Cerámica y ladrillo"
+        },
+        {
+          "id": "P07",
+          "periodo": "XIV",
+          "sector": "Patio",
+          "elemento": "Pórtico norte y continuidad perimetral",
+          "nivel": "E4",
+          "incertidumbre": "alta",
+          "evidencia": "La galería occidental y el patio de las Doncellas en Sevilla sustentan la extrapolación a los demás lados.",
+          "referencias": "NP:16 2ª fase y Galería porticada / F25:4 fig. 6",
+          "alternativas_y_limites": "En el momento de NP el pórtico norte seguía sin excavar. No fijar ritmos ni alturas.",
+          "dimensiones_publicadas": "",
+          "materiales_y_tecnica": ""
+        }
+      ],
+      "estado": "Provisional",
+      "unidades": "m",
+      "materiales_visuales": [
+        "ashlar",
+        "brick"
+      ],
+      "tipo": "Galería",
+      "incertidumbre_volumetrica": "Alta. Restitución de trabajo sin levantamiento de contraste.",
+      "centro": [
+        15.314374923706055,
+        0.2000000043213368,
+        -3.403125286102295
+      ],
+      "envolvente": [
+        4.998043060302734,
+        0.40000000327825536,
+        28.76304340362549
+      ]
+    },
+    {
+      "id": "XIV-G02-alto",
+      "conjunto": "XIV-G02",
+      "nombre": "Galería oriental · arquería",
+      "periodo": "XIV",
+      "incertidumbre": "Alta",
       "nivel": "E4",
       "criterio": "Se documentaron pilares octogonales al oeste. Se ensayan los cuatro frentes, arcos y molduras. Número de tramos y altura hipotéticos.",
       "fuentes": [
@@ -1145,9 +1823,9 @@
       "estado": "Provisional",
       "unidades": "m",
       "materiales_visuales": [
-        "ashlar",
-        "brick",
         "lime",
+        "brick",
+        "ashlar",
         "cap",
         "wood"
       ],
@@ -1165,9 +1843,66 @@
       ]
     },
     {
-      "id": "XIV-G03",
-      "nombre": "Galería sur",
-      "periodo": "XIV (hipótesis)",
+      "id": "XIV-G03-base",
+      "conjunto": "XIV-G03",
+      "nombre": "Galería sur · apoyos",
+      "periodo": "XIV",
+      "incertidumbre": "Alta",
+      "nivel": "E4",
+      "criterio": "Pilares octogonales documentados en un tramo occidental. Posiciones y número propuestos.",
+      "fuentes": [
+        {
+          "id": "P06",
+          "periodo": "XIII–XIV",
+          "sector": "Patio",
+          "elemento": "Galería occidental",
+          "nivel": "E2",
+          "incertidumbre": "media",
+          "evidencia": "Navarro describe un tramo con banco adosado y pilares octogonales. Considera probable un pretil.",
+          "referencias": "NP:16 Galería porticada / F25:4 p. 1434",
+          "alternativas_y_limites": "No promediar el módulo con P05. El tramo queda fuera de la ampliación septentrional.",
+          "dimensiones_publicadas": "Ancho ≈3,40 m, losa 28 × 28 cm, pretil propuesto de 0,40 m de ancho",
+          "materiales_y_tecnica": "Cerámica y ladrillo"
+        },
+        {
+          "id": "P07",
+          "periodo": "XIV",
+          "sector": "Patio",
+          "elemento": "Pórtico norte y continuidad perimetral",
+          "nivel": "E4",
+          "incertidumbre": "alta",
+          "evidencia": "La galería occidental y el patio de las Doncellas en Sevilla sustentan la extrapolación a los demás lados.",
+          "referencias": "NP:16 2ª fase y Galería porticada / F25:4 fig. 6",
+          "alternativas_y_limites": "En el momento de NP el pórtico norte seguía sin excavar. No fijar ritmos ni alturas.",
+          "dimensiones_publicadas": "",
+          "materiales_y_tecnica": ""
+        }
+      ],
+      "estado": "Provisional",
+      "unidades": "m",
+      "materiales_visuales": [
+        "ashlar",
+        "brick"
+      ],
+      "tipo": "Galería",
+      "incertidumbre_volumetrica": "Alta. Restitución de trabajo sin levantamiento de contraste.",
+      "centro": [
+        3.7787508964538574,
+        0.2000000043213368,
+        14.399999618530273
+      ],
+      "envolvente": [
+        29.202500343322754,
+        0.40000000327825536,
+        1.0799999237060547
+      ]
+    },
+    {
+      "id": "XIV-G03-alto",
+      "conjunto": "XIV-G03",
+      "nombre": "Galería sur · arquería",
+      "periodo": "XIV",
+      "incertidumbre": "Alta",
       "nivel": "E4",
       "criterio": "Se documentaron pilares octogonales al oeste. Se ensayan los cuatro frentes, arcos y molduras. Número de tramos y altura hipotéticos.",
       "fuentes": [
@@ -1227,9 +1962,9 @@
       "estado": "Provisional",
       "unidades": "m",
       "materiales_visuales": [
-        "ashlar",
-        "brick",
         "lime",
+        "brick",
+        "ashlar",
         "cap",
         "wood"
       ],
@@ -1247,10 +1982,67 @@
       ]
     },
     {
-      "id": "XIV-G04",
-      "nombre": "Galería occidental",
-      "periodo": "XIV (hipótesis)",
+      "id": "XIV-G04-base",
+      "conjunto": "XIV-G04",
+      "nombre": "Galería occidental · apoyos",
+      "periodo": "XIV",
+      "incertidumbre": "Media en planta, alta en volumen",
       "nivel": "E2",
+      "criterio": "Pilares octogonales documentados en un tramo occidental. Posiciones y número propuestos.",
+      "fuentes": [
+        {
+          "id": "P06",
+          "periodo": "XIII–XIV",
+          "sector": "Patio",
+          "elemento": "Galería occidental",
+          "nivel": "E2",
+          "incertidumbre": "media",
+          "evidencia": "Navarro describe un tramo con banco adosado y pilares octogonales. Considera probable un pretil.",
+          "referencias": "NP:16 Galería porticada / F25:4 p. 1434",
+          "alternativas_y_limites": "No promediar el módulo con P05. El tramo queda fuera de la ampliación septentrional.",
+          "dimensiones_publicadas": "Ancho ≈3,40 m, losa 28 × 28 cm, pretil propuesto de 0,40 m de ancho",
+          "materiales_y_tecnica": "Cerámica y ladrillo"
+        },
+        {
+          "id": "P07",
+          "periodo": "XIV",
+          "sector": "Patio",
+          "elemento": "Pórtico norte y continuidad perimetral",
+          "nivel": "E4",
+          "incertidumbre": "alta",
+          "evidencia": "La galería occidental y el patio de las Doncellas en Sevilla sustentan la extrapolación a los demás lados.",
+          "referencias": "NP:16 2ª fase y Galería porticada / F25:4 fig. 6",
+          "alternativas_y_limites": "En el momento de NP el pórtico norte seguía sin excavar. No fijar ritmos ni alturas.",
+          "dimensiones_publicadas": "",
+          "materiales_y_tecnica": ""
+        }
+      ],
+      "estado": "Provisional",
+      "unidades": "m",
+      "materiales_visuales": [
+        "ashlar",
+        "brick"
+      ],
+      "tipo": "Galería",
+      "incertidumbre_volumetrica": "Alta. Restitución de trabajo sin levantamiento de contraste.",
+      "centro": [
+        -14.037499904632568,
+        0.2000000043213368,
+        0.5531249046325684
+      ],
+      "envolvente": [
+        1.6048059463500977,
+        0.40000000327825536,
+        28.77355670928955
+      ]
+    },
+    {
+      "id": "XIV-G04-alto",
+      "conjunto": "XIV-G04",
+      "nombre": "Galería occidental · arquería",
+      "periodo": "XIV",
+      "incertidumbre": "Alta",
+      "nivel": "E4",
       "criterio": "Se documentaron pilares octogonales al oeste. Se ensayan los cuatro frentes, arcos y molduras. Número de tramos y altura hipotéticos.",
       "fuentes": [
         {
@@ -1309,9 +2101,9 @@
       "estado": "Provisional",
       "unidades": "m",
       "materiales_visuales": [
-        "ashlar",
-        "brick",
         "lime",
+        "brick",
+        "ashlar",
         "cap",
         "wood"
       ],
@@ -1330,8 +2122,10 @@
     },
     {
       "id": "XIV-D01",
+      "conjunto": "XIV-D01",
       "nombre": "Relieves y celosías del patio",
-      "periodo": "XIV (hipótesis)",
+      "periodo": "XIV",
+      "incertidumbre": "Alta",
       "nivel": "E5",
       "criterio": "Ensayo ornamental. Los fragmentos documentan yeserías. Los motivos, ubicación, ventanas altas, madera y acabado de los zócalos son libres.",
       "fuentes": [
@@ -1398,8 +2192,10 @@
     },
     {
       "id": "XIV-R02",
+      "conjunto": "XIV-R02",
       "nombre": "Aleros del patio",
-      "periodo": "XIV (hipótesis)",
+      "periodo": "XIV",
+      "incertidumbre": "Alta",
       "nivel": "E5",
       "criterio": "Faldones de teja propuestos sobre las galerías. No se conserva la definición de esta cubierta.",
       "fuentes": [
@@ -1452,8 +2248,10 @@
     },
     {
       "id": "XIV-P01",
+      "conjunto": "XIV-P01",
       "nombre": "Pavimento y andenes",
-      "periodo": "XIV (hipótesis)",
+      "periodo": "XIV",
+      "incertidumbre": "Media en planta, alta en volumen",
       "nivel": "E2",
       "criterio": "La anchura de 1,90 m se extiende a los cuatro brazos. Loseta, nivel de tierra y despiece son aproximados.",
       "fuentes": [
@@ -1519,8 +2317,10 @@
     },
     {
       "id": "XIV-P02",
+      "conjunto": "XIV-P02",
       "nombre": "Alberca central",
-      "periodo": "XIV (hipótesis)",
+      "periodo": "XIV",
+      "incertidumbre": "Media en planta, alta en volumen",
       "nivel": "E2",
       "criterio": "Dimensión exterior de 13 × 17 m. Luz estimada descontando muros de 1,90 m. El nivel del agua y las albardillas son propuestos.",
       "fuentes": [

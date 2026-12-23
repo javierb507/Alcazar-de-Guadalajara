@@ -19,7 +19,39 @@ npm run dev -- --port 5184 --strictPort
 
 Abre [la maqueta](http://127.0.0.1:5184/) o [el mapa](http://127.0.0.1:5184/#mapa) en un navegador con WebGL 2. Los datos del visor, las texturas y los modelos se incluyen en el repositorio. La consulta de las publicaciones externas requiere conexión.
 
+## Comparar las fases del Alcázar
+
+En [Finales del XIII](https://javierb507.github.io/Alcazar-de-Guadalajara/#xiii), abre **Ajustar modelo → Comparar plantas a 1,20 m** y cambia de fase en el selector superior izquierdo. La cámara y el corte se mantienen. [Descargar GLB del XIII](entregas/Al-Faray-XIII.glb) · [GLB del XIV](entregas/Al-Faray-XIV.glb) · [GLB de los restos](entregas/Al-Faray-Restos.glb).
+
+| Lectura | Primera planta castellana · figura 2 | Ampliación del XIV · figura 3 |
+| --- | --- | --- |
+| Norte | Cierre más próximo al crucero. Entrada NO y cubos en discusión. | Frente desplazado hacia el norte, torre de acceso, qubba y torre del barranco. |
+| Circulación | Corredor en L y bastión meridional. La comunicación con la puerta NO es hipotética. | Se conserva el acceso en acodo. Se propone la distribución del salón septentrional y sus alhanías. |
+| Patio | Cuatro brazos restituidos a partir de dos documentados. Dependencias esquemáticas. | Se mantiene el centro del vaso como referencia. Las galerías extrapolan los apoyos de poniente. |
+
+La [planta de Navarro Palazón](https://digital.csic.es/handle/10261/13079) se ha leído por separado en ambas figuras. Se usan el centro del vaso y los cubos meridionales para comparar las plantas. Las alturas de la primera solo facilitan la lectura del dibujo. C01 admite también principios del XIV. Los dibujos auxiliares del lado oriental quedan fuera de la planta del XIII.
+
+En **Evidencias** pulsa una pieza o elígela en el desplegable. Por ejemplo, la altura mínima de la torre de los Infantes procede de N05. El cuerpo inferior es E1 y el remate E5. Cada GLB contiene el identificador de fase, el conjunto original y las referencias de cada parte.
+
+### El dibujo de 1565
+
+[Ver la panorámica de Wyngaerde](https://javierb507.github.io/Alcazar-de-Guadalajara/#1565). Pulsa los números o abre la ficha del encuadre. El botón de flecha circular recupera la cámara. La lectura sigue la figura 7 de Navarro. Se usa la hipótesis del XIV para estudiar los solapes del norte. No incluye las defensas propuestas para el XV ni constituye una restitución completa de 1565. [Reproducción de dominio público y procedencia](https://commons.wikimedia.org/wiki/File:Anthonis_van_den_Wijngaerde_(1565)_Guadalajara.png) · [Créditos](public/creditos.txt).
+
 ## Mapa de Guadalajara
+
+**Superponer** mezcla dos vistas completas desde la misma cámara. El 0 % muestra los restos, el 50 % combina las vistas a partes iguales y el 100 % muestra el palacio. El control admite teclado y pantalla táctil. **Comparar** recupera la divisoria.
+
+**Capas → Puntos de control** muestra el ajuste inicial y una semejanza alternativa de escala horizontal 1,025349. Se ajustan los dos cubos del sur. Los desfases del bastión y la torre pasan de 0,78 y 2,53 m a 0,66 y 2,25 m. Se conserva el ajuste rígido inicial para mantener las medidas del modelo. El JSON contiene ambas transformaciones, observaciones, escala y residuos en metros. Las flechas se amplían cinco veces para hacer visible su dirección.
+
+### Sector de restos
+
+[Inspeccionar desde el patio y el Alamín](https://javierb507.github.io/Alcazar-de-Guadalajara/#sector). Para compararlo con la reconstrucción, pulsa **Superponer**. También se activa desde **Capas**.
+
+- La huella procede de la ortofoto PNOA de julio de 2024 en ETRS89 / UTM 30N. El tamaño original de píxel es de 25 cm. El remuestreo a 16 cm facilita la lectura manual y conserva la incertidumbre de la fuente. Las coordenadas del segmento y el método están en [remains.js](src/remains.js).
+- Las secciones turquesas representan el lienzo de 2,70 m de espesor y 10 m de altura y el mínimo de 14 m de la torre según Navarro, pp. 591–592 (N02, N05). Se han regularizado los extremos. En el mapa se supone un arranque a 670 m a partir del entorno del MDT05. En la maqueta de restos ese arranque es el cero local.
+- El azul señala el contorno de una cubierta moderna y el naranja discontinuo marca zonas sin cota. Las líneas son símbolos. La figura 11 de [Trallero y Trallero](https://doi.org/10.4995/Fortmed2025.2025.20411) corresponde a un estado anterior a las rampas. Se excluyen del volumen las intervenciones sin cota verificada.
+- **Límite del levantamiento**. El año 2007 es el de la publicación. Falta la fecha exacta de observación y la precisión instrumental de los alzados. No se ha podido validar la nube local del [PNOA LiDAR](https://centrodedescargas.cnig.es/CentroDescargas/lidar-tercera-cobertura), ni obtener los originales fotogramétricos y planos finales identificados en [pendientes 01 y 08](datos/pendientes.csv). Las alturas actuales siguen pendientes de comprobación.
+
 
 [Abre el mapa 3D](https://javierb507.github.io/Alcazar-de-Guadalajara/#mapa) y arrastra el tirador para comparar la fotografía aérea con la hipótesis del palacio. En **Capas** puedes mostrar el callejero, el trazado de los restos, los edificios y las curvas cada 5 m. La vista cenital orienta el mapa al norte. El pie muestra las coordenadas del centro. Para iniciar el servidor en el Mac, abre [Abrir.command](Abrir.command) y pulsa **Mapa 3D**.
 
@@ -72,7 +104,7 @@ Las [20 fichas](src/walls.js) expresan los vértices en metros al este y al sur 
 
 ## Reconstrucción virtual del palacio del siglo XIV
 
-Abre [el visor web](https://javierb507.github.io/Alcazar-de-Guadalajara/) o inicia [Abrir.command](Abrir.command) en macOS. El modelo explora la planta de Navarro Palazón con incertidumbres explícitas. Incluye una variante de la terraza oriental. El resto de fases queda pendiente.
+Abre [el visor web](https://javierb507.github.io/Alcazar-de-Guadalajara/) o inicia [Abrir.command](Abrir.command) en macOS. El modelo explora la planta de Navarro Palazón con incertidumbres explícitas. Incluye una variante de la terraza oriental. La fase andalusí y la del XV siguen en estudio.
 
 [Guía, decisiones y limitaciones](entregas/README.md) · [Blender](entregas/Al-Faray-XIV.blend) · [GLB](entregas/Al-Faray-XIV.glb) · [Sección](entregas/Seccion-XIV.pdf) · [Registro](entregas/Registro-XIV.json)
 

@@ -6,7 +6,7 @@ export const defaults={torre:19.5,galeria:4.85,cubierta:2.7,prolongar:true}
 export function palace(mats,records,settings=defaults) {
  const {root,part,local,line,add,box,cyl,beam,face,arch,portal}=builder(mats,records)
  root.name='Alcázar de Guadalajara · hipótesis del siglo XIV'
- root.userData={unidad:'metro',origen:'Centro de la alberca',ejes:'+X este, +Y arriba, +Z sur. Orientación aproximada',referencia:'Navarro Palazón, fig. 3',parametros:{...settings}}
+ root.userData={periodo:'XIV',unidad:'metro',origen:'Centro de la alberca',ejes:'+X este, +Y arriba, +Z sur. Orientación aproximada',referencia:'Navarro Palazón, fig. 3',parametros:{...settings}}
  const {torre,galeria,cubierta}=settings
  const stone='stone',lime='lime',earth='earth'
  function parapet(l,h,z=0,step=2.12){
@@ -54,27 +54,28 @@ export function palace(mats,records,settings=defaults) {
     beam('ridge',[-c-.13,tip,0],[c+.13,tip,0],.25)
    })
  }
- function rampart(a,b,h,t){
-   line(a,b,l=>{
-    box(stone,0,-1.7,0,l,h+1.7,t)
-    box('ashlar',0,-.8,0,l,1.28,t+.21,.78)
-    loopholes(l,h,t/2)
-    parapet(l,h,t/2-.37)
+ const curtains=[
+   [[-31.35,31],[-6.2,31]],[[7.25,31],[34.45,31]],[[-31.35,-35],[-31.35,31]]
+ ]
+ part('M01-base','Cortinas sur y oeste · trazado','E2','C02 C07','Trazado gráfico de la figura 3. Se reserva una franja de un metro para señalar la planta. No fija la altura conservada.',()=>{
+   for(const [a,b] of curtains)line(a,b,l=>box(stone,0,0,0,l,1,2.1))
+ })
+ part('M01-alzado','Cortinas · alzados y basamento','E5','C02 C07 C09','Espesores, alturas, aspilleras y almenado propuestos. No se aplica el espesor medido en el Alamín.',()=>{
+   for(const [a,b] of curtains)line(a,b,l=>{
+     box(stone,0,-1.7,0,l,1.7,2.1)
+     box(stone,0,1,0,l,8.2,2.1)
+     box('ashlar',0,-.8,0,l,1.28,2.31,.78)
+     loopholes(l,9.2,1.05)
+     parapet(l,9.2,.68)
    })
- }
- part('M01','Cortinas sur y oeste','E2','C02 C07 C09','Trazado aproximado de la figura 3. Espesores, alturas, aspilleras y almenado propuestos.',()=>{
-   rampart([-31.35,31],[-6.2,31],9.2,2.1)
-   rampart([7.25,31],[34.45,31],9.2,2.1)
-   rampart([-31.35,-35],[-31.35,31],9.2,2.1)
  })
  part('M02','Cubos meridionales','E2','C02 C01','El diámetro se estima gráficamente. Los cuerpos altos y su coronación son hipotéticos.',()=>{
-  for(const [x,z,r,bottom] of [[-32.2,32,3.04,-1.6],[35.2,32,3.42,-7.2]]){
-   cyl(stone,x,bottom,z,r,1-bottom,40)
-   cyl('ashlar',x,bottom,z,r+.42,1.6,40,r+.07)
-  }
+  for(const [x,z,r] of [[-32.2,32,3.04],[35.2,32,3.42]])cyl(stone,x,0,z,r,1,40)
  })
  part('M02-alzado','Cubos · alzado y remate','E5','C02','El primer metro señala la planta. No se conoce el límite superior.',()=>{
-  for(const [x,z,r] of [[-32.2,32,3.04],[35.2,32,3.42]]){
+  for(const [x,z,r,bottom] of [[-32.2,32,3.04,-1.6],[35.2,32,3.42,-7.2]]){
+   cyl(stone,x,bottom,z,r,-bottom,40)
+   cyl('ashlar',x,bottom,z,r+.42,1.6,40,r+.07)
    cyl(stone,x,1,z,r,11.4,40)
    for(const [h,rad,dy,k] of [[11.7,.1,.23,'brick'],[11.93,.21,.23,'ashlar'],[12.16,.24,.15,'brick'],[12.31,.1,.68,earth],[12.99,.16,.13,'cap']])cyl(k,x,h,z,r+rad,dy,40)
    cyl('ashlar',x,13.12,z,r-.54,.03,40)

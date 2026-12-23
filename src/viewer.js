@@ -1,3 +1,5 @@
+import {firstPalace} from './firstPalace'
+import {remains} from './remains'
 import {computeMikkTSpaceTangents} from 'three/addons/utils/BufferGeometryUtils.js'
 import * as T from 'three'
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js'
@@ -21,7 +23,7 @@ const views={
  walk:[[0,1.65,12],[0,1.65,-4],66]
 }
 const V=T.Vector3
-export function createViewer(host,notify,initial,startView='air'){
+export function createViewer(host,notify,initial,startView='air',startPhase='XIV'){
  const renderer=new T.WebGLRenderer({antialias:true,preserveDrawingBuffer:true,powerPreference:'high-performance'})
  const canvas=renderer.domElement
  canvas.tabIndex=0
@@ -54,9 +56,19 @@ export function createViewer(host,notify,initial,startView='air'){
  manager.onError=()=>error=true
  manager.onLoad=()=>{refresh();notify({loaded:true,error})}
  const mats=materials(manager)
- let building=palace(mats,db,initial)
+ let phase=startPhase
+ function generate(opts){
+   if(phase==='XIII')return firstPalace(mats,db)
+   if(phase==='Restos')return remains(mats,db,true)
+   return palace(mats,db,opts)
+ }
+ let building=generate(initial)
  notify({parts:building.children.map(g=>g.userData)})
  const environment=outdoors(mats)
+ function vegetation(){
+   for(const obj of environment.children)if(obj.isInstancedMesh)obj.visible=phase==='XIV'
+ }
+ vegetation()
  scene.add(building,environment)
  const water=new Reflector(new T.PlaneGeometry(9.2,13.2),{textureWidth:1024,textureHeight:1024,multisample:0})
  water.material.fragmentShader=water.material.fragmentShader.replace('vec4 base = texture2DProj( tDiffuse, vUv );',`
@@ -96,7 +108,7 @@ export function createViewer(host,notify,initial,startView='air'){
      m.material.clipShadows=true
    })
    updateSections()
-   water.visible=!paint
+   water.visible=phase==='XIV'&&!paint
    refresh()
  }
  function sun(a){
@@ -218,7 +230,7 @@ export function createViewer(host,notify,initial,startView='air'){
    dirty=false
    const dir=camera.getWorldDirection(new V())
    compass.style.transform='rotate('+Math.atan2(-dir.x,-dir.z)+'rad)'
-   water.visible=!paint&&camera.position.y<35
+   water.visible=phase==='XIV'&&!paint&&camera.position.y<35
    renderer.render(scene,camera)
  }
  tick(performance.now())
@@ -236,16 +248,17 @@ export function createViewer(host,notify,initial,startView='air'){
    })
    const binary=await new GLTFExporter().parseAsync(clone,{binary:true,maxTextureSize:1024})
    const url=URL.createObjectURL(new Blob([binary],{type:'model/gltf-binary'}))
-   const a=document.createElement('a');a.href=url;a.download='Al-Faray-XIV.glb';a.click();setTimeout(()=>URL.revokeObjectURL(url),5000)
+   const a=document.createElement('a');a.href=url;a.download='Al-Faray-'+clone.userData.periodo+'.glb';a.click();setTimeout(()=>URL.revokeObjectURL(url),5000)
  }
  return {view,sun,exportModel,
    key:(k,v)=>v?pressed.add(k):pressed.delete(k),
    measure:v=>{measuring=v;reset();canvas.style.cursor=v?'crosshair':'grab'},
    evidence:v=>{paint=v;display()},
    clip:v=>{cut=v;slice.constant=v;display()},
-   remodel:opts=>{
+   remodel:(opts,next=phase)=>{
+     phase=next;vegetation()
      scene.remove(building);building.traverse(c=>c.geometry?.dispose())
-     building=palace(mats,db,opts);scene.add(building);display();reset()
+     building=generate(opts);scene.add(building);display();reset()
    },
    dispose(){
     stopped=true;cancelAnimationFrame(frame);events.abort();controls.dispose();observer.disconnect()

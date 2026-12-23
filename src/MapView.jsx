@@ -149,6 +149,9 @@ export default function MapView({params,brand}){
     }
   },[params])
   useEffect(()=>{api.current?.update({...options,inspect:panel==='sector',control:panel==='control'&&!pilot&&!walls})},[options,panel])
+  useEffect(()=>{
+    if(status.ready&&location.hash==='#sector')inspect(true)
+  },[status.ready])
   function switchMode(id){
     if(mode===id)return
     setPanel('')

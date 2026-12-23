@@ -173,7 +173,7 @@ input.geo-split{position:absolute;top:50%;margin:0;transform:translateY(-50%);le
 .geo .fit-panel p{margin:9px 0}
 .geo .study-action{background:#e5e8df;width:100%;margin:12px 0;padding:10px}
 @media(max-width:849px){
-.geo .fit-panel{top:auto;bottom:84px;right:10px;width:calc(100% - 20px);max-height:34%}
+.geo .fit-panel{top:auto;bottom:108px;right:10px;width:calc(100% - 20px);max-height:34%}
 .fit-markers text{font-size:11px}
 }
 .opacity-control{position:absolute;top:22px;left:50%;transform:translateX(-50%);background:#faf9f2f5;border-radius:13px;width:255px;box-shadow:0 2px 12px #0002;padding:10px 15px;font-size:13px}

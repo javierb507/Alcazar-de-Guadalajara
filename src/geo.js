@@ -246,7 +246,7 @@ export function startMap(host, params, report, overlay, initial) {
     coordinates.textContent=lat.toFixed(5)+'° N  '+Math.abs(lon).toFixed(5)+'° O  ·  ≈ '+Math.round(data.datum+height(x,z))+' m'
     coordinates.title='Centro · ETRS89 / UTM 30N · '+Math.round(east)+' E  '+Math.round(northing)+' N'
     const pos = new V(data.offset[0],19,data.offset[1]).project(camera)
-    marker.hidden=townMode(view.mode) || distance<395 || Math.abs(pos.x)>.93 || Math.abs(pos.y)>.9 || pos.z>1
+    marker.hidden=view.control || townMode(view.mode) || distance<395 || Math.abs(pos.x)>.93 || Math.abs(pos.y)>.9 || pos.z>1
     marker.style.left=(pos.x+1)*50+'%'
     marker.style.top=(1-pos.y)*50+'%'
   }
@@ -575,7 +575,6 @@ export function startMap(host, params, report, overlay, initial) {
     map=terrain(data,height,surfaces[0])
     buildings=city(data,parts,surfaces[1])
     outlines=drawnRemains(data,height)
-    mats.fabric.emissive.set(0x205855)
     sector=remains(mats,{})
     for(const g of sector.children.slice(2)){
       for(const m of g.children){
@@ -606,7 +605,7 @@ export function startMap(host, params, report, overlay, initial) {
       report({planar})
       const narrow=host.clientWidth<850
       const angle=fromPatio?25:184
-      const d=(narrow?53:64)*Math.max(1,.7/camera.aspect)
+      const d=(narrow?62:64)*Math.max(1,.7/camera.aspect)
       const shift=narrow?0:d*.14
       setPose(-14+shift*Math.cos(rad(angle)),-40-shift*Math.sin(rad(angle)),d,angle,63)
     },

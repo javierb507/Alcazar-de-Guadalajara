@@ -75,3 +75,7 @@ button.view-pin[hidden]{display:none}
  button.view-pin{width:23px;height:23px;font-size:12px}
 }
 .legend select,.phase select{font:inherit;max-width:100%;min-width:0;background:#fffcf4;color:#25382e;padding:7px;border:1px solid #bdb8ab;border-radius:6px}.legend{grid-template-columns:minmax(0,1fr)}
+.phase select{pointer-events:auto;font:600 13px system-ui;cursor:pointer;background:#faf8efed;box-shadow:0 2px 6px #0001}
+.phase select:focus-visible{outline:3px solid #ffc06a}
+@media(max-width:720px){.phase select{font-size:11px;padding:5px}.legend{top:146px}}
+.compare-plans{width:100%;margin-top:14px;background:#e4e6dc;font-size:13px}

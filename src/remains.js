@@ -42,6 +42,11 @@ export function remains(mats,records,local=false){
    trace('missing',[[243,406],[396,191]],true)
    trace('missing',[[487,137],[558,179]],true)
  })
+ if(local)part('Sur-pendiente','Frentes sur y oeste · sin cota','E5','C02 C03 R05','Trazas manuales de la ortofoto. Los testigos marcan la planta visible, sin restituir altura ni datar la fábrica.',()=>{
+   trace('missing',[[308,431],[394,515],[523,654]],true)
+   trace('missing',[[564,669],[654,582],[684,619],[764,542],[722,504],[820,401]],true)
+   trace('missing',[[752,415],[662,515]],true)
+ })
  for(const g of root.children){
    Object.assign(g.userData,{registro:survey,incertidumbre_volumetrica:survey.precision})
  }

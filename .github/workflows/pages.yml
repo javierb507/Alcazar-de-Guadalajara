@@ -30,6 +30,7 @@ jobs:
           npm run build -- --base ./
           node scripts/verificar-murallas.mjs
           node scripts/verificar-frente.mjs
+          node scripts/verificar-fases.mjs
           test -s dist/geo/foto-recinto.jpg
           test -s dist/geo/foto-casco.jpg
           test -s dist/geo/plano-casco.jpg

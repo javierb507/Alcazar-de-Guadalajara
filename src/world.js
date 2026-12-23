@@ -34,7 +34,7 @@ export function materials(manager){
  mat('pool','#357f79').roughness=.14
  mat('land','#eaeff4',20,'aerial_grass_rock',.48)
  mat('soil','#ecd3b1',18,'dirt_aerial_02')
- mat('fabric','#6acbc1',4.4,'medieval_wall_02')
+ mat('fabric','#6acbc1',4.4,'medieval_wall_02').emissive.set(0x205855)
  mat('modern','#609afe')
  mat('missing','#ff883d')
  return out
