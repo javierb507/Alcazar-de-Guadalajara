@@ -8,7 +8,7 @@ import {dimensions} from './rampart'
 import {references} from './walls'
 import './map.css'
 
-const modes=[['now','Restos',Landmark],['compare','Comparar',Columns2],['then','Siglo XIV',Castle],['walls','Murallas',BrickWall]]
+const modes=[['now','Restos',Landmark],['compare','Comparar',Columns2],['overlay','Superponer',Layers3],['then','Siglo XIV',Castle],['walls','Murallas',BrickWall]]
 const sectors=[['walls','Recinto',BrickWall],['south','Frente sur',Landmark],['east','Alamín',Mountain],['west','San Antonio',Castle],['north','Alcázar',LocateFixed]]
 const places=[['site','Alcázar',LocateFixed],['center','Casco histórico',Building2],['valley','Alamín',Mountain],['river','Henares',Waves]]
 
@@ -119,7 +119,7 @@ export default function MapView({params,brand}){
   const startWalls=location.hash==='#murallas'
   const [status,setStatus]=useState({})
   const [panel,setPanel]=useState('')
-  const [options,setOptions]=useState({mode:startPilot?'rampart':startWalls?'walls':'compare',split:50,fit:0,sector:false,street:startWalls,buildings:!startPilot,walk:dimensions.height,showWall:true,proposals:true,previous:{street:true,buildings:true},traces:true,contours:false,
+  const [options,setOptions]=useState({mode:startPilot?'rampart':startWalls?'walls':'compare',split:50,fit:0,mix:50,sector:false,street:startWalls,buildings:!startPilot,walk:dimensions.height,showWall:true,proposals:true,previous:{street:true,buildings:true},traces:true,contours:false,
     first:14,second:0,guesses:true,alternative:'both',opacity:100})
   const {mode,split,street,buildings,traces}=options
   const pilot=mode==='rampart'
@@ -187,9 +187,13 @@ export default function MapView({params,brand}){
         <div className="geo-divider"><span><ChevronLeft/><ChevronRight/></span></div>
         <input aria-label="Posición de comparación" className="geo-split" type="range" min="0" max="100" step=".1" value={split} onChange={e=>change({split:+e.target.value})}/>
       </>}
+      {mode==='overlay'&&<label className="opacity-control">
+        <span>Palacio del XIV <b>{options.mix} %</b></span>
+        <input aria-label="Opacidad del palacio" type="range" min="0" max="100" step="1" value={options.mix} onChange={e=>change({mix:+e.target.value})}/>
+      </label>}
       {pilot?<RingControls {...{options,change,panel,setPanel,go}} stop={status.ringView||'ring'}/>:walls?<WallLayer {...{overlay,options,change,panel,setPanel,api}}/>:<div className="geo-key">
-        {mode!=='then'&&<div>{traces&&!options.sector&&<i/>}{options.sector?'Norte · cotas publicadas':'Restos · 2024'}</div>}
-        {mode!=='now'&&<div>Hipótesis · siglo XIV</div>}
+        {mode!=='then'&&<div>{traces&&!options.sector&&<i/>}{street?'Calles':options.sector?'Sector · jul 2024':'PNOA · jul 2024'}</div>}
+        {mode!=='now'&&<div>XIV · ajuste {options.fit?"propuesto":"inicial"}</div>}
       </div>}
       <div className="tools">
         {tool('Capas',<Layers3/>,()=>setPanel(panel==='layers'?'':'layers'),panel==='layers')}

@@ -281,6 +281,27 @@ export function startMap(host, params, report, overlay, initial) {
     }
   }
 
+  // Componer dos vistas completas evita transparentar también las caras ocultas del palacio.
+  let buffer,quad
+  const screen=new T.OrthographicCamera(-1,1,1,-1,0,1)
+  function blend(draw,width){
+    const size=renderer.getDrawingBufferSize(new T.Vector2())
+    if(!buffer){
+      buffer=new T.WebGLRenderTarget(size.x,size.y,{colorSpace:T.SRGBColorSpace})
+      quad=new T.Mesh(new T.PlaneGeometry(2,2),new T.MeshBasicMaterial({
+        transparent:true,depthTest:false,depthWrite:false,toneMapped:false,map:buffer.texture
+      }))
+    }
+    buffer.setSize(size.x,size.y)
+    renderer.setRenderTarget(buffer)
+    draw(false,0,width)
+    renderer.setRenderTarget(null)
+    draw(true,0,width)
+    quad.material.opacity=1-view.mix/100
+    renderer.autoClear=false
+    renderer.render(quad,screen)
+    renderer.autoClear=true
+  }
   function render() {
     frame=null
     if (disposed || !map) return
@@ -349,11 +370,16 @@ export function startMap(host, params, report, overlay, initial) {
       renderer.setScissor(start,0,end-start,h)
       renderer.render(scene,camera)
     }
-    const cut = Math.round(width*(view.mode==='compare'?view.split:view.mode==='then'?0:100)/100)
-    renderer.setScissorTest(true)
-    draw(false,0,cut)
-    draw(true,cut,width)
-    renderer.setScissorTest(false)
+    if(view.mode==='overlay'){
+      if(view.mix===0||view.mix===100)draw(view.mix===100,0,width)
+      else blend(draw,width)
+    }else{
+      const cut = Math.round(width*(view.mode==='compare'?view.split:view.mode==='then'?0:100)/100)
+      renderer.setScissorTest(true)
+      draw(false,0,cut)
+      draw(true,cut,width)
+      renderer.setScissorTest(false)
+    }
     if(view.mode==='rampart')projectRing(distance,width,h)
     if(view.mode==='walls' && overlay.current){
       const point=new V()
@@ -589,6 +615,7 @@ export function startMap(host, params, report, overlay, initial) {
       setPose(target.x,target.z,controls.getDistance(),0,T.MathUtils.radToDeg(controls.getPolarAngle()))
     },
     dispose(){
+      buffer?.dispose();quad?.geometry.dispose();quad?.material.dispose()
       disposed=true
       abort.abort()
       cancelAnimationFrame(frame)
