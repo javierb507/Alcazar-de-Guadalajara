@@ -2,7 +2,7 @@
 
 Visor de arqueología virtual del Alcázar Real. Compara los restos visibles en la ortofoto de Guadalajara con una hipótesis del palacio del siglo XIV, explora el patio y consulta las evidencias de cada conjunto.
 
-[**Empezar el tour guiado**](https://javierb507.github.io/Alcazar-de-Guadalajara/#tour/puerta) · [**Abrir el visor 3D**](https://javierb507.github.io/Alcazar-de-Guadalajara/) · [**Comparar los restos y la reconstrucción en el mapa**](https://javierb507.github.io/Alcazar-de-Guadalajara/#mapa) · [**Recinto en 3D**](https://javierb507.github.io/Alcazar-de-Guadalajara/#murallas-3d) · [**Explorar las murallas**](https://javierb507.github.io/Alcazar-de-Guadalajara/#murallas)
+[**Abrir el visor 3D y el tour guiado**](https://javierb507.github.io/Alcazar-de-Guadalajara/)
 
 ![Comparación de la ortofoto y la reconstrucción](entregas/Comparacion-Guadalajara.jpg)
 
@@ -12,7 +12,7 @@ Usa la barra superior para cambiar entre **Palacio**, **Mapa 3D**, **Murallas** 
 
 **Tour guiado** recorre la hipótesis del siglo XIV desde una altura de 1,65 m. Elige un número, pulsa Anterior o Siguiente o usa las flechas del teclado. El avance automático es opcional y cambia de parada cada 18 segundos. Cada parada tiene su encuadre, un plano con la posición y dirección de la mirada, una explicación y enlaces a las fichas de evidencia. Los saltos entre espacios evitan atribuir un itinerario histórico a pasos inciertos. Pulsa **Explorar libremente** para moverte desde donde estás.
 
-[1. Puerta](https://javierb507.github.io/Alcazar-de-Guadalajara/#tour/puerta) · [2. Patio](https://javierb507.github.io/Alcazar-de-Guadalajara/#tour/patio) · [3. Alberca](https://javierb507.github.io/Alcazar-de-Guadalajara/#tour/alberca) · [4. Galería occidental](https://javierb507.github.io/Alcazar-de-Guadalajara/#tour/galeria) · [5. Salón norte](https://javierb507.github.io/Alcazar-de-Guadalajara/#tour/salon) · [6. Qubba](https://javierb507.github.io/Alcazar-de-Guadalajara/#tour/qubba) · [7. Alamín](https://javierb507.github.io/Alcazar-de-Guadalajara/#tour/alamin)
+El recorrido empieza en la puerta en acodo y pasa por el patio, la alberca, la galería occidental, el salón norte y la qubba hasta llegar al frente del Alamín.
 
 **Compartir** permite copiar el enlace o enviarlo desde el menú del dispositivo si el navegador lo admite. El enlace del tour abre la parada en su encuadre inicial. Fuera del tour guarda la cámara, la fase y los ajustes de visualización, incluida la opacidad o los siglos comparados. Las mediciones temporales no se guardan. La tarjeta de vista previa es común a toda la página.
 
@@ -27,11 +27,11 @@ npm ci
 npm run dev -- --port 5184 --strictPort
 ```
 
-Abre [la maqueta](http://127.0.0.1:5184/) o [el mapa](http://127.0.0.1:5184/#mapa) en un navegador con WebGL 2. Los datos del visor, las texturas y los modelos se incluyen en el repositorio. La consulta de las publicaciones externas requiere conexión.
+Abre `http://127.0.0.1:5184/` en un navegador con WebGL 2. Los datos del visor, las texturas y los modelos se incluyen en el repositorio. La consulta de las publicaciones externas requiere conexión.
 
 ## Comparar las fases del Alcázar
 
-En [Finales del XIII](https://javierb507.github.io/Alcazar-de-Guadalajara/#xiii), abre **Ajustar modelo → Comparar plantas a 1,20 m** y cambia de fase en el selector superior izquierdo. La cámara y el corte se mantienen. [Descargar GLB del XIII](entregas/Al-Faray-XIII.glb) · [GLB del XIV](entregas/Al-Faray-XIV.glb) · [GLB de los restos](entregas/Al-Faray-Restos.glb).
+En **Palacio**, selecciona **Finales del XIII**, abre **Ajustar modelo → Comparar plantas a 1,20 m** y cambia de fase en el selector superior izquierdo. La cámara y el corte se mantienen. [Descargar GLB del XIII](entregas/Al-Faray-XIII.glb) · [GLB del XIV](entregas/Al-Faray-XIV.glb) · [GLB de los restos](entregas/Al-Faray-Restos.glb).
 
 | Lectura | Primera planta castellana · figura 2 | Ampliación del XIV · figura 3 |
 | --- | --- | --- |
@@ -45,7 +45,7 @@ En **Evidencias** pulsa una pieza o elígela en el desplegable. Por ejemplo, la 
 
 ### El dibujo de 1565
 
-[Ver la panorámica de Wyngaerde](https://javierb507.github.io/Alcazar-de-Guadalajara/#1565). Pulsa los números o abre la ficha del encuadre. El botón de flecha circular recupera la cámara. La lectura sigue la figura 7 de Navarro. Se usa la hipótesis del XIV para estudiar los solapes del norte. No incluye las defensas propuestas para el XV ni constituye una restitución completa de 1565. [Reproducción de dominio público y procedencia](https://commons.wikimedia.org/wiki/File:Anthonis_van_den_Wijngaerde_(1565)_Guadalajara.png) · [Créditos](public/creditos.txt).
+En **Palacio**, pulsa **1565** para ver la panorámica de Wyngaerde. Pulsa los números o abre la ficha del encuadre. El botón de flecha circular recupera la cámara. La lectura sigue la figura 7 de Navarro. Se usa la hipótesis del XIV para estudiar los solapes del norte. No incluye las defensas propuestas para el XV ni constituye una restitución completa de 1565. [Reproducción de dominio público y procedencia](https://commons.wikimedia.org/wiki/File:Anthonis_van_den_Wijngaerde_(1565)_Guadalajara.png) · [Créditos](public/creditos.txt).
 
 ## Mapa de Guadalajara
 
@@ -55,7 +55,7 @@ En **Evidencias** pulsa una pieza o elígela en el desplegable. Por ejemplo, la 
 
 ### Sector de restos
 
-[Inspeccionar desde el patio y el Alamín](https://javierb507.github.io/Alcazar-de-Guadalajara/#sector). Para compararlo con la reconstrucción, pulsa **Superponer**. También se activa desde **Capas**.
+En **Índice → Sector norte** puedes inspeccionar los restos desde el patio y el Alamín. Para compararlo con la reconstrucción, pulsa **Superponer**. También se activa desde **Capas**.
 
 - La huella procede de la ortofoto PNOA de julio de 2024 en ETRS89 / UTM 30N. El tamaño original de píxel es de 25 cm. El remuestreo a 16 cm facilita la lectura manual y conserva la incertidumbre de la fuente. Las coordenadas del segmento y el método están en [remains.js](src/remains.js).
 - Las secciones turquesas representan el lienzo de 2,70 m de espesor y 10 m de altura y el mínimo de 14 m de la torre según Navarro, pp. 591–592 (N02, N05). Se han regularizado los extremos. En el mapa se supone un arranque a 670 m a partir del entorno del MDT05. En la maqueta de restos ese arranque es el cero local.
@@ -63,7 +63,7 @@ En **Evidencias** pulsa una pieza o elígela en el desplegable. Por ejemplo, la 
 - **Límite del levantamiento**. El año 2007 es el de la publicación. Falta la fecha exacta de observación y la precisión instrumental de los alzados. No se ha podido validar la nube local del [PNOA LiDAR](https://centrodedescargas.cnig.es/CentroDescargas/lidar-tercera-cobertura), ni obtener los originales fotogramétricos y planos finales identificados en [pendientes 01 y 08](datos/pendientes.csv). Las alturas actuales siguen pendientes de comprobación.
 
 
-[Abre el mapa 3D](https://javierb507.github.io/Alcazar-de-Guadalajara/#mapa) y arrastra el tirador para comparar la fotografía aérea con la hipótesis del palacio. En **Capas** puedes mostrar el callejero, el trazado de los restos, los edificios y las curvas cada 5 m. La vista cenital orienta el mapa al norte. El pie muestra las coordenadas del centro. Para iniciar el servidor en el Mac, abre [Abrir.command](Abrir.command) y pulsa **Mapa 3D**.
+Abre **Mapa 3D** y arrastra el tirador para comparar la fotografía aérea con la hipótesis del palacio. En **Capas** puedes mostrar el callejero, el trazado de los restos, los edificios y las curvas cada 5 m. La vista cenital orienta el mapa al norte. El pie muestra las coordenadas del centro. Para iniciar el servidor en el Mac, abre [Abrir.command](Abrir.command) y pulsa **Mapa 3D**.
 
 El recorte de 5,1 km de lado se centra en ETRS89 / UTM 30N (485685 E, 4498615 N). Utiliza el [MDT de 5 m del IGN](https://servicios.idee.es/wcs-inspire/mdt?service=WCS&request=GetCapabilities), [ortofoto PNOA](https://pnoa.ign.es/web/portal/pnoa-imagen/ortofotos-pnoa-maxima-actualidad) y el [callejero IGN](https://www.ign.es/wms-inspire/ign-base?SERVICE=WMS&REQUEST=GetCapabilities). El vuelo del Alcázar corresponde a julio de 2024 y tiene 25 cm por píxel. La malla de visualización se espacia a 15 m en la periferia y las curvas interpolan cotas suavizadas. Se han representado 14.896 partes de edificios en un radio de 1,55 km con [datos INSPIRE del Catastro](https://www.catastro.hacienda.gob.es/webinspire/) de agosto de 2026. La altura estimada usa 3,1 m por planta.
 
@@ -71,7 +71,7 @@ La capa de restos traza sobre la ortofoto algunos tramos visibles y cubiertas mo
 
 ## Murallas de la ciudad
 
-[**Ver las murallas sobre la Guadalajara actual**](https://javierb507.github.io/Alcazar-de-Guadalajara/#murallas). Abre **Frente sur**, conserva el siglo XIV y pulsa **+ Comparar**. Elige el XVII para ver el desplazamiento del frente hacia la Carrera o **Actualidad** para identificar los restos. El cambio de fecha mantiene la cámara. Puedes alternar **Calles** y **Ortofoto**, ajustar la opacidad y pulsar **3D** para inclinar la vista. En **Capas** puedes ocultar los edificios.
+En **Murallas**, abre **Frente sur**, conserva el siglo XIV y pulsa **+ Comparar**. Elige el XVII para ver el desplazamiento del frente hacia la Carrera o **Actualidad** para identificar los restos. El cambio de fecha mantiene la cámara. Puedes alternar **Calles** y **Ortofoto**, ajustar la opacidad y pulsar **3D** para inclinar la vista. En **Capas** puedes ocultar los edificios.
 
 ![Las murallas sobre el callejero de Guadalajara](entregas/Murallas-Guadalajara.jpg)
 
@@ -79,7 +79,7 @@ La vista inicial representa el siglo XIV sobre el terreno actual. Los puntos ver
 
 ### Recinto y puertas del siglo XIV en 3D
 
-[**Recorrer las murallas en 3D**](https://javierb507.github.io/Alcazar-de-Guadalajara/#murallas-3d). Pulsa una de las cinco etiquetas del mapa para acercarte a la puerta. **Recinto** devuelve la vista general. El selector añade el Alcázar, los barrancos, el cubo de Santo Domingo y el frente sur. **Fuentes** explica cada propuesta. Alterna **Muralla** y **Ciudad actual** para comparar desde la misma posición. En **Capas** puedes mostrar edificios actuales, callejero y curvas de nivel.
+En **Recinto 3D**, pulsa una de las cinco etiquetas del mapa para acercarte a la puerta. **Recinto** devuelve la vista general. El selector añade el Alcázar, los barrancos, el cubo de Santo Domingo y el frente sur. **Fuentes** explica cada propuesta. Alterna **Muralla** y **Ciudad actual** para comparar desde la misma posición. En **Capas** puedes mostrar edificios actuales, callejero y curvas de nivel.
 
 ![La cerca urbana del siglo XIV sobre Guadalajara](entregas/Recinto-3D.jpg)
 
@@ -114,7 +114,7 @@ Las [20 fichas](src/walls.js) expresan los vértices en metros al este y al sur 
 
 ## Reconstrucción virtual del palacio del siglo XIV
 
-Abre [el visor web](https://javierb507.github.io/Alcazar-de-Guadalajara/) o inicia [Abrir.command](Abrir.command) en macOS. El modelo explora la planta de Navarro Palazón con incertidumbres explícitas. Incluye una variante de la terraza oriental. La fase andalusí y la del XV siguen en estudio.
+Selecciona **Palacio** en la barra superior. El modelo explora la planta de Navarro Palazón con incertidumbres explícitas. Incluye una variante de la terraza oriental. La fase andalusí y la del XV siguen en estudio.
 
 [Guía, decisiones y limitaciones](entregas/README.md) · [Blender](entregas/Al-Faray-XIV.blend) · [GLB](entregas/Al-Faray-XIV.glb) · [Sección](entregas/Seccion-XIV.pdf) · [Registro](entregas/Registro-XIV.json)
 
