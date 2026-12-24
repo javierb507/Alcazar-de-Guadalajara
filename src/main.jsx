@@ -6,30 +6,63 @@ import {defaults} from './palace'
 import './style.css'
 import {Panorama} from './Panorama'
 import MapView from './MapView'
+import {Navigation} from './Navigation'
+import {Guide,Locator} from './Guide'
+import {stops} from './tour'
+import {readRoute,linkFor} from './routes'
+import './navigation.css'
 
 const views=[['air','Aérea',Orbit],['pool','Patio',Waves],['gate','Acceso',DoorOpen],['valley','Alamín',Mountain],['plan','Planta',Map],['1565','1565',BookOpen],['walk','Explorar',Footprints]]
 const labels={E1:'Resto medido',E2:'Registro arqueológico',E3:'Fuente histórica',E4:'Paralelo arquitectónico',E5:'Conjetura'}
 function Mark(){return <svg viewBox="0 0 42 46" width="38" height="42" fill="none" stroke="currentColor" strokeWidth="2"><path d="M3 42V7h5v5h5V7h5v5h6V7h5v5h5V7h5v35H3ZM3 17h36M7 42V22h28v20M12 42V32Q12 25 21 21Q30 25 30 32V42M16 42V32Q16 28 21 26Q26 28 26 32V42"/></svg>}
 function Tag({id}){return <span className="tag"><i style={{background:levels[id]}}/>{id} · {labels[id]}</span>}
 function App(){
- const [map,setMap]=useState(['#mapa','#sector','#murallas','#murallas-3d'].includes(location.hash))
- const [params,save]=useState(defaults)
+ const [route,setRoute]=useState(()=>readRoute(location.hash))
+ const [modal,setModal]=useState(null)
+ const current=useRef(),saved=useRef({})
+ const snapshot=()=>current.current?.()||route
+ function remember(){
+   const state=snapshot()
+   saved.current[state.page]=state
+   return state
+ }
+ function navigate(next,replace=false){
+   const prev=remember()
+   if(!replace)history.replaceState(null,'',linkFor(prev))
+   history[replace?'replaceState':'pushState'](null,'',linkFor(next))
+   setRoute(next)
+ }
+ function visit(page){
+   if(route.page===page)return
+   const next=saved.current[page]||readRoute('#'+page)
+   navigate({...next,params:route.page==='tour'?next.params:snapshot().params})
+ }
  useEffect(()=>{
-   const onHash=()=>setMap(['#mapa','#sector','#murallas','#murallas-3d'].includes(location.hash))
+   function onHash(){
+     remember()
+     setModal(null)
+     setRoute(readRoute(location.hash))
+   }
    window.addEventListener('hashchange',onHash)
    return ()=>window.removeEventListener('hashchange',onHash)
- },[])
- return map?<MapView params={params} brand={<Mark/>}/>:<Model initial={params} save={save}/>
+ })
+ const model=['maqueta','tour'].includes(route.page)
+ return <main className={route.page==='tour'?'tour-page':''}>
+   <Navigation brand={<Mark/>} page={route.page} {...{visit,navigate,snapshot,modal,setModal}}/>
+   {model?<Model {...{route,navigate,current}} blocked={!!modal}/>:<MapView key={JSON.stringify(route.params)} {...{route,current,visit}}/>}
+ </main>
 }
-function Model({initial,save}){
+function Model({route,navigate,current,blocked}){
  const mount=useRef(),api=useRef()
- const [state,set]=useState({phase:location.hash==='#xiii'?'XIII':location.hash==='#restos'?'Restos':'XIV',view:location.hash==='#1565'?'1565':['#xiii','#restos'].includes(location.hash)?'plan':'air',panel:'',paint:false,measuring:false,cut:23,sun:.93,params:initial})
+ const guided=route.page==='tour'
+ const initial=route.params||defaults
+ const config=guided?readRoute('#maqueta').model:route.model
+ const [state,set]=useState({...config,panel:route.panel||'',params:initial})
  const patch=updates=>set(s=>({...s,...updates}))
  const {phase,view,panel,paint,measuring,cut,sun,params,picked,distance}=state
  function changePhase(next){
    api.current?.remodel(params,next)
    patch({phase:next,picked:null,panel:''})
-   history.replaceState(null,'',next==='XIII'?'#xiii':next==='Restos'?'#restos':'#maqueta')
    if(view==='1565'&&next!=='XIV'){
      api.current?.view('plan')
      patch({view:'plan'})
@@ -41,19 +74,44 @@ function Model({initial,save}){
      if(paint)action('paint','evidence',false)
      if(cut!==23)action('cut','clip',23)
    }
-   if(id==='1565'||location.hash==='#1565')history.replaceState(null,'',id==='1565'?'#1565':'#maqueta')
    api.current?.view(id)
    patch({view:id,panel:'',picked:null})
  }
  useEffect(()=>{
    try{api.current=createViewer(mount.current,patch,initial,view,phase)}catch(e){console.error(e);patch({fatal:true})}
-   const esc=e=>{if(e.key==='Escape'){api.current?.measure(false);patch({picked:null,panel:'',measuring:false});if(api.current&&document.activeElement?.tagName==='CANVAS')select('air')}}
+   const esc=e=>{if(e.key==='Escape'&&!document.querySelector('dialog[open],.tour-page')){api.current?.measure(false);patch({picked:null,panel:'',measuring:false});if(api.current&&document.activeElement?.tagName==='CANVAS')select('air')}}
    const full=()=>patch({full:!!document.fullscreenElement})
    window.addEventListener('keydown',esc);document.addEventListener('fullscreenchange',full)
    return ()=>{api.current?.dispose();window.removeEventListener('keydown',esc);document.removeEventListener('fullscreenchange',full)}
  },[])
+ function resetGuide(){api.current?.guide(stops[route.step])}
+ function leave(){
+   const next=readRoute('#maqueta?view=walk')
+   next.cam=api.current?.pose()
+   navigate(next)
+ }
+ useEffect(()=>{
+   const v=api.current
+   if(!v)return
+   const next={...config,params:initial,panel:route.panel||'',distance:null}
+   if(phase!==next.phase||params!==initial)v.remodel(initial,next.phase)
+   v.measure(next.measuring)
+   v.evidence(next.paint)
+   v.clip(next.cut)
+   v.sun(next.sun)
+   if(guided)resetGuide()
+   else{
+     v.view(next.view,true)
+     if(route.cam)v.place(route.cam)
+   }
+   set(s=>({...s,...next,activeRoute:route,pin:route.pin||4,picked:s.parts?.find(g=>g.id===route.part)}))
+ },[route])
+ current.current=()=>guided?route:{page:'maqueta',params,model:{phase,view,cut,paint,measuring,sun},panel,pin:view==='1565'?state.pin:undefined,part:picked?.id,cam:api.current?.pose()}
+ useEffect(()=>{
+   if(!guided&&state.activeRoute===route)history.replaceState(null,'',linkFor({...current.current(),cam:route.cam?api.current?.pose():null}))
+ },[phase,view,paint,measuring,cut,sun,params,picked,panel,guided,state.pin,state.activeRoute])
  const open=id=>patch({panel:panel===id?'':id,picked:null})
- const action=(key,fn,v)=>{if(key==='params')save(v);patch({[key]:v,picked:null});api.current?.[fn](v)}
+ const action=(key,fn,v)=>{patch({[key]:v,picked:null});api.current?.[fn](v)}
  const exportFile=async()=>{patch({saving:true});try{await api.current.exportModel()}catch(e){console.error(e);patch({failed:true})}finally{patch({saving:false})}}
  function range(name,key,start,end,step){
    let val=key==='cut'?cut:key==='sun'?sun:params[key]
@@ -64,14 +122,14 @@ function Model({initial,save}){
     else action('params','remodel',{...params,[key]:n})
    }}/></label>
  }
- return <main>
-  <header><div className="brand"><Mark/>AL-FARAY</div><div className="title">Alcázar Real de Guadalajara</div><div className="sep"/>
-    <button className="map-entry" onClick={()=>location.hash=phase==='Restos'?'sector':'mapa'}><Map/>Mapa 3D</button>
-    <button aria-label="Fuentes"  onClick={()=>open('sources')}><BookOpen/><span>Fuentes</span></button>
-    <button className="export" aria-label="Exportar GLB" disabled={!state.loaded||state.saving} onClick={exportFile}><Download/><span>{state.saving?'Exportando…':'Exportar GLB'}</span></button>
-  </header>
+ return <div className={'model-space'+(guided?' guided':'')}>
   <section className="stage">
    <div ref={mount} className="scene"/>
+   {!guided&&<>
+   <div className="model-actions">
+    <button aria-label="Fuentes"  onClick={()=>open('sources')}><BookOpen/><span>Fuentes</span></button>
+    <button className="export" aria-label="Exportar GLB" disabled={!state.loaded||state.saving} onClick={exportFile}><Download/><span>{state.saving?'Exportando…':'Exportar GLB'}</span></button>
+  </div>
    <div className="phase"><select aria-label="Fase histórica" value={phase} onChange={e=>changePhase(e.target.value)}>
     <option disabled>Andalusí · en estudio</option>
     <option value="XIII">Finales del XIII</option>
@@ -84,7 +142,7 @@ function Model({initial,save}){
    {[[SlidersHorizontal,'Ajustar modelo',panel==='settings',()=>open('settings')],[Layers3,'Evidencias',paint,()=>action('paint','evidence',!paint)],[Ruler,'Medir',measuring,()=>action('measuring','measure',!measuring)],[RotateCcw,'Restablecer',false,()=>{select('air');action('params','remodel',defaults);action('cut','clip',23);action('paint','evidence',false);action('sun','sun',.93);action('measuring','measure',false)}],[state.full?Minimize2:Maximize2,'Pantalla completa',state.full,()=>document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen?.()]].map(([Icon,text,on,fn])=><button key={text} aria-label={text} className={on?'on':''} onClick={fn}><Icon/><b>{text}</b></button>)}</div>
    {paint&&<div className="legend"><strong>Evidencia por pieza</strong><select aria-label="Consultar pieza" value={picked?.id||''} onChange={e=>patch({panel:'',picked:state.parts.find(g=>g.id===e.target.value)})}><option value="">Consultar pieza…</option>{state.parts?.map(g=><option key={g.id} value={g.id}>{g.nombre} · {g.nivel}</option>)}</select>{Object.keys(labels).map(id=><Tag key={id} id={id}/>)}<small>El color se refiere al dato de partida. Consulta las hipótesis de cada pieza.</small></div>}
    <div className="compass"><div id="needle"><em>N</em><svg width="26" height="32" viewBox="0 0 26 32"><path fill="currentColor" d="M13 1L20 30L13 24L6 30Z"/><path fill="#ba773b" d="M13 1V24L6 30Z"/></svg></div></div>
-   {view==='1565'&&!paint&&!panel&&!picked&&<Panorama reset={()=>select('1565')}/>}
+   {view==='1565'&&!paint&&!panel&&!picked&&<Panorama active={state.pin||4} setActive={pin=>patch({pin})} reset={()=>select('1565')}/>}
    <nav className="model-nav">{views.map(([id,text,Icon])=><button key={id} className={view===id?'active':''} onClick={()=>select(id)}><Icon/>{text}</button>)}</nav>
    {(panel||picked)&&<aside>
      <button className="close" aria-label="Cerrar" onClick={()=>patch({panel:'',picked:null})}><X/></button>
@@ -107,8 +165,11 @@ function Model({initial,save}){
    </aside>}
    {view==='walk'&&<div className="pad">{[['KeyA',ArrowLeft],['KeyW',ArrowUp],['KeyS',ArrowDown],['KeyD',ArrowRight]].map(([k,I])=><button key={k} aria-label={k} onPointerDown={e=>{e.currentTarget.setPointerCapture(e.pointerId);api.current.key(k,true)}} onLostPointerCapture={()=>api.current.key(k,false)}><I/></button>)}</div>}
    <div className="tips">{state.failed?'Error al exportar':state.error?'Falta alguna textura':measuring?distance?'Distancia '+distance[0].toFixed(2)+' m  ·  Altura '+distance[1].toFixed(2)+' m':'Selecciona dos puntos del edificio':view==='walk'?'WASD · Mover   /   Q E · Altura   /   Arrastrar · Mirar':cut<23?'Sección a '+cut.toFixed(1)+' m':''}</div>
+   </>}
+   {guided&&<><Locator step={route.step}/><div className="guide-hint"><Orbit/>Arrastra para mirar</div></>}
    {!state.loaded&&<div className="loading"><Mark/>{state.fatal?'No se ha podido iniciar WebGL 2':'Preparando el Alcázar…'}</div>}
   </section>
- </main>
+  {guided&&<Guide {...{blocked,leave}} loaded={state.loaded} step={route.step} reset={resetGuide} go={step=>navigate({...route,step},true)}/>}
+ </div>
 }
 createRoot(document.getElementById('root')).render(<App/>)

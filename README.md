@@ -2,9 +2,19 @@
 
 Visor de arqueología virtual del Alcázar Real. Compara los restos visibles en la ortofoto de Guadalajara con una hipótesis del palacio del siglo XIV, explora el patio y consulta las evidencias de cada conjunto.
 
-[**Abrir el visor 3D**](https://javierb507.github.io/Alcazar-de-Guadalajara/) · [**Comparar los restos y la reconstrucción en el mapa**](https://javierb507.github.io/Alcazar-de-Guadalajara/#mapa) · [**Recinto en 3D**](https://javierb507.github.io/Alcazar-de-Guadalajara/#murallas-3d) · [**Explorar las murallas**](https://javierb507.github.io/Alcazar-de-Guadalajara/#murallas)
+[**Empezar el tour guiado**](https://javierb507.github.io/Alcazar-de-Guadalajara/#tour/puerta) · [**Abrir el visor 3D**](https://javierb507.github.io/Alcazar-de-Guadalajara/) · [**Comparar los restos y la reconstrucción en el mapa**](https://javierb507.github.io/Alcazar-de-Guadalajara/#mapa) · [**Recinto en 3D**](https://javierb507.github.io/Alcazar-de-Guadalajara/#murallas-3d) · [**Explorar las murallas**](https://javierb507.github.io/Alcazar-de-Guadalajara/#murallas)
 
 ![Comparación de la ortofoto y la reconstrucción](entregas/Comparacion-Guadalajara.jpg)
+
+## Una sola página para explorar y compartir
+
+Usa la barra superior para cambiar entre **Palacio**, **Mapa 3D**, **Murallas** y **Recinto 3D**. El **Índice** abre directamente las fases, las comparaciones, las herramientas, las fuentes y cualquier parada del tour. En móvil se identifica por el icono de cuatro cuadrados.
+
+**Tour guiado** recorre la hipótesis del siglo XIV desde una altura de 1,65 m. Elige un número, pulsa Anterior o Siguiente o usa las flechas del teclado. El avance automático es opcional y cambia de parada cada 18 segundos. Cada parada tiene su encuadre, un plano con la posición y dirección de la mirada, una explicación y enlaces a las fichas de evidencia. Los saltos entre espacios evitan atribuir un itinerario histórico a pasos inciertos. Pulsa **Explorar libremente** para moverte desde donde estás.
+
+[1. Puerta](https://javierb507.github.io/Alcazar-de-Guadalajara/#tour/puerta) · [2. Patio](https://javierb507.github.io/Alcazar-de-Guadalajara/#tour/patio) · [3. Alberca](https://javierb507.github.io/Alcazar-de-Guadalajara/#tour/alberca) · [4. Galería occidental](https://javierb507.github.io/Alcazar-de-Guadalajara/#tour/galeria) · [5. Salón norte](https://javierb507.github.io/Alcazar-de-Guadalajara/#tour/salon) · [6. Qubba](https://javierb507.github.io/Alcazar-de-Guadalajara/#tour/qubba) · [7. Alamín](https://javierb507.github.io/Alcazar-de-Guadalajara/#tour/alamin)
+
+**Compartir** permite copiar el enlace o enviarlo desde el menú del dispositivo si el navegador lo admite. El enlace del tour abre la parada en su encuadre inicial. Fuera del tour guarda la cámara, la fase y los ajustes de visualización, incluida la opacidad o los siglos comparados. Las mediciones temporales no se guardan. La tarjeta de vista previa es común a toda la página.
 
 ## Iniciar el visor en local
 

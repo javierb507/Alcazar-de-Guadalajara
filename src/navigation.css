@@ -1,0 +1,126 @@
+.mast{height:74px;flex-shrink:0;gap:18px;padding:0 clamp(16px,2.4vw,48px);justify-content:space-between}
+.identity,.destinations,.utilities,.model-actions,.guide-head,.guide-action,.share-buttons,.itinerary,.guide-hint,.progress-stops{display:flex;align-items:center}
+.identity{color:#2c372e;font:21px Georgia,serif;letter-spacing:3px;gap:11px;white-space:nowrap}
+.identity svg{color:#975157}
+.identity small{display:block;font:10px system-ui;letter-spacing:2.2px;text-transform:uppercase;margin-top:3px}
+.destinations{background:#eeebe2;border-radius:12px;padding:4px;gap:3px}
+.mast button{padding:12px 14px;white-space:nowrap}
+.destinations [aria-pressed=true],.solid,.guide-action.advance button:last-child{background:#253e33;color:#fff}
+.utilities{gap:4px}
+.mast .start-tour{color:white;background:#944921}
+.mast .start-tour:hover,.solid:hover,.guide-action.advance button:last-child:hover{background:#693d23}
+.mast .start-tour[aria-pressed=true]{background:#733716;box-shadow:inset 0 0 0 2px #e6b781}
+.model-space,.geo{display:flex;flex:1;min-height:0;min-width:0}
+.model-space .stage,.geo .stage{min-width:0}
+.model-actions,.map-switch{position:absolute;top:20px;z-index:2;border-radius:11px;background:#fcfaf2f5;padding:4px;box-shadow:0 3px 16px #211a1126}
+.model-actions{right:3vw}
+.model-actions button{padding:10px 12px}
+.model-space .tools{top:84px}
+.model-space aside:not(.view-study){top:84px;max-height:calc(100% - 190px)}
+.map-switch{left:50%;transform:translateX(-50%);white-space:nowrap}
+.geo .opacity-control{top:82px}
+.guide{display:flex;flex-direction:column;flex:0 0 clamp(324px,28vw,425px);min-height:0;padding:24px;color:#21392f;background:linear-gradient(170deg,#fffcf5,#f5f0e5);box-shadow:-4px 0 30px #27190024;z-index:1}
+.guide-head,.guide-action,.progress-stops{justify-content:space-between;gap:5px}
+.guide-head span,.limits,.guide-end small{color:#854a28}
+.guide-head span{font-size:12px;letter-spacing:.6px;text-transform:uppercase;font-weight:600}
+.guide button{padding:9px 5px;color:inherit;font-size:13px;gap:6px}
+.guide button svg{width:16px;height:16px}
+.progress-stops{margin:18px 0 10px;position:relative}
+.progress-stops:before{content:'';position:absolute;inset:50% 1px auto;height:1px;background:#cebfa7;z-index:-1}
+.progress-stops button{width:33px;height:33px;border:1px solid #d5c6b3;border-radius:50%;background:#faf7ef;font-variant-numeric:tabular-nums}
+.progress-stops [aria-current],.progress-stops button:hover,.itinerary b{background:#944921;color:white;border-color:#944921}
+.guide-body{overflow:auto;overscroll-behavior:contain;flex:1;padding-right:3px}
+.guide h1{font-size:clamp(29px,2.7vw,42px);margin:18px 0 13px}
+.guide p{font-size:16px;line-height:1.55;margin:10px 0 16px}
+.limits{border-left:2px solid #bd7d46;padding:3px 12px;font-size:14px;line-height:1.5}
+.guide .read-evidence{color:#32594b;border-block:1px solid #e0d7c8;border-radius:0;margin:20px 0 6px;padding:15px 0;width:100%;justify-content:start;text-align:left}
+.read-evidence svg:last-child{margin-left:auto}
+.read-evidence[aria-expanded=true] svg:last-child{transform:rotate(180deg)}
+.guide-refs article{padding:12px 0;border-bottom:1px solid var(--line)}
+.guide-refs p{font-size:14px;margin:6px 0}
+.guide-end{margin-top:8px}
+.guide-end small{display:block;text-align:center;margin-top:12px}
+.guide-action.advance{margin-top:6px;gap:9px}
+.guide-action.advance button{border:1px solid #b1b2a7;flex:1;padding:13px}
+.guide-hint{position:absolute;bottom:16px;left:50%;transform:translateX(-50%);color:white;background:#182f25d4;gap:8px;padding:9px 14px;border-radius:30px;font-size:13px;white-space:nowrap;pointer-events:none}
+.guide-hint svg{width:18px;height:18px}
+dialog{background:var(--paper);color:var(--ink);border:0;border-radius:18px;padding:0;width:min(920px,94vw);max-height:88dvh;box-shadow:0 20px 100px #101c185a}
+dialog::backdrop{background:#14231d84;backdrop-filter:blur(4px)}
+.sheet{padding:clamp(18px,3vw,34px)}
+.sheet h2{font-size:31px;margin:0 32px 16px 0}
+.sheet h3{margin:14px 0;font:21px Georgia,serif;color:#80411f}
+.catalog-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;border-bottom:1px solid var(--line);padding-bottom:18px}
+.catalog-grid button{width:100%;text-align:left;justify-content:space-between;padding:11px 6px}
+.catalog-grid svg{opacity:.55}
+.itinerary{flex-wrap:wrap;gap:4px}
+.itinerary button{padding:6px 9px;background:#ede9dd}
+.itinerary b{font-size:12px;padding:4px;border-radius:50%;min-width:22px}
+.share-sheet{width:min(450px,94vw)}
+.share-sheet p{line-height:1.5}
+.share-sheet input{background:#fff;border:1px solid #ccc9bb;border-radius:8px;padding:12px;color:#314339;font-size:15px}
+.share-buttons{margin:16px 0 10px;gap:8px}
+@media(max-width:1170px){.mast button{padding:11px 9px;font-size:13px}.utilities span{display:none}.mast{gap:9px}}
+@media(max-width:960px){.destinations svg{display:none}.mast{padding-inline:10px}.identity{font-size:17px;gap:6px}.identity svg{width:31px}.identity small{font-size:9px;letter-spacing:1.6px}.guide{padding:15px}.map-switch svg{display:none}.map-switch button{padding-inline:9px}}
+@media(max-width:800px){
+ .mast{height:auto;display:grid;grid-template-columns:1fr auto;gap:4px;padding:6px 10px}
+ .mast button{padding:10px 7px;font-size:12px}
+ .destinations{grid-area:2/1/3/3;padding:3px}
+ .destinations button{flex:1;padding:9px 3px}
+ .utilities{justify-content:flex-end;gap:1px}
+ .utilities .start-tour{padding-inline:10px;margin-left:4px}
+ .model-actions{top:15px;right:13px}
+ .model-actions button{padding:8px}
+ .model-actions span{display:none}
+ .model-space .tools{top:68px}
+ .model-space aside:not(.view-study){top:67px;max-height:calc(100% - 151px)}
+ .map-switch{top:8px;font-size:12px}
+ .map-switch button{font-size:12px;padding:9px}
+ .geo .geo-key{top:54px;padding-inline:9px}
+ .geo .geo-key div{font-size:11px;padding:6px 10px}
+ .geo:not(.is-walls) .tools{top:94px}
+ .geo .opacity-control{top:91px}
+ .guided{flex-direction:column}
+ .guide{flex:0 0 min(48dvh,392px);padding:8px 17px 10px}
+ .guide-head button,.guide-action button{padding:6px}
+ .progress-stops{margin:4px 0}
+ .progress-stops button{width:29px;height:29px}
+ .guide h1{font-size:25px;margin:6px 0}
+ .guide p{font-size:14px;margin:5px 0 8px;line-height:1.4}
+ .guide .limits{font-size:13px;line-height:1.4}
+ .guide .read-evidence{margin:7px 0;padding:10px 0}
+ .guide-action.advance button{padding:10px}
+ .guide-end,.guide-action.advance,.guide-end small{margin-top:3px}
+ .guide-hint{bottom:8px;font-size:11px;padding:5px 11px}
+ .catalog-grid{grid-template-columns:1fr;gap:4px}
+ .catalog-grid button{padding:9px 4px}
+}
+@media(max-width:365px){.identity svg{display:none}.identity{letter-spacing:1px}.identity small{letter-spacing:1px}.mast button{font-size:11px}.destinations button{padding-inline:1px}}
+@media(max-height:570px) and (orientation:landscape){
+ .tour-page .mast{height:48px;display:flex;padding-block:0}
+ .tour-page .identity{display:none}
+ .tour-page .mast button{padding:7px 4px;font-size:11px}
+ .guided{flex-direction:row}
+ .guide{flex:0 0 290px;padding:6px 10px}
+ .guide-end small{display:none}
+ .guide button{padding:5px}
+ .guide-action.advance button{padding:7px}
+ .guide h1{font-size:22px;margin:4px 0}
+ .progress-stops{margin:3px 0}
+}
+@media(prefers-reduced-motion:reduce){button{transition:none}}
+.guide-body{position:relative}
+.locator{position:absolute;left:20px;bottom:20px;z-index:1;background:#fffcf1ec;box-shadow:0 3px 14px #20190d38;padding:5px;border-radius:12px}
+.locator span{display:none}
+.locator svg.floor-plan{width:128px;height:143px}
+.locator.expanded svg.floor-plan{width:210px;height:238px;max-height:60dvh}
+.locator:hover{background:#fffcf1}
+@media(max-width:980px),(max-height:600px){
+ .locator{left:10px;bottom:10px;padding:7px 10px}
+ .locator span{display:flex;align-items:center;gap:4px;font-size:12px}
+ .locator .floor-plan,.locator.expanded span{display:none}
+ .locator.expanded .floor-plan{display:block;max-height:26dvh;width:150px;height:180px}
+ .guide-head span{letter-spacing:0;font-size:11px;white-space:nowrap}
+ .guide-head button{font-size:12px;white-space:nowrap}
+}
+@media(max-width:385px){.guide-hint{left:59%}.guide{padding-inline:10px}}
+.guide-refs article a{font-weight:600;display:block;padding:4px 0;border:0;text-decoration:underline;text-underline-offset:3px}

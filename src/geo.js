@@ -226,7 +226,7 @@ export function startMap(host, params, report, overlay, initial) {
   let disposed=false, frame, map, data, height, buildings, palaceGroup, outlines, surfaces
   let sector, rampart, mats, access, paths
   let view=initial
-  let planar=false, shadowReady=false
+  let planar=false, shadowReady=false,controlReady=false
   const scope=host.parentElement
   const needle=scope.querySelector('.geo-north')
   const coordinates=scope.querySelector('.geo-pos')
@@ -532,13 +532,14 @@ export function startMap(host, params, report, overlay, initial) {
   function update(options) {
     const switchMode=options.mode!==view.mode && (townMode(options.mode)||townMode(view.mode))
     const change=switchMode || options.street!==view.street
-    const startControl=options.control&&!view.control
+    const startControl=options.control&&!controlReady
     view=options
     if(!surfaces)return
     surfaces[0].uniforms.contours.value=options.contours
     if(change) loadSheets(view).catch(()=>{if(!disposed) report({error:true})})
     if(!map)return
     if(switchMode)frameMode()
+    controlReady=options.control
     if(startControl){
       planar=true
       controls.enableRotate=false
@@ -599,6 +600,16 @@ export function startMap(host, params, report, overlay, initial) {
     if (!disposed) {console.error(error);report({error:true})}
   })
   return {fly,focus,togglePlane,zoom,update,
+    pose(){
+      const t=controls.target
+      return [t.x,t.z,controls.getDistance(),T.MathUtils.radToDeg(controls.getAzimuthalAngle()),T.MathUtils.radToDeg(controls.getPolarAngle()),Number(planar)]
+    },
+    place([x,z,d,bearing,tilt,top]){
+      planar=top===1
+      controls.enableRotate=!planar
+      report({planar})
+      setPose(x,z,d,bearing,planar?.001:tilt)
+    },
     inspect(fromPatio){
       planar=false
       controls.enableRotate=true

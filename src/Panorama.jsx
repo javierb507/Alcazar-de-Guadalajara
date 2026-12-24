@@ -10,8 +10,7 @@ const readings=[
   [5,'Vano del Alamín',[26,4,-25],'El dibujante destaca el mirador de la alhanía oriental. Los demás huecos apenas se leen. Su omisión no demuestra que estuvieran cerrados.','W03 · N11 · E02']
 ]
 const source='https://commons.wikimedia.org/wiki/File:Anthonis_van_den_Wijngaerde_(1565)_Guadalajara.png'
-export function Panorama({reset}){
- const [active,setActive]=useState(4)
+export function Panorama({reset,active,setActive}){
  const [more,setMore]=useState(false)
  const [,name,,note,refs]=readings.find(r=>r[0]===active)
  return <>

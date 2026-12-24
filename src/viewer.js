@@ -11,7 +11,7 @@ import {section} from './section.js'
 import {materials,outdoors,skyDome} from './world'
 
 const rows=Papa.parse(raw,{header:true,skipEmptyLines:true}).data
-const db=Object.fromEntries(rows.map(r=>[r.id,r]))
+export const db=Object.fromEntries(rows.map(r=>[r.id,r]))
 export const levels={E1:'#1c877f',E2:'#528cca',E3:'#ae81c9',E4:'#e3ae47',E5:'#ca6754'}
 const views={
  '1565':[[63,22,-165],[0,6,-18],30],
@@ -146,6 +146,32 @@ export function createViewer(host,notify,initial,startView='air',startPhase='XIV
    if(walk)canvas.focus()
    dirty=true
  }
+ function pose(){
+   const eye=journey?.to||camera.position
+   const goal=journey?.goal||controls.target
+   return [...eye.toArray(),...goal.toArray(),journey?.fov||camera.fov]
+ }
+ function place(values,guided=false){
+   journey=null
+   if(guided){
+     walk=true;mode='tour';controls.enabled=false
+     pressed.clear()
+   }
+   camera.position.fromArray(values)
+   controls.target.fromArray(values,3)
+   camera.fov=values[6]
+   camera.updateProjectionMatrix()
+   camera.lookAt(controls.target)
+   if(walk){
+     const angles=new T.Euler().setFromQuaternion(camera.quaternion,'YXZ')
+     yaw=angles.y;pitch=angles.x
+   }else controls.update()
+   dirty=true
+ }
+ function guide(stop){
+   const fov=camera.aspect<.82?84:66
+   place([...stop.eye,...stop.target,fov],true)
+ }
  view(startView,true);ready=true
  const draw=new T.Group();scene.add(draw)
  let points=[]
@@ -186,13 +212,13 @@ export function createViewer(host,notify,initial,startView='air',startPhase='XIV
    }
  })
  listen(canvas,'pointerup',e=>{
-   if(start&&Math.hypot(e.clientX-start[0],e.clientY-start[1])<4&&e.button===0)pick(e)
+   if(mode!=='tour'&&start&&Math.hypot(e.clientX-start[0],e.clientY-start[1])<4&&e.button===0)pick(e)
    start=drag=null
  })
  listen(window,'blur',()=>pressed.clear())
- listen(window,'keydown',e=>{if(walk&&!['INPUT','BUTTON'].includes(e.target.tagName)){pressed.add(e.code);if(e.code.startsWith('Arrow'))e.preventDefault()}})
+ listen(window,'keydown',e=>{if(mode==='walk'&&!document.querySelector('dialog[open]')&&!['INPUT','BUTTON','SELECT'].includes(e.target.tagName)){pressed.add(e.code);if(e.code.startsWith('Arrow'))e.preventDefault()}})
  listen(window,'keyup',e=>pressed.delete(e.code))
- const compass=host.parentNode.querySelector('#needle')
+
  let prev=performance.now(),frame
  function tick(now){
    if(stopped)return
@@ -229,7 +255,12 @@ export function createViewer(host,notify,initial,startView='air',startPhase='XIV
    scene.fog.density=.00235*Math.min(1,1.3*camera.aspect)
    dirty=false
    const dir=camera.getWorldDirection(new V())
-   compass.style.transform='rotate('+Math.atan2(-dir.x,-dir.z)+'rad)'
+   if(mode==='tour'){
+     const arrow=host.parentNode.querySelector('[data-look]')
+     arrow?.setAttribute('transform','rotate('+T.MathUtils.radToDeg(Math.atan2(dir.x,-dir.z))+')')
+   }
+   const compass=host.parentNode.querySelector('#needle')
+   if(compass)compass.style.transform='rotate('+Math.atan2(-dir.x,-dir.z)+'rad)'
    water.visible=phase==='XIV'&&!paint&&camera.position.y<35
    renderer.render(scene,camera)
  }
@@ -250,7 +281,7 @@ export function createViewer(host,notify,initial,startView='air',startPhase='XIV
    const url=URL.createObjectURL(new Blob([binary],{type:'model/gltf-binary'}))
    const a=document.createElement('a');a.href=url;a.download='Al-Faray-'+clone.userData.periodo+'.glb';a.click();setTimeout(()=>URL.revokeObjectURL(url),5000)
  }
- return {view,sun,exportModel,
+ return {view,sun,exportModel,guide,pose,place,
    key:(k,v)=>v?pressed.add(k):pressed.delete(k),
    measure:v=>{measuring=v;reset();canvas.style.cursor=v?'crosshair':'grab'},
    evidence:v=>{paint=v;display()},

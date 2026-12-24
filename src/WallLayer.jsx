@@ -131,7 +131,7 @@ function Details({item,options,close,focus}){
   </aside>
 }
 
-export default function WallLayer({options,change,overlay,panel,setPanel,api}){
+export default function WallLayer({options,change,overlay,panel,setPanel,api,visit}){
   const {first,second,street,opacity,alternative,guesses}=options
   const [fold,setFold]=useState(()=>window.innerHeight<705 || (window.innerWidth<900 && window.innerWidth/window.innerHeight>.65))
   const items=visibleWalls(options).sort((a,b)=>Number(!!a.label)-Number(!!b.label))
@@ -157,7 +157,7 @@ export default function WallLayer({options,change,overlay,panel,setPanel,api}){
       <button className="wall-heading" aria-expanded={!fold} onClick={()=>setFold(!fold)}>
         {fold?period(first)+(second?' / '+period(second):''):'Murallas de la ciudad'}{fold?<ChevronDown/>:<ChevronUp/>}
       </button>
-      <button className="open-pilot" onClick={()=>location.hash='murallas-3d'}><BrickWall/>Muralla 3D · siglo XIV</button>
+      <button className="open-pilot" onClick={()=>visit('murallas-3d')}><BrickWall/>Muralla 3D · siglo XIV</button>
       {!fold&&<>
         <div className="wall-dates">
           {date('first')}

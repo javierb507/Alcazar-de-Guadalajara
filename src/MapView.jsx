@@ -1,3 +1,4 @@
+import {linkFor} from './routes'
 import {survey} from './remains'
 import {Alignment} from './Alignment'
 import React,{useEffect,useRef,useState} from 'react'
@@ -8,7 +9,7 @@ import {dimensions} from './rampart'
 import {references} from './walls'
 import './map.css'
 
-const modes=[['now','Restos',Landmark],['compare','Comparar',Columns2],['overlay','Superponer',Layers3],['then','Siglo XIV',Castle],['walls','Murallas',BrickWall]]
+const modes=[['now','Restos',Landmark],['compare','Comparar',Columns2],['overlay','Superponer',Layers3],['then','Siglo XIV',Castle]]
 const sectors=[['walls','Recinto',BrickWall],['south','Frente sur',Landmark],['east','Alamín',Mountain],['west','San Antonio',Castle],['north','Alcázar',LocateFixed]]
 const places=[['site','Alcázar',LocateFixed],['center','Casco histórico',Building2],['valley','Alamín',Mountain],['river','Henares',Waves]]
 
@@ -33,7 +34,7 @@ const readings={
   front:['Frente sur','El trazado une los sectores de Mercado y Bejanque siguiendo Calnuevas, antes de las reformas de la Carrera.',['trench','topo','gate']]
 }
 
-function RingControls({options,change,panel,setPanel,go,stop}){
+function RingControls({options,change,panel,setPanel,go,stop,visit}){
   const {walk,showWall,proposals}=options
   const [fold,setFold]=useState(false)
   const [title]=readings[stop]
@@ -64,7 +65,7 @@ function RingControls({options,change,panel,setPanel,go,stop}){
           <button aria-pressed={!showWall} onClick={()=>change({showWall:false})}>Ciudad actual</button>
         </div>
         <div className="ring-links">
-          <button className="back-traces" onClick={()=>location.hash='murallas'}><ArrowLeft/>Por siglos</button>
+          <button className="back-traces" onClick={()=>visit('murallas')}><ArrowLeft/>Por siglos</button>
           <button onClick={()=>setPanel('pilot')}><Info/>Fuentes</button>
         </div>
       </>}
@@ -111,16 +112,20 @@ function GeoInfo({close}){
   </aside>
 }
 
-export default function MapView({params,brand}){
+export default function MapView({route,current,visit}){
   const mount=useRef(null)
   const api=useRef(null)
   const overlay=useRef(null)
-  const startPilot=location.hash==='#murallas-3d'
-  const startWalls=location.hash==='#murallas'
+  const params=route.params
   const [status,setStatus]=useState({})
-  const [panel,setPanel]=useState('')
-  const [options,setOptions]=useState({mode:startPilot?'rampart':startWalls?'walls':'compare',split:50,fit:0,mix:50,sector:false,street:startWalls,buildings:!startPilot,walk:dimensions.height,showWall:true,proposals:true,previous:{street:true,buildings:true},traces:true,contours:false,
-    first:14,second:0,guesses:true,alternative:'both',opacity:100})
+  const [panel,setPanel]=useState(route.panel)
+  const [options,setOptions]=useState(route.options)
+  const [active,setActive]=useState(route)
+  if(active!==route){
+    setActive(route)
+    setPanel(route.panel)
+    setOptions(route.options)
+  }
   const {mode,split,street,buildings,traces}=options
   const pilot=mode==='rampart'
   const walls=mode==='walls'
@@ -129,37 +134,31 @@ export default function MapView({params,brand}){
     try{
       api.current=startMap(mount.current,params,values=>setStatus(s=>({...s,...values})),overlay,options)
     }catch(error){console.error(error);setStatus({error:true})}
-    const esc=e=>{if(e.key==='Escape')setPanel('')}
-    const route=()=>{
-      setPanel('')
-      setOptions(old=>{
-        if(location.hash==='#murallas-3d')return {...old,mode:'rampart',showWall:true,street:false,buildings:false,
-          previous:{street:old.street,buildings:old.buildings}}
-        const restored=old.mode==='rampart'?{...old,...old.previous}:old
-        if(location.hash==='#murallas')return {...restored,mode:'walls',street:old.mode==='rampart'?restored.street:true}
-        return ['walls','rampart'].includes(old.mode)?{...restored,mode:'compare',street:false}:old
-      })
-    }
-    window.addEventListener('hashchange',route)
+    const esc=e=>{if(e.key==='Escape'&&!document.querySelector('dialog[open]'))setPanel('')}
     window.addEventListener('keydown',esc)
     return ()=>{
       window.removeEventListener('keydown',esc)
-      window.removeEventListener('hashchange',route)
       api.current?.dispose()
     }
-  },[params])
-  useEffect(()=>{api.current?.update({...options,inspect:panel==='sector',control:panel==='control'&&!pilot&&!walls})},[options,panel])
+  },[])
   useEffect(()=>{
-    if(status.ready&&location.hash==='#sector')inspect(true)
-  },[status.ready])
+    api.current?.update({...options,inspect:panel==='sector',control:panel==='control'&&!pilot&&!walls})
+  },[options,panel,status.ready])
+  useEffect(()=>{
+    if(!status.ready)return
+    if(pilot)api.current.fly(route.stop||'ring')
+    if(route.cam)api.current.place(route.cam)
+    else if(panel==='sector')api.current.inspect(true)
+    else if(panel!=='control'&&!pilot)api.current.fly(walls?'walls':'site')
+  },[route,status.ready])
+  current.current=()=>({page:route.page,params,options,panel,stop:status.ringView,cam:status.ready?api.current.pose():route.cam})
+  useEffect(()=>{
+    history.replaceState(null,'',linkFor({...current.current(),cam:route.cam?current.current().cam:null}))
+  },[options,panel,status.ringView])
   function switchMode(id){
     if(mode===id)return
     setPanel('')
-    if(id==='walls')location.hash='murallas'
-    else{
-      if(walls||pilot)location.hash='mapa'
-      change(walls||pilot?{mode:id,street:false,buildings:pilot?(options.previous?.buildings??true):buildings}:{mode:id})
-    }
+    change({mode:id})
   }
   function go(id){
     api.current?.fly(id)
@@ -173,18 +172,11 @@ export default function MapView({params,brand}){
   function tool(name,icon,action,active=false){
     return <button aria-label={name} title={name} className={active?'on':''} onClick={action}>{icon}</button>
   }
-  return <main className={walls||pilot?'geo is-walls':'geo'}>
-    <header>
-      <button aria-label="Maqueta" className="back-model" onClick={()=>location.hash='maqueta'}><ArrowLeft/><span>Maqueta</span></button>
-      <div className="brand">{brand} AL-FARAY</div>
-      <div className="title">Guadalajara</div>
-      <div className="sep"/>
-      <div className="geo-modes">{modes.map(([id,text,Icon])=>
-        <button key={id} aria-pressed={mode===id || (pilot&&id==='walls')} onClick={()=>switchMode(id)}><Icon/>{text}</button>)}</div>
-      {tool('Información del mapa',<Info/>,()=>setPanel(panel==='info'?'':'info'),panel==='info')}
-    </header>
+  return <div className={walls||pilot?'geo is-walls':'geo'}>
     <section className="stage" style={{'--cut':split+'%'}}>
       <div ref={mount} className="scene"/>
+      {!walls&&!pilot&&<div className="geo-modes map-switch">{modes.map(([id,text,Icon])=>
+        <button key={id} aria-pressed={mode===id} onClick={()=>switchMode(id)}><Icon/>{text}</button>)}</div>}
       <button hidden className="geo-marker" onClick={()=>go('site')}><MapPin/>Alcázar Real</button>
       {mode==='compare'&&<>
         <div className="geo-divider"><span><ChevronLeft/><ChevronRight/></span></div>
@@ -194,11 +186,12 @@ export default function MapView({params,brand}){
         <span>Palacio del XIV <b>{options.mix} %</b></span>
         <input aria-label="Opacidad del palacio" type="range" min="0" max="100" step="1" value={options.mix} onChange={e=>change({mix:+e.target.value})}/>
       </label>}
-      {pilot?<RingControls {...{options,change,panel,setPanel,go}} stop={status.ringView||'ring'}/>:walls?<WallLayer {...{overlay,options,change,panel,setPanel,api}}/>:<div className="geo-key">
+      {pilot?<RingControls {...{options,change,panel,setPanel,go,visit}} stop={status.ringView||'ring'}/>:walls?<WallLayer {...{overlay,options,change,panel,setPanel,api,visit}}/>:<div className="geo-key">
         {mode!=='then'&&<div>{traces&&!options.sector&&<i/>}{street?'Calles':options.sector?'Sector · jul 2024':'PNOA · jul 2024'}</div>}
         {mode!=='now'&&<div>XIV · ajuste {options.fit?"propuesto":"inicial"}</div>}
       </div>}
       <div className="tools">
+        {tool('Información del mapa',<Info/>,()=>setPanel(panel==='info'?'':'info'),panel==='info')}
         {tool('Capas',<Layers3/>,()=>setPanel(panel==='layers'?'':'layers'),panel==='layers')}
         {tool('Orientar al norte',<Compass className="geo-north"/>,()=>api.current.north())}
         {tool(status.planar?'Vista 3D':'Vista cenital',status.planar?'3D':'2D',()=>{if(panel==='control')setPanel('');api.current.togglePlane()})}
@@ -250,5 +243,5 @@ export default function MapView({params,brand}){
       <footer><span className="geo-pos"/><span>© IGN · PNOA · MDT05 · D. G. del Catastro</span></footer>
       {(!status.ready||status.error)&&<div className="loading">{status.error?<><p>Error al cargar el mapa</p><button onClick={()=>location.reload()}>Reintentar</button></>:'Cargando Guadalajara…'}</div>}
     </section>
-  </main>
+  </div>
 }
