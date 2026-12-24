@@ -7,10 +7,9 @@ import './tourAudio.css'
 // disponible aunque el navegador no pueda reproducir un archivo.
 const tracks=import.meta.glob('./audio/*.mp3',{eager:true,query:'?url',import:'default'})
 export const trackFor=id=>tracks['./audio/'+id+'.mp3']
-const clock=n=>Math.floor(n/60)+':'+String(Math.floor(n%60)).padStart(2,'0')
+export const clock=n=>Math.floor(n/60)+':'+String(Math.floor(n%60)).padStart(2,'0')
 
-export function TourAudio({step,go,blocked,active,start,close,continuous}){
- const ref=useRef(null)
+export function TourAudio({step,go,blocked,active,start,close,continuous,audioRef:ref,onTime}){
  const resume=useRef(false)
  const [playing,setPlaying]=useState(false)
  const [elapsed,setElapsed]=useState(0)
@@ -80,8 +79,8 @@ export function TourAudio({step,go,blocked,active,start,close,continuous}){
  }
  return <div className="narrator" hidden={!url}>
    <audio ref={ref} preload="metadata" onPlay={()=>setPlaying(true)} onPause={()=>setPlaying(false)}
-    onTimeUpdate={e=>setElapsed(e.currentTarget.currentTime)}
-    onLoadedMetadata={e=>setLength(Number.isFinite(e.currentTarget.duration)?e.currentTarget.duration:0)}
+    onTimeUpdate={e=>{setElapsed(e.currentTarget.currentTime);onTime(e.currentTarget.currentTime)}}
+    onDurationChange={e=>setLength(Number.isFinite(e.currentTarget.duration)?e.currentTarget.duration:0)}
     onEnded={ended} onError={()=>{if(url){pause();setError('Audio no disponible. Puedes leer el relato.')}}}/>
    {active?<div className="narrator-controls">
     <button className="voice-play" aria-label={playing?'Pausar narración':'Reproducir narración'} onClick={playing?pause:play}>{playing?<Pause/>:<Play/>}</button>

@@ -5,7 +5,7 @@ import {db} from './viewer'
 import Papa from 'papaparse'
 import rawSources from '../datos/fuentes.csv?raw'
 import {narration,inventoryPage} from './narration'
-import {TourAudio,trackFor} from './TourAudio'
+import {TourAudio,trackFor,clock} from './TourAudio'
 
 const sources=Papa.parse(rawSources,{header:true,skipEmptyLines:true}).data
 const bibliography=Object.fromEntries(sources.map(row=>[row.id,row.url]))
@@ -43,7 +43,13 @@ export function Guide({step,go,leave,reset,loaded,blocked}){
  const [active,setActive]=useState(false)
  const [continuous,setContinuous]=useState(true)
  const [reading,setReading]=useState(false)
+ const [paragraph,setParagraph]=useState(0)
+ const audioRef=useRef(null)
  const chapter=narration[stop.id]
+ function markTime(seconds){
+   const index=chapter.cues.findLastIndex(time=>time<=seconds)
+   setParagraph(Math.max(0,index))
+ }
  const refs=reading?chapter.refs:stop.refs
  const body=useRef()
  useEffect(()=>{
@@ -51,7 +57,14 @@ export function Guide({step,go,leave,reset,loaded,blocked}){
    el.scrollTop=more?el.querySelector('.read-evidence').offsetTop:0
  },[more,reading])
  useEffect(()=>{
+   if(!reading||!active||more)return
+   const el=body.current
+   const current=el.querySelector('.spoken')
+   if(current)el.scrollTop=paragraph===0?0:current.offsetTop-5
+ },[paragraph,reading,active,more])
+ useEffect(()=>{
    setMore(false)
+   setParagraph(0)
    body.current.scrollTop=0
    if(last)setPlaying(false)
    if(!trackFor(stop.id))setActive(false)
@@ -69,7 +82,7 @@ export function Guide({step,go,leave,reset,loaded,blocked}){
  }
  useEffect(()=>{
    const key=e=>{
-     if(blocked||e.altKey||e.ctrlKey||e.metaKey||e.target.matches('select,input,audio'))return
+     if(blocked||e.altKey||e.ctrlKey||e.metaKey||e.target.matches?.('select,input,audio'))return
      if(e.key==='Escape')leave()
      if(e.key==='ArrowRight'&&!last)move(step+1)
      if(e.key==='ArrowLeft'&&step>0)move(step-1)
@@ -84,7 +97,7 @@ export function Guide({step,go,leave,reset,loaded,blocked}){
   </div>
   <div className="progress-stops">{stops.map((s,i)=><button type="button" key={s.id} aria-current={i===step?'step':undefined} title={s.title} aria-label={'Parada '+(i+1)+' · '+s.title} onClick={()=>move(i)}>{i+1}</button>)}</div>
   <div className="story-bar">
-   <TourAudio {...{step,go,blocked,active,continuous}} start={()=>{setPlaying(false);setActive(true)}} close={()=>setActive(false)}/>
+   <TourAudio {...{step,go,blocked,active,continuous,audioRef}} onTime={markTime} start={()=>{setPlaying(false);setActive(true)}} close={()=>setActive(false)}/>
    <button className="read-story" aria-pressed={reading} onClick={()=>{setPlaying(false);setMore(false);setReading(!reading)}}>
     <BookOpen/>{reading?'Resumen':trackFor(stop.id)?'Texto':'Leer el relato completo'}
    </button>
@@ -94,7 +107,13 @@ export function Guide({step,go,leave,reset,loaded,blocked}){
     <h1>{stop.title}</h1>
    </div>
    {reading?<article className="story" aria-label={'Relato · '+stop.title}>
-    {chapter.paragraphs.map((text,i)=><p key={i}>{text}</p>)}
+    {chapter.paragraphs.map((text,i)=><p key={i} className={active&&paragraph===i?'spoken':undefined}>
+     {active&&<button className="story-cue" aria-current={paragraph===i?'time':undefined}
+      aria-label={'Ir al párrafo '+(i+1)+' · '+clock(chapter.cues[i])}
+      onClick={()=>{audioRef.current.currentTime=chapter.cues[i];markTime(chapter.cues[i])}}>
+      {clock(chapter.cues[i])}
+     </button>}{text}
+    </p>)}
     <div className="story-sources">
      <strong>Fuentes</strong>
      {chapter.sources.map(([id,page,label])=><a key={id+page} target="_blank" rel="noreferrer"

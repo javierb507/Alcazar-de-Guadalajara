@@ -12,6 +12,11 @@ assert.deepEqual(Object.keys(narration),stops.map(s=>s.id))
 assert.equal(new Set(stops.map(s=>s.id)).size,stops.length)
 for(const [i,s] of stops.entries()){
   const chapter=narration[s.id]
+  assert.equal(chapter.cues.length,chapter.paragraphs.length,s.id)
+  assert.equal(chapter.cues[0],0,s.id)
+  assert.ok(chapter.cues.every((t,i,all)=>Number.isFinite(t)&&(!i||t>all[i-1])),s.id)
+  const audio=readFileSync('src/audio/'+s.id+'.mp3')
+  assert.ok(audio.length>0&&audio.toString('ascii',0,3)==='ID3',s.id)
   assert.ok(chapter.sources.length&&chapter.paragraphs.length&&chapter.paragraphs.every(p=>p.trim()))
   for(const [id,page,label] of chapter.sources){
     const row=sources.find(r=>r.id===id)

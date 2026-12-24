@@ -2,6 +2,7 @@
 // (0 si el enlace es a una ficha web) y la referencia con paginación impresa.
 export const narration={
  puerta:{
+  cues:[0, 16.3, 33.9, 54.8, 75.2],
   sources:[
    ['MAD', 4, 'Cuadrado, Crespo y Arenas (2001), pp. 90–92'],
    ['CC18', 0, 'Cuadrado y Crespo (2018), pp. 172–176'],
@@ -18,6 +19,7 @@ export const narration={
   ]
  },
  patio:{
+  cues:[0, 18.7, 35, 54, 72.1],
   sources:[
    ['NP', 3, 'Navarro Palazón, pp. 585–587 y 598–599, figuras 2 y 3'],
    ['JCCM', 1, 'Junta de Castilla-La Mancha, pp. 1–3']
@@ -32,6 +34,7 @@ export const narration={
   ]
  },
  alberca:{
+  cues:[0, 13.1, 29.9, 45.55, 63],
   sources:[
    ['NP', 16, 'Navarro Palazón, pp. 598–599'],
    ['MAD', 5, 'Cuadrado, Crespo y Arenas (2001), p. 91'],
@@ -47,6 +50,7 @@ export const narration={
   ]
  },
  galeria:{
+  cues:[0, 17.7, 38.1, 57.5, 69.65],
   sources:[
    ['NP', 16, 'Navarro Palazón, p. 598'],
    ['CCA98', 5, 'Cuadrado, Crespo y Arenas (1998), pp. 97–98 y lámina 6'],
@@ -62,13 +66,14 @@ export const narration={
   ]
  },
  salon:{
+  cues:[0, 11.43, 31, 54.1, 71.8],
   sources:[
    ['NP', 9, 'Navarro Palazón, pp. 591, 593 y 596–598'],
    ['JCCM', 1, 'Junta de Castilla-La Mancha, pp. 1–2']
   ],
   refs:['N02','N03','N10','N11','N13'],
   paragraphs:[
-   'Hemos pasado al salón norte. Desde aquí, el extremo opuesto parece muy lejano. La sala tendría unos treinta y nueve metros de largo por ocho de ancho. Habría que colocar casi cinco veces su anchura para recorrerla de punta a punta.',
+   'Hemos pasado al salón norte. Desde aquí, el extremo opuesto parece muy lejano. La sala tendría unos treinta y nueve metros de largo por ocho de ancho.',
    'Para ganar este espacio, los constructores desplazaron hacia el norte el cierre de la primera fortaleza. En el nuevo frente emplearon tapial. La técnica consiste en compactar el material por capas dentro de un molde que se va desplazando a medida que crece el muro.',
    '¿Quién pudo encargar una ampliación así? La corte castellana viajaba de una villa a otra. Sabemos que el rey Alfonso undécimo pasó largas temporadas en Guadalajara entre mil trescientos treinta y siete y mil trescientos treinta y ocho. Navarro lo propone como promotor de la obra, aunque falta una prueba directa del encargo.',
    'Frente a la puerta de la torre, los arqueólogos encontraron un banco de ladrillo revestido de yeso. En el pavimento se encontraron baldosas y, a un nivel superior, un empedrado. Cada suelo cuenta una etapa distinta de la vida del edificio.',
@@ -76,6 +81,7 @@ export const narration={
   ]
  },
  qubba:{
+  cues:[0, 19.7, 36.1, 65, 86.3],
   sources:[
    ['NP', 10, 'Navarro Palazón, pp. 592–595 y 603, figuras 7 y 10'],
    ['PRA', 40, 'Pradillo (2010), pp. 40–41'],
@@ -84,13 +90,14 @@ export const narration={
   refs:['N06','N07','N08','N09','N14','X03','X04','W01'],
   paragraphs:[
    'Estás en el interior de la torre central. Mira a través del arco. Desde esta habitación, el umbral, el salón y el patio se alinean como los marcos de una serie de cuadros. Imagina ahora la misma vista en sentido contrario, desde el jardín hacia alguien sentado aquí.',
-   'La sala es casi cuadrada. Entre sus dos lados hay apenas diez centímetros de diferencia. Junto a la entrada se encontraron las bases de unas alacenas, pequeños armarios empotrados en la pared. El hueco entre las jambas medía tres metros y setenta y cinco centímetros.',
+   'La sala es casi cuadrada. Entre sus dos lados hay apenas diez centímetros de diferencia. Junto a la entrada se encontraron las bases de unas alacenas. El hueco entre las jambas medía tres metros y setenta y cinco centímetros.',
    'Por su posición y por comparación con otras salas de representación, como la de la torre de Comares en la Alhambra, Navarro interpreta este espacio como una qubba. Sería un lugar donde la arquitectura ayudaba a destacar la presencia del soberano. La función ceremonial y la cubierta siguen siendo hipótesis. Incluso la posición se discute. El investigador Basilio Pavón propuso situar la sala por delante de la torre.',
    'Un siglo después, el valor militar del palacio volvió a primer plano. En mil cuatrocientos cincuenta y nueve, las tropas de Enrique cuarto entraron en la ciudad por la fortaleza. La crónica habla de una orden para reforzar sus defensas. La identificación de la puerta utilizada sigue en discusión.',
-   'En una panorámica de Guadalajara dibujada en mil quinientos sesenta y cinco se distinguen tres cuerpos elevados en el frente norte. Al terminar el recorrido, busca el dibujo en el visor. ¿Reconoces en el centro la torre en la que estás?'
+   'En una panorámica de Guadalajara dibujada en mil quinientos sesenta y cinco se distinguen tres cuerpos elevados en el frente norte. Al terminar el recorrido, busca el dibujo en el visor. Reconoce en el centro la torre en la que estás.'
   ]
  },
  alamin:{
+  cues:[0, 20.5, 39.4, 60, 83.8],
   sources:[
    ['NP', 17, 'Navarro Palazón, pp. 599–602'],
    ['NP', 1, 'Navarro Palazón, p. 583'],
