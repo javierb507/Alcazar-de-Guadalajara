@@ -12,7 +12,7 @@ Usa la barra superior para cambiar entre **Palacio**, **Mapa 3D**, **Murallas** 
 
 **Tour guiado** recorre la hipótesis del siglo XIV desde una altura de 1,65 m. Elige un número, pulsa Anterior o Siguiente o usa las flechas del teclado. El avance automático es opcional y cambia de parada cada 18 segundos. Cada parada tiene su encuadre, un plano con la posición y dirección de la mirada, una explicación y enlaces a las fichas de evidencia. Los saltos entre espacios evitan atribuir un itinerario histórico a pasos inciertos. Pulsa **Explorar libremente** para moverte desde donde estás.
 
-El recorrido empieza en la puerta en acodo y pasa por el patio, la alberca, la galería occidental, el salón norte y la qubba hasta llegar al frente del Alamín.
+Pulsa **Leer el relato completo** para seguir la historia de cada espacio, consultar su bibliografía y abrir las fichas del inventario. La lectura detiene el avance de 18 segundos. El recorrido empieza en la puerta en acodo y pasa por el patio, la alberca, la galería occidental, el salón norte y la qubba hasta llegar al frente del Alamín.
 
 **Compartir** permite copiar el enlace o enviarlo desde el menú del dispositivo si el navegador lo admite. El enlace del tour abre la parada en su encuadre inicial. Fuera del tour guarda la cámara, la fase y los ajustes de visualización, incluida la opacidad o los siglos comparados. Las mediciones temporales no se guardan. La tarjeta de vista previa es común a toda la página.
 

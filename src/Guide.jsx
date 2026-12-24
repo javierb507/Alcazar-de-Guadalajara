@@ -2,9 +2,14 @@ import React,{useEffect,useRef,useState} from 'react'
 import {ArrowLeft,ArrowRight,Map,Footprints,Pause,Play,Scan,ChevronDown,BookOpen} from 'lucide-react'
 import {stops} from './tour'
 import {db} from './viewer'
+import Papa from 'papaparse'
+import rawSources from '../datos/fuentes.csv?raw'
+import {narration,inventoryPage} from './narration'
+import {TourAudio,trackFor} from './TourAudio'
 
-// Páginas de las fichas del inventario distribuido con el visor.
-const inventoryPage={C03:5,C04:5,C05:5,C06:5,C07:5,P01:6,P02:6,P03:6,P04:6,P05:7,P06:7,P07:7,P08:7,N06:8,N07:9,N08:9,N10:9,N11:9,N13:9,E01:10,E02:11,E05:11}
+const sources=Papa.parse(rawSources,{header:true,skipEmptyLines:true}).data
+const bibliography=Object.fromEntries(sources.map(row=>[row.id,row.url]))
+bibliography.NP=__NAVARRO_PDF__
 
 // Esquema en los mismos ejes locales de la maqueta. El triángulo sigue la mirada.
 export function Locator({step}){
@@ -35,30 +40,36 @@ export function Guide({step,go,leave,reset,loaded,blocked}){
  const [playing,setPlaying]=useState(false)
  const [more,setMore]=useState(false)
  const stop=stops[step],last=step===stops.length-1
+ const [active,setActive]=useState(false)
+ const [continuous,setContinuous]=useState(true)
+ const [reading,setReading]=useState(false)
+ const chapter=narration[stop.id]
+ const refs=reading?chapter.refs:stop.refs
  const body=useRef()
  useEffect(()=>{
    const el=body.current
    el.scrollTop=more?el.querySelector('.read-evidence').offsetTop:0
- },[more])
+ },[more,reading])
  useEffect(()=>{
    setMore(false)
    body.current.scrollTop=0
    if(last)setPlaying(false)
+   if(!trackFor(stop.id))setActive(false)
  },[step])
  useEffect(()=>{
-   if(!playing||blocked||!loaded||last)return
+   if(!playing||active||blocked||!loaded||last)return
    const timeout=setTimeout(()=>go(step+1),18000)
    const pause=()=>setPlaying(false)
    document.addEventListener('visibilitychange',pause)
    return ()=>{clearTimeout(timeout);document.removeEventListener('visibilitychange',pause)}
- },[step,playing,blocked,loaded])
+ },[step,playing,active,blocked,loaded])
  function move(i){
    setPlaying(false)
    go(i)
  }
  useEffect(()=>{
    const key=e=>{
-     if(blocked||e.altKey||e.ctrlKey||e.metaKey||e.target.tagName==='SELECT')return
+     if(blocked||e.altKey||e.ctrlKey||e.metaKey||e.target.matches('select,input,audio'))return
      if(e.key==='Escape')leave()
      if(e.key==='ArrowRight'&&!last)move(step+1)
      if(e.key==='ArrowLeft'&&step>0)move(step-1)
@@ -72,14 +83,27 @@ export function Guide({step,go,leave,reset,loaded,blocked}){
    <button onClick={leave} title="Continuar desde aquí"><Footprints/>Explorar libremente</button>
   </div>
   <div className="progress-stops">{stops.map((s,i)=><button type="button" key={s.id} aria-current={i===step?'step':undefined} title={s.title} aria-label={'Parada '+(i+1)+' · '+s.title} onClick={()=>move(i)}>{i+1}</button>)}</div>
+  <div className="story-bar">
+   <TourAudio {...{step,go,blocked,active,continuous}} start={()=>{setPlaying(false);setActive(true)}} close={()=>setActive(false)}/>
+   <button className="read-story" aria-pressed={reading} onClick={()=>{setPlaying(false);setMore(false);setReading(!reading)}}>
+    <BookOpen/>{reading?'Resumen':trackFor(stop.id)?'Texto':'Leer el relato completo'}
+   </button>
+  </div>
   <div ref={body} className="guide-body">
    <div aria-live="polite" aria-atomic="true">
     <h1>{stop.title}</h1>
-    <p>{stop.text}</p>
-    <div className="limits">{stop.limit}</div>
    </div>
-   <button className="read-evidence" aria-expanded={more} onClick={()=>{setPlaying(false);setMore(!more)}}><BookOpen/>Fichas · {stop.refs.join(' · ')}<ChevronDown/></button>
-   {more&&<div className="guide-refs">{stop.refs.map(id=>{
+   {reading?<article className="story" aria-label={'Relato · '+stop.title}>
+    {chapter.paragraphs.map((text,i)=><p key={i}>{text}</p>)}
+    <div className="story-sources">
+     <strong>Fuentes</strong>
+     {chapter.sources.map(([id,page,label])=><a key={id+page} target="_blank" rel="noreferrer"
+      href={bibliography[id]+(page?'#page='+page:'')}>{label} ↗</a>)}
+    </div>
+   </article>:<p>{stop.text}</p>}
+   <div className="limits">{stop.limit}</div>
+   <button className="read-evidence" aria-expanded={more} onClick={()=>{setPlaying(false);setMore(!more)}}><BookOpen/>{reading?'Fichas del relato ('+refs.length+')':'Fichas · '+refs.join(' · ')}<ChevronDown/></button>
+   {more&&<div className="guide-refs">{refs.map(id=>{
      const row=db[id]
      return <article key={id}><a target="_blank" rel="noreferrer" href={import.meta.env.BASE_URL+'documentos/Inventario.pdf#page='+inventoryPage[id]}>{id} · {row.elemento} ↗</a><p>{row.evidencia}</p><small>{row.referencias} · {row.nivel} · Incertidumbre {row.incertidumbre}</small></article>
    })}<a href={import.meta.env.BASE_URL+'documentos/Inventario.pdf'} target="_blank" rel="noreferrer">Ver inventario completo ↗</a></div>}
@@ -87,7 +111,8 @@ export function Guide({step,go,leave,reset,loaded,blocked}){
   <div className="guide-end">
    <div className="guide-action">
     <button onClick={()=>{setPlaying(false);reset()}}><Scan/>Reencuadrar</button>
-    {!last&&<button aria-pressed={playing} onClick={()=>{setMore(false);setPlaying(!playing)}}>{playing?<Pause/>:<Play/>}{playing?'Pausar':'Automático'}</button>}
+    {!last&&(active?<label className="continue-tour"><input type="checkbox" checked={continuous} onChange={e=>setContinuous(e.target.checked)}/>Seguir al terminar</label>:
+     <button aria-pressed={playing} onClick={()=>{setReading(false);setMore(false);setPlaying(!playing)}}>{playing?<Pause/>:<Play/>}{playing?'Pausar':'Automático'}</button>)}
    </div>
    <div className="guide-action advance">
     <button disabled={!step} onClick={()=>move(step-1)}><ArrowLeft/>Anterior</button>

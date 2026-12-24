@@ -1,16 +1,30 @@
 import {readFileSync} from 'node:fs'
 import assert from 'node:assert/strict'
 import Papa from 'papaparse'
+import {inventoryPage,narration} from '../src/narration.js'
 import {stops} from '../src/tour.js'
 import {linkFor,readRoute} from '../src/routes.js'
 
 const data=Papa.parse(readFileSync('datos/evidencias.csv','utf8'),{header:true,skipEmptyLines:true}).data
+const sources=Papa.parse(readFileSync('datos/fuentes.csv','utf8'),{header:true,skipEmptyLines:true}).data
 assert.equal(stops.length,7)
+assert.deepEqual(Object.keys(narration),stops.map(s=>s.id))
 assert.equal(new Set(stops.map(s=>s.id)).size,stops.length)
 for(const [i,s] of stops.entries()){
+  const chapter=narration[s.id]
+  assert.ok(chapter.sources.length&&chapter.paragraphs.length&&chapter.paragraphs.every(p=>p.trim()))
+  for(const [id,page,label] of chapter.sources){
+    const row=sources.find(r=>r.id===id)
+    assert.ok(row?.url.startsWith('https://')&&label,id)
+    assert.ok(Number.isInteger(page)&&page>=0&&page<=Number(row.paginas_pdf),id)
+  }
+  assert.ok(s.refs.every(id=>chapter.refs.includes(id)),s.id)
+  for(const id of chapter.refs){
+    assert.ok(data.some(r=>r.id===id&&r.referencias&&r.evidencia),id)
+    assert.ok(Number.isInteger(inventoryPage[id])&&inventoryPage[id]>0,id)
+  }
   assert.equal(s.eye[1],1.65)
   assert.ok(s.title&&s.text&&s.limit&&s.refs.length)
-  assert.ok(s.refs.every(id=>data.some(r=>r.id===id&&r.referencias&&r.evidencia)))
   assert.equal(readRoute('#tour/'+s.id).step,i)
   assert.equal(linkFor({page:'tour',step:i}),'#tour/'+s.id)
 }
@@ -32,4 +46,4 @@ assert.equal(readRoute('#mapa?mode=otro&mix=450').options.mix,50)
 assert.equal(readRoute('#mapa?cam=1,2,NaN,4,0,0').cam,null)
 assert.equal(readRoute('#murallas?first=0').options.first,14)
 assert.equal(readRoute('#maqueta?torre=999999').params.torre,19.5)
-console.log('Tour, fichas, enlaces y parámetros verificados')
+console.log('Tour, relatos, fichas, enlaces y parámetros verificados')

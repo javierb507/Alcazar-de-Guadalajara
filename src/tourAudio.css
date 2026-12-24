@@ -1,0 +1,44 @@
+.story-bar,.narrator-controls,.continue-tour{display:flex;align-items:center;gap:6px}
+.story-bar{margin:5px 0;flex-shrink:0}
+.narrator,.guide .read-story{flex:1}
+.narrator[hidden]{display:none}
+.narrator:not([hidden])+.read-story{flex:0 0 auto}
+.guide .read-story,.guide .voice-start{border:1px solid #bebdab;font-weight:600;min-height:39px;padding:8px 10px}
+.guide .read-story[aria-pressed=true]{background:#e8e1cf;border-color:#a79982}
+.guide .voice-start,.guide .voice-play{background:#285141;color:white}
+.guide .voice-start{width:100%;border-color:transparent}
+.guide .voice-start:hover,.guide .voice-play:hover{background:#193a2d}
+.voice-start span,.voice-track div{font-variant-numeric:tabular-nums;font-size:11px}
+.narrator-controls{gap:2px}
+.narrator-controls button{padding:7px 5px}
+.guide .voice-play{width:34px;height:34px;border-radius:50%}
+.voice-track{flex:1;margin:0 4px;min-width:45px}
+.voice-track div{display:flex;justify-content:space-between}
+.voice-track input,.continue-tour input{margin:0;accent-color:#934820;cursor:pointer}
+.voice-track input{width:100%;display:block;height:20px}
+.continue-tour input{width:16px;height:16px}
+.continue-tour{font-size:13px;cursor:pointer}
+.narrator select{width:auto;font:inherit;font-size:12px;padding:6px 0;color:inherit;background:transparent;border:none}
+.narrator small{display:block;color:#903817;margin-top:3px}
+.guide .story-sources{font-size:13px;color:#545848;border-top:1px solid var(--line);padding-top:12px}
+.guide-body{scrollbar-width:thin}
+@media(max-width:800px),(max-height:570px){
+ .story-bar{margin:3px 0}
+ .guide .read-story,.guide .voice-start{padding:6px;min-height:33px}
+ .guided .guide{flex-basis:min(52dvh,446px)}
+ .guide .story p{line-height:1.55;margin:9px 0 14px}
+}
+@media(max-height:570px) and (orientation:landscape){
+ .guided .guide{flex-basis:300px}
+}
+@media(max-width:365px),(max-height:570px) and (orientation:landscape),(min-width:961px) and (max-width:1220px){
+ .narrator:not([hidden])+.read-story svg{display:none}
+ .guide .narrator-controls button:not(.voice-play){padding-inline:3px}
+ .continue-tour{font-size:12px;gap:3px}
+}
+.story-sources a{display:block;color:#295441;font-size:13px;line-height:1.45;text-decoration:underline;text-underline-offset:3px;padding:7px 0}
+.story-sources{margin-bottom:14px}
+@media(max-height:680px) and (orientation:portrait){
+ .guided .guide{flex-basis:58dvh}
+ .guide-end small{display:none}
+}
